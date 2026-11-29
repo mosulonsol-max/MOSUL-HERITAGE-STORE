@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2026-11-29T07:50:51.603925+00:00",
+  "timestamp_utc": "2026-11-29T20:48:07.301174+00:00",
   "mint": "6Asbjq8icEZi4XdKKsoT7vA23NaLECyGfWQYuF57pump",
   "creator_wallet": "EpFkymuvH8XGq1CWfRtGE1XJUFAjAwUZy5oby5v8Qhxu",
   "sources": {
     "token_supply": {
       "context": {
         "apiVersion": "4.4.2",
-        "slot": 475280095
+        "slot": 475498349
       },
       "value": {
         "amount": "1000000000000000",
@@ -58,7 +58,7 @@
     },
     "creator_wallet_token_accounts": {
       "context": {
-        "slot": 475280126,
+        "slot": 475498505,
         "apiVersion": "4.3.0-beta.2"
       },
       "value": [
@@ -229,7 +229,7 @@
     },
     {
       "source": "rugcheck_report",
-      "error": "HTTP Error 400: Bad Request"
+      "error": "The read operation timed out"
     }
   ],
   "limitations": [
