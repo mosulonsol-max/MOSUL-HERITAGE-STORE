@@ -23,7 +23,8 @@ MAX_ARTIFACT_BYTES = 150_000_000
 
 def install_artifact(*, url: str = ARTIFACT_URL,
                      destination: str | Path | None = None,
-                     manifest_path: str | Path | None = None) -> Path:
+                     manifest_path: str | Path | None = None,
+                     timeout: float = 60, overwrite: bool = True) -> Path:
     target = Path(destination or os.environ.get(
         "DELIVERY_ENCRYPTED_PACKAGE_PATH",
         "/app/data/private/MOSUL-GENESIS-000001-package.zip.aes"))
@@ -39,7 +40,7 @@ def install_artifact(*, url: str = ARTIFACT_URL,
         raise ValueError("encrypted artifact URL must use HTTPS")
 
     request = Request(url, headers={"User-Agent": "MOSUL-HERITAGE-delivery-bootstrap/1"})
-    with urlopen(request, timeout=60) as response:
+    with urlopen(request, timeout=timeout) as response:
         payload = response.read(MAX_ARTIFACT_BYTES + 1)
     if not payload or len(payload) > MAX_ARTIFACT_BYTES:
         raise ValueError("downloaded encrypted artifact is empty or too large")
@@ -57,7 +58,13 @@ def install_artifact(*, url: str = ARTIFACT_URL,
             handle.write(payload)
             handle.flush()
             os.fsync(handle.fileno())
-        os.replace(temporary, target)
+        if overwrite:
+            os.replace(temporary, target)
+        else:
+            try:
+                os.link(temporary, target)
+            except FileExistsError:
+                pass  # Another startup installed it; the caller will verify it.
     finally:
         if temporary and temporary.exists():
             temporary.unlink()

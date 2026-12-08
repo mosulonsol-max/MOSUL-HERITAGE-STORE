@@ -23,6 +23,7 @@ from auction import (AuctionConfig, auction_snapshot, consume_winner_order_chall
 from readiness import evaluate_readiness
 from pricing import mosul_usd_quote
 from delivery import load_private_package
+from install_delivery_artifact import install_artifact
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get("SALE_DB", "data/sales.sqlite3"))
@@ -299,9 +300,17 @@ def load_configured_delivery() -> bytes:
 
 
 def parked_readiness() -> dict:
-    if not ARTWORK_SIGNING_KEY_B64 or not DELIVERY_ENCRYPTED_PACKAGE.is_file():
+    if not ARTWORK_SIGNING_KEY_B64:
         return {**readiness_snapshot(package_probe=b""), "delivery_probe": "not_configured"}
     try:
+        if not DELIVERY_ENCRYPTED_PACKAGE.is_file():
+            # The original deploy hook only runs once. Restore ciphertext on the
+            # ordinary parked service only to the known persistent-disk location.
+            # Never overwrite a file, and never accept an arbitrary path or URL.
+            standard = Path("/app/data/private/MOSUL-GENESIS-000001-package.zip.aes")
+            if DELIVERY_ENCRYPTED_PACKAGE != standard:
+                return {**readiness_snapshot(package_probe=b""), "delivery_probe": "not_configured"}
+            install_artifact(destination=standard, manifest_path=ASSET_MANIFEST_PATH, timeout=12, overwrite=False)
         # Cache only the readiness result. Never retain/deploy decrypted bytes in parked mode.
         report = readiness_snapshot(package_probe=load_configured_delivery())
     except (OSError, ValueError, TypeError, KeyError, RuntimeError):

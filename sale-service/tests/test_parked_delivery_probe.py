@@ -54,3 +54,25 @@ class ParkedDeliveryProbeTests(unittest.TestCase):
         for variant in ("wrong_key","wrong_hash","corrupt_zip"):
             with self.subTest(variant=variant):
                 self.check_case(variant)
+
+    def test_parked_restore_uses_only_default_persistent_path_and_pinned_installer(self):
+        standard=server.Path("/app/data/private/MOSUL-GENESIS-000001-package.zip.aes")
+        good={"gates":[{"name":"delivery_package","passed":True}],"payment_enabled":False}
+        with patch.object(server,"DELIVERY_ENCRYPTED_PACKAGE",standard), \
+             patch.object(server,"ARTWORK_SIGNING_KEY_B64","configured"), \
+             patch.object(server.Path,"is_file",return_value=False), \
+             patch.object(server,"install_artifact") as restore, \
+             patch.object(server,"load_configured_delivery",return_value=b"fixture"), \
+             patch.object(server,"readiness_snapshot",return_value=good):
+            self.assertEqual(server.parked_readiness()["delivery_probe"],"verified")
+            restore.assert_called_once_with(destination=standard,
+                manifest_path=server.ASSET_MANIFEST_PATH,timeout=12, overwrite=False)
+
+    def test_parked_restore_does_not_install_to_other_paths_or_without_key(self):
+        for path,key in (("/other/file","configured"),("/app/data/private/MOSUL-GENESIS-000001-package.zip.aes","")):
+            with patch.object(server,"DELIVERY_ENCRYPTED_PACKAGE",server.Path(path)), \
+                 patch.object(server,"ARTWORK_SIGNING_KEY_B64",key), \
+                 patch.object(server.Path,"is_file",return_value=False), \
+                 patch.object(server,"install_artifact") as restore:
+                self.assertEqual(server.parked_readiness()["delivery_probe"],"not_configured")
+                restore.assert_not_called()
