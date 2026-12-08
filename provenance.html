@@ -11,22 +11,23 @@ main{width:min(800px,calc(100% - 32px));margin:32px auto 72px}a{color:var(--ink)
 h1{font:clamp(34px,6vw,64px)/1.1 Georgia,serif}
 ol{padding-inline-start:1.6rem}li{padding:12px;margin:8px 0;background:#fffdf8;overflow-wrap:anywhere}
 code{overflow-wrap:anywhere}button{font:inherit;margin-inline-start:.7em}
-</style>
+#initial{padding:16px 20px;background:#fffdf8;border:1px solid #d8d0c1;margin:20px 0}#initial h2{margin:0 0 6px}#initial p{margin:6px 0}</style>
 <main>
 <header><a href="./">Heritage</a><button id="language" type="button">العربية</button></header>
 <h1 id="title">Ownership history</h1>
 <p><code id="asset"></code></p>
-<p id="info">Only verified sales recorded through Heritage are shown. A public collector alias appears only by consent; this register does not establish copyright or legal identity.</p>
-<p id="status" role="status"></p>
+<p id="info">The project records the initial holder separately from sales and resales. This register does not establish copyright or legal title.</p>
+<section id="initial" hidden aria-labelledby="initial-title"><h2 id="initial-title"></h2><p><bdi><code>BSzb…8trf</code></bdi> · Solana · <time datetime="2026-12-08">2026-12-08</time></p><p id="initial-note"></p></section><h2 id="sales-title"></h2><p id="status" role="status"></p>
 <ol id="events"></ol>
 <script>
 const byId=id=>document.getElementById(id);
 const asset=new URL(location.href).searchParams.get('asset')||'MOSUL-GENESIS-000001';
 const api=document.querySelector('meta[name="ownership-api"]').content;
 const dict={
- en:{heading:'Ownership history',note:'Only verified sales recorded through Heritage are shown. A public collector alias appears only by consent; this register does not establish copyright or legal identity.',invalid:'Invalid piece identifier.',unavailable:'The public register is not available yet.',loading:'Checking the register…',empty:'No verified sales have been recorded for this piece.',primary:'First sale',resale:'Resale',private:'Collector name not published'},
- ar:{heading:'سجل الملكية',note:'يعرض السجل عمليات البيع المتحقّق منها عبر هيريتج فقط. يظهر اسم العرض بموافقة المقتني، والسجل لا يثبت حقوق النشر أو الهوية القانونية.',invalid:'معرف القطعة غير صالح.',unavailable:'السجل العام غير متاح بعد.',loading:'جارٍ التحقق من السجل…',empty:'لا توجد عمليات بيع موثّقة لهذه القطعة.',primary:'بيع أول',resale:'إعادة بيع',private:'اسم المقتني غير منشور'}
+ en:{heading:'Ownership history',note:'The project records the initial holder separately from sales and resales. This register does not establish copyright or legal title.',invalid:'Invalid piece identifier.',unavailable:'The sales and resales feed is not connected yet.',loading:'Checking the register…',empty:'No verified sales have been recorded for this piece.',primary:'First sale',resale:'Resale',private:'Collector name not published'},
+ ar:{heading:'سجل الملكية',note:'يفصل سجل هيريتج قيد الحائز الأول عن البيع وإعادة البيع. لا يثبت هذا السجل حقوق النشر أو الملكية القانونية.',invalid:'معرف القطعة غير صالح.',unavailable:'لم يُربط سجل البيع وإعادة البيع بعد.',loading:'جارٍ التحقق من السجل…',empty:'لا توجد عمليات بيع موثّقة لهذه القطعة.',primary:'بيع أول',resale:'إعادة بيع',private:'اسم المقتني غير منشور'}
 };
+const initialHolder={en:{title:'Initial holder recorded by Heritage',note:'Heritage verified control of the listed wallet using a signed Solana message. This entry is not a purchase or an on-chain transfer.',sales:'Sales and resales'},ar:{title:'الحائز الأول المسجّل لدى هيريتج',note:'تحقّق هيريتج من التحكم بالمحفظة بتوقيع رسالة على سولانا. هذا القيد ليس عملية شراء ولا نقل ملكية على الشبكة.',sales:'البيع وإعادة البيع'}};
 const units={USD:2,USDC:6,MOSUL:6,SOL:9,BTC:8,ETH:18};
 let language=new URL(location.href).searchParams.get('lang')==='ar'?'ar':'en', view='loading', events=[];
 function amount(value,currency){
@@ -42,6 +43,10 @@ function render(){
  document.documentElement.dir=language==='ar'?'rtl':'ltr';
  byId('title').textContent=words.heading;
  byId('info').textContent=words.note;
+ byId('initial').hidden=asset!=='MOSUL-GENESIS-000001';
+ byId('initial-title').textContent=initialHolder[language].title;
+ byId('initial-note').textContent=initialHolder[language].note;
+ byId('sales-title').textContent=initialHolder[language].sales;
  byId('status').textContent=view==='ready'?(events.length?'':words.empty):words[view];
  byId('language').textContent=language==='ar'?'English':'العربية';
  byId('events').replaceChildren(...events.map(event=>{
