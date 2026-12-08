@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2026-12-07T08:47:24.566301+00:00",
+  "timestamp_utc": "2026-12-08T02:27:35.271657+00:00",
   "mint": "6Asbjq8icEZi4XdKKsoT7vA23NaLECyGfWQYuF57pump",
   "creator_wallet": "EpFkymuvH8XGq1CWfRtGE1XJUFAjAwUZy5oby5v8Qhxu",
   "sources": {
     "token_supply": {
       "context": {
         "apiVersion": "4.5.0-rc.1",
-        "slot": 478524482
+        "slot": 478822870
       },
       "value": {
         "amount": "1000000000000000",
@@ -58,7 +58,7 @@
     },
     "creator_wallet_token_accounts": {
       "context": {
-        "slot": 478524512,
+        "slot": 478822903,
         "apiVersion": "4.4.2"
       },
       "value": [
@@ -190,7 +190,7 @@
             "21_40": null,
             "rest": "0.0"
           },
-          "last_updated": "2026-12-06T20:50:02Z"
+          "last_updated": "2026-12-07T08:47:33Z"
         },
         "mint_authority": "no",
         "freeze_authority": "no",
@@ -205,6 +205,65 @@
           "migrated_destination_pool_address": null
         }
       }
+    },
+    "rugcheck_report": {
+      "provider": "RugCheck public report API (third-party indexer)",
+      "source_url": "https://api.rugcheck.xyz/v1/tokens/6Asbjq8icEZi4XdKKsoT7vA23NaLECyGfWQYuF57pump/report",
+      "mint": "6Asbjq8icEZi4XdKKsoT7vA23NaLECyGfWQYuF57pump",
+      "reported_total_holders": 3,
+      "top_token_accounts": [
+        {
+          "address": "9xLMXiS5WPR12CGsp9VvVwKBcfsL7ssAgRcrUCmK2zHy",
+          "amount": 1000000000000000,
+          "decimals": 6,
+          "pct": 100,
+          "uiAmount": 1000000000,
+          "uiAmountString": "1000000000",
+          "owner": "FZQEzikp7rkjaggBkeM4uW8RPT2seRBWKWboQLGW1VZq",
+          "insider": false
+        },
+        {
+          "address": "2zczS4yLnXudGUnbP1hCBKtghzft6XMy8sULFxNLaYdY",
+          "amount": 0,
+          "decimals": 6,
+          "pct": 0,
+          "uiAmount": 0,
+          "uiAmountString": "0",
+          "owner": "EpFkymuvH8XGq1CWfRtGE1XJUFAjAwUZy5oby5v8Qhxu",
+          "insider": false
+        },
+        {
+          "address": "6jyEtoYuvFUYB2B2vpoMS2XbLFFsDetxpJRNo49PJFzS",
+          "amount": 0,
+          "decimals": 6,
+          "pct": 0,
+          "uiAmount": 0,
+          "uiAmountString": "0",
+          "owner": "8psNvWTrdNTiVRNzAgsou9kETXNJm2SXZyaKuJraVRtf",
+          "insider": false
+        }
+      ],
+      "markets": [
+        {
+          "pubkey": "FZQEzikp7rkjaggBkeM4uW8RPT2seRBWKWboQLGW1VZq",
+          "market_type": "pump_fun",
+          "mint_a": "6Asbjq8icEZi4XdKKsoT7vA23NaLECyGfWQYuF57pump",
+          "mint_b": "So11111111111111111111111111111111111111112",
+          "token_vault": "BRW3uCTWoBEqkoXzFGD5vV7cRdxDfjLZq982TUX1eGJP",
+          "quote_vault": "FZQEzikp7rkjaggBkeM4uW8RPT2seRBWKWboQLGW1VZq",
+          "token_reserve_raw": 793100000000000,
+          "quote_reserve_raw": 22,
+          "quote_reserve_mint": "So11111111111111111111111111111111111111112",
+          "quote_reserve_usd": 1.3042794218425036e-06,
+          "reported_lp_locked_pct": 100,
+          "lp_mint": "11111111111111111111111111111111"
+        }
+      ],
+      "reported_total_market_liquidity_usd": 3208.2379238514973,
+      "reported_total_stable_liquidity_usd": 1.3042794218425036e-06,
+      "reported_price_usd": 4.045187142286241e-06,
+      "rugcheck_detected_at": "2026-10-10T21:32:52.865472382Z",
+      "limitation": "Indexer output; token accounts are not beneficial owners. Cross-check balances against finalized Solana RPC; pool reserve value is not executable sell depth."
     },
     "signature_page_https": {
       "url": "https://mosulonsol-max.github.io/MOSUL-HERITAGE-STORE/wallet-proof.html",
@@ -226,10 +285,6 @@
     {
       "source": "largest_token_accounts",
       "error": "All RPC providers failed; initial: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "source": "rugcheck_report",
-      "error": "The read operation timed out"
     }
   ],
   "limitations": [
@@ -249,7 +304,6 @@
   "completeness": {
     "status": "partial",
     "missing_fields": [
-      "independent holder count and token-account distribution",
       "finalized Solana RPC reconciliation of indexed holder distribution"
     ],
     "holder_distribution_reconciliation": {
