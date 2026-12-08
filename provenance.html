@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="ownership-api" content="">
+<title>Heritage — Ownership history</title>
+<style>
+:root{color-scheme:light;--text:#1b2825;--paper:#f4efe6;--ink:#164b3a}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{width:min(800px,calc(100% - 32px));margin:32px auto 72px}a{color:var(--ink)}
+h1{font:clamp(34px,6vw,64px)/1.1 Georgia,serif}
+ol{padding-inline-start:1.6rem}li{padding:12px;margin:8px 0;background:#fffdf8;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere}button{font:inherit;margin-inline-start:.7em}
+</style>
+<main>
+<header><a href="./">Heritage</a><button id="language" type="button">العربية</button></header>
+<h1 id="title">Ownership history</h1>
+<p><code id="asset"></code></p>
+<p id="info">Only verified sales recorded through Heritage are shown. A public collector alias appears only by consent; this register does not establish copyright or legal identity.</p>
+<p id="status" role="status"></p>
+<ol id="events"></ol>
+<script>
+const byId=id=>document.getElementById(id);
+const asset=new URL(location.href).searchParams.get('asset')||'MOSUL-GENESIS-000001';
+const api=document.querySelector('meta[name="ownership-api"]').content;
+const dict={
+ en:{heading:'Ownership history',note:'Only verified sales recorded through Heritage are shown. A public collector alias appears only by consent; this register does not establish copyright or legal identity.',invalid:'Invalid piece identifier.',unavailable:'The public register is not available yet.',loading:'Checking the register…',empty:'No verified sales have been recorded for this piece.',primary:'First sale',resale:'Resale',private:'Collector name not published'},
+ ar:{heading:'سجل الملكية',note:'يعرض السجل عمليات البيع المتحقّق منها عبر هيريتج فقط. يظهر اسم العرض بموافقة المقتني، والسجل لا يثبت حقوق النشر أو الهوية القانونية.',invalid:'معرف القطعة غير صالح.',unavailable:'السجل العام غير متاح بعد.',loading:'جارٍ التحقق من السجل…',empty:'لا توجد عمليات بيع موثّقة لهذه القطعة.',primary:'بيع أول',resale:'إعادة بيع',private:'اسم المقتني غير منشور'}
+};
+const units={USD:2,USDC:6,MOSUL:6,SOL:9,BTC:8,ETH:18};
+let language='en', view='loading', events=[];
+function amount(value,currency){
+ const digits=units[currency];
+ if(!/^\d{1,64}$/.test(String(value)))return '—';
+ if(digits===undefined)return value+' '+currency+' (minor units)';
+ const scaled=String(value).padStart(digits+1,'0');
+ return scaled.slice(0,-digits)+(scaled.slice(-digits).replace(/0+$/,'')?'.'+scaled.slice(-digits).replace(/0+$/,''):'')+' '+currency;
+}
+function render(){
+ const words=dict[language];
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==='ar'?'rtl':'ltr';
+ byId('title').textContent=words.heading;
+ byId('info').textContent=words.note;
+ byId('status').textContent=view==='ready'?(events.length?'':words.empty):words[view];
+ byId('language').textContent=language==='ar'?'English':'العربية';
+ byId('events').replaceChildren(...events.map(event=>{
+   const row=document.createElement('li');
+   const date=new Date(event.occurred_at);
+   const time=Number.isNaN(date.getTime())?'—':new Intl.DateTimeFormat(language,{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'}).format(date)+' UTC';
+   row.textContent=[event.kind==='resale'?words.resale:words.primary,time,amount(event.amount_minor,event.currency),event.public_alias||words.private].join(' · ');
+   return row;
+ }));
+}
+async function load(){
+ if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(asset)){view='invalid';render();return;}
+ byId('asset').textContent=asset;
+ if(!api){view='unavailable';render();return;}
+ try{
+    const response=await fetch(api.replace(/\/$/,'')+'/ownership/'+encodeURIComponent(asset),{cache:'no-store',credentials:'omit'});
+    if(!response.ok)throw Error('register unavailable');
+    const payload=await response.json();
+    if(!Array.isArray(payload.events))throw Error('invalid register response');
+    events=payload.events;view='ready';
+ }catch{view='unavailable';}
+ render();
+}
+byId('language').addEventListener('click',()=>{language=language==='en'?'ar':'en';render();});
+render();load();
+</script>
+</main>
+</html>
