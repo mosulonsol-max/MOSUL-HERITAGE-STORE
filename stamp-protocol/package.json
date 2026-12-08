@@ -1,11 +1,13 @@
 {
-  "name": "stamp-protocol",
+  "name": "qstamp",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "start": "node src/server.mjs"
   },
   "engines": {
-    "node": ">=22"
-  }
+    "node": ">=24.15.0 <25"
+  },
+  "version": "0.1.0"
 }

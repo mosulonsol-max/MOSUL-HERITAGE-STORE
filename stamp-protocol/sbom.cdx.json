@@ -1,0 +1,44 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:cc37f049-1337-4e3a-a1a4-9a9637065b65",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T14:20:14.864Z",
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "tools": [
+      {
+        "vendor": "npm",
+        "name": "cli",
+        "version": "11.19.1"
+      }
+    ],
+    "component": {
+      "bom-ref": "qstamp@0.1.0",
+      "type": "library",
+      "name": "stamp-protocol",
+      "version": "0.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/qstamp@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ],
+      "externalReferences": []
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "qstamp@0.1.0",
+      "dependsOn": []
+    }
+  ]
+}

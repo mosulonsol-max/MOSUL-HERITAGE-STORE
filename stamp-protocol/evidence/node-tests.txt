@@ -1,0 +1,73 @@
+v24.22.3
+OpenSSL 3.5.9
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> qstamp@0.1.0 test
+> node --test
+
+✔ public dashboard and API status load, with ledger closed by default (87.538936ms)
+✔ HTTP settlement handles concurrent requests without a negative balance (122.880459ms)
+✔ Solana requires agreeing finalized block inclusion (6.607542ms)
+✔ Solana rejects cross-network evidence, missing inclusion and failed or pending transactions (3.548914ms)
+✔ Solana disagreement and RPC failure do not degrade to a single node (2.693814ms)
+✔ Solana revalidation notices when a previously verified block changes (4.823007ms)
+✔ Zcash verifies canonical inclusion and reports the lowest observed depth (1.287792ms)
+✔ Zcash rejects shallow, inactive, or reorganized blocks (1.127819ms)
+✔ configuration rejects single, duplicate, and production operators or networks (0.876042ms)
+✔ Zcash transport can authenticate a read-only legacy JSON-RPC call (7.143927ms)
+✔ Zcash transport rejects insecure endpoints and malformed or failed replies (2.943241ms)
+✔ issuance is authorized, capped exactly and replay safe (10.262311ms)
+✔ vault reserves, listings and invoices preserve supply and reject invalid settlement (6.282041ms)
+✔ database survives process-style reopen with its balance and command history (6.358233ms)
+✔ valid burn and certificate preserve supply (2.432092ms)
+✔ reject replay (0.490736ms)
+✔ reject unfinalized or unauthorized burn (0.30024ms)
+✔ reject forged certificate (0.238332ms)
+✔ reject excessive supply (0.406279ms)
+✔ reject mainnet and incorrect cap (0.320057ms)
+✔ cumulative cap and unchanged state after rejection (0.807681ms)
+✔ certificate ID uniqueness across burns (0.345018ms)
+(node:49) ExperimentalWarning: The MLKEM768-X25519 Web Crypto API algorithm is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49) ExperimentalWarning: The encapsulateKey Web Crypto API method is an experimental feature and might change at any time
+✔ qstamp-v1-ed25519-mldsa65 verifies both signatures and binds payload and context (7.594609ms)
+✔ qstamp-v1-ed25519-mldsa65 rejects stripped, tampered, displaced and downgraded signatures (7.771107ms)
+✔ qstamp-v1-ed25519-slhdsa-sha2-128s verifies both signatures and binds payload and context (439.612245ms)
+✔ qstamp-v1-ed25519-slhdsa-sha2-128s rejects stripped, tampered, displaced and downgraded signatures (846.499254ms)
+(node:49) ExperimentalWarning: The decapsulateKey Web Crypto API method is an experimental feature and might change at any time
+✔ ML-KEM-768 + X25519 envelope encrypts and decrypts with distinct encapsulations (19.290863ms)
+✔ hybrid envelope fails closed on tampering, wrong context, wrong key and suite downgrade (6.586771ms)
+✔ FIPS 203 ML-KEM-768 ACVP 3/43 valid decapsulation (1.319999ms)
+✔ FIPS 203 ML-KEM-768 ACVP 3/44 modified ciphertext (0.530145ms)
+✔ ML-DSA-65 ACVP 3/32 expects true (1.020325ms)
+✔ ML-DSA-65 ACVP 3/33 expects false (0.704846ms)
+✔ SLH-DSA-SHA2-128s ACVP 19/258 expects true (0.807837ms)
+✔ SLH-DSA-SHA2-128s ACVP 19/256 expects false (0.613495ms)
+✔ risk scoring is advisory, monotonic, and validates every feature (4.790962ms)
+✔ training promotes an improving candidate and rollback restores the prior revision (14.979105ms)
+✔ poor validation rejects the candidate and leaves active scoring unchanged (6.07823ms)
+✔ training rejects weak validation, reused observations, and overlapping groups (1.825782ms)
+✔ model evaluation counts each confusion category (0.657068ms)
+✔ valid null result and distinct request IDs (4.905467ms)
+✔ reject invalid envelopes (2.144142ms)
+✔ reject null and absent result (1.558854ms)
+✔ reject insecure endpoints and invalid config (0.843117ms)
+✔ reject HTTP failures and invalid request (1.163601ms)
+✔ accept matching finalized evidence (3.524718ms)
+✔ reject wrong chain and mainnet configuration (1.193968ms)
+✔ reject pending status and inconsistent slot (1.490521ms)
+✔ reject missing signer and changed account owner (0.331473ms)
+✔ reject wrong program and spoofed memo (0.815319ms)
+✔ reject extra burns, missing balances and mismatched delta (0.638511ms)
+✔ reject async recipient denial and nonboolean approval (0.77927ms)
+✔ exact supply at all supported precisions (0.917448ms)
+✔ reject unsupported precision (0.401976ms)
+✔ reject supply deviation and invalid minimum (0.486152ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1599.138167

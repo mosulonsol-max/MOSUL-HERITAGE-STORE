@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="QSTAMP financial infrastructure test environment">
+  <title>QSTAMP | Protocol Console</title>
+  <link rel="stylesheet" href="/console.css">
+  <script type="module" src="/console.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#overview"><span class="mark" aria-hidden="true">Q</span> QSTAMP</a>
+    <nav aria-label="Console">
+      <a href="#overview">Overview</a>
+      <a href="#ledger">Ledger</a>
+      <a href="#systems">Systems</a>
+    </nav>
+    <span class="environment" id="environment">Connecting</span>
+  </header>
+  <main>
+    <section class="hero" id="overview" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">QUANTUM STAMP</p>
+        <h1 id="title">Protocol Console</h1>
+        <p class="tagline">Intelligent Finance. Quantum-Ready Security.</p>
+      </div>
+      <div class="hero-controls">
+        <p role="status" id="refresh-status" class="muted"></p>
+        <button id="refresh" type="button">Refresh data</button>
+      </div>
+    </section>
+    <dl class="metrics" id="metrics">
+      <div><dt>Supply cap</dt><dd id="cap">—</dd></div>
+      <div><dt>Issued supply</dt><dd id="supply">—</dd></div>
+      <div><dt>Wallet balance</dt><dd id="balance">—</dd></div>
+      <div><dt>Vault balance</dt><dd id="vault">—</dd></div>
+    </dl>
+    <section class="section" id="ledger" aria-labelledby="ledger-title">
+      <div class="section-head"><h2 id="ledger-title">Ledger</h2></div>
+      <div class="ledger">
+        <div class="panel">
+          <h3>Ledger access</h3>
+          <form id="session">
+            <label for="access">Test access token</label>
+            <div class="input-row">
+              <input id="access" type="password" required autocomplete="off" spellcheck="false">
+              <button type="submit">Connect</button>
+            </div>
+          </form>
+          <button id="disconnect" type="button" hidden>Disconnect</button>
+          <p role="status" id="session-status" class="muted">Connect to view your activity and submit test transactions.</p>
+          <form id="commands" hidden>
+            <h3>Submit a command</h3>
+            <label for="command-type">Operation</label>
+            <select id="command-type"></select>
+            <div id="command-fields"></div>
+            <button type="submit">Submit command</button>
+            <p role="status" id="command-status" class="muted"></p>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Recent activity</h3>
+          <div id="events" class="data muted">Connect to view ledger activity.</div>
+          <h3>Invoices</h3>
+          <div id="invoices" class="data muted">Connect to view invoices.</div>
+          <h3>Market listings</h3>
+          <div id="listings" class="data muted">Connect to view market listings.</div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="systems" aria-labelledby="systems-title">
+      <div class="section-head"><h2 id="systems-title">Systems</h2></div>
+      <div class="systems" id="system-list"><p class="muted">Loading service status…</p></div>
+    </section>
+  </main>
+</body>
+</html>
