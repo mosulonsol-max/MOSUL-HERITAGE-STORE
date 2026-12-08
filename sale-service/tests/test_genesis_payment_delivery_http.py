@@ -1,5 +1,5 @@
 from base64 import b64encode
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from hashlib import sha256
 from http.client import HTTPConnection
@@ -47,13 +47,12 @@ class PaymentAndDeliveryHTTPTests(unittest.TestCase):
                     product_id=PRODUCT)
             orderbook=GenesisOrderBook(root/"orders.sqlite",recipients={currency:template.recipient},
                                       terms_sha256=TERMS,load_delivery=load,ready=lambda:True)
-            observed={}
+            current=[NOW]
             with loopback_server(orders=orderbook,
                                  authenticate=lambda h:"buyer_live_test_only_001" if h.headers.get("X-Test-Session")=="fixture" else None,
                                  rate_for=lambda c:Rate(c,RATES[c],NOW,"synthetic test rate"),
-                                 observations=lambda order,tx:observed.get((order,tx)),
                                  rpc_for=lambda c:checker(payload) if c==currency else None,
-                                 clock=lambda:NOW) as srv:
+                                 clock=lambda:current[0]) as srv:
                 thread=Thread(target=srv.serve_forever,daemon=True);thread.start()
                 try:
                     def request(method,path,obj=None,access=None,authenticated=True):
@@ -82,7 +81,6 @@ class PaymentAndDeliveryHTTPTests(unittest.TestCase):
                     self.assertEqual(request("GET",base+"/download",access=access)[0],403)
                     self.assertEqual(request("POST",base+"/confirm",{"txid":txid,"first_seen":10},access)[0],400)
                     self.assertEqual(request("POST",base+"/confirm",{"txid":txid},access)[0],409)
-                    observed[(identifier,txid)]=(currency,int(NOW.timestamp())+1)
                     if currency=="SOL":
                         sol=payload["getTransaction"]["transaction"]["message"]["instructions"]
                         sol[0]["parsed"]["info"]["lamports"]=value;sol[1]["parsed"]="heritage:"+mark
@@ -93,6 +91,16 @@ class PaymentAndDeliveryHTTPTests(unittest.TestCase):
                         eth=payload["eth_getTransactionByHash"]
                         eth["value"]=hex(value);eth["input"]="0x"+mark
                     self.assertEqual(request("POST",base+"/confirm",{"txid":txid},"x"*43)[0],403)
+                    current[0]=NOW+timedelta(seconds=301)
+                    self.assertEqual(request("POST",base+"/observe",{"txid":txid},access)[0],409)
+                    current[0]=NOW+timedelta(seconds=20)
+                    status, observed=request("POST",base+"/observe",{"txid":txid},access)
+                    self.assertEqual(status,200)
+                    self.assertEqual(observed["status"],"observed_not_paid")
+                    self.assertEqual(request("GET",base+"/download",access=access)[0],403)
+                    current[0]=NOW+timedelta(seconds=340)
+                    _, repeat=request("POST",base+"/observe",{"txid":txid},access)
+                    self.assertEqual(repeat["first_seen"],observed["first_seen"])
                     if currency=="BTC":
                         payload["getblockheader"]["confirmations"]=5
                         self.assertEqual(request("POST",base+"/confirm",{"txid":txid},access)[0],409)

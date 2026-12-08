@@ -10,15 +10,15 @@ import re
 from direct_genesis import NotAvailable, NETWORKS, PRICE_USD_CENTS, PRODUCT
 from native_payment_receipts import Unverified
 
-ORDER = re.compile(r"/orders/([a-zA-Z0-9_-]{24})/(confirm|download)")
+ORDER = re.compile(r"/orders/([a-zA-Z0-9_-]{24})/(observe|confirm|download)")
 
 
-def loopback_server(*, orders, authenticate, rate_for, observations, rpc_for, clock, port=0):
+def loopback_server(*, orders, authenticate, rate_for, rpc_for, clock, port=0):
     """Integrate test dependencies at the server boundary, never in request JSON.
 
     authenticate(handler) returns the authenticated buyer ID used at issue.
-    observations(order_id, txid) returns (currency, first_seen), from a
-    trusted observer. It must never return a browser-supplied timestamp.
+    The authenticated buyer can submit a candidate txid. The order book
+    persists a server timestamp only after verifying it with a trusted node.
     """
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_):
@@ -88,15 +88,15 @@ def loopback_server(*, orders, authenticate, rate_for, observations, rpc_for, cl
                     return self.send_content(201,orders.issue(currency,buyer_id=buyer,
                                accepted_terms_sha256=body["terms_sha256"],rate=rate_for(currency),now=clock()))
                 match = ORDER.fullmatch(self.path)
-                if match and match[2] == "confirm":
+                if match and match[2] in ("observe","confirm"):
                     body = self.body({"txid"})
                     credential = self.access()
-                    observed = observations(match[1],body["txid"])
-                    if not observed:
-                        return self.send_content(409,{"error":"payment not observed"})
-                    currency, first_seen = observed
-                    event = orders.confirm(match[1],credential,txid=body["txid"],
-                               server_first_seen_at=first_seen,rpc=rpc_for(currency),now=clock())
+                    currency = orders.currency_for(match[1],credential)
+                    rpc = rpc_for(currency)
+                    if match[2] == "observe":
+                        first_seen = orders.observe(match[1],credential,txid=body["txid"],rpc=rpc,clock=clock)
+                        return self.send_content(200,{"status":"observed_not_paid","first_seen":first_seen})
+                    event = orders.confirm_observed(match[1],credential,txid=body["txid"],rpc=rpc,now=clock())
                     return self.send_content(200,{"event":event,"download":"/orders/"+match[1]+"/download"})
                 return self.send_content(404,{"error":"not found"})
             except PermissionError:

@@ -63,26 +63,32 @@ def verify(intent, txid, first_seen_at, rpc):
     intent.validate()
     require(type(first_seen_at) is int and intent.issued_at <= first_seen_at < intent.expires_at,
             "payment was not observed during quote window")
+    return inspect_chain(intent, txid, rpc, final=True)
+
+
+def inspect_chain(intent, txid, rpc, *, final):
+    """Read the same transaction identity and invoice data before or after finality."""
+    intent.validate()
     try:
         if intent.currency == "SOL":
             require(re.fullmatch(BASE58 + "{64,88}", txid), "invalid Solana signature")
-            solana(intent, txid, rpc)
+            solana(intent, txid, rpc, final=final)
         elif intent.currency == "ETH":
             require(re.fullmatch(r"0x[0-9a-fA-F]{64}", txid), "invalid Ethereum hash")
             txid = txid.lower()
-            ethereum(intent, txid, rpc)
+            ethereum(intent, txid, rpc, final=final)
         else:
             require(re.fullmatch(r"[0-9a-fA-F]{64}", txid), "invalid Bitcoin txid")
             txid = txid.lower()
-            bitcoin(intent, txid, rpc)
+            bitcoin(intent, txid, rpc, final=final)
     except (KeyError, IndexError, TypeError, AttributeError, ArithmeticError) as exc:
         raise Unverified("incomplete or malformed chain receipt") from exc
     return intent.currency.lower() + ":mainnet:" + txid
 
 
-def solana(intent, txid, rpc):
+def solana(intent, txid, rpc, *, final=True):
     require(rpc("getGenesisHash", []) == MAINNET["SOL"], "wrong Solana network")
-    txn = rpc("getTransaction", [txid, {"encoding": "jsonParsed", "commitment": "finalized",
+    txn = rpc("getTransaction", [txid, {"encoding": "jsonParsed", "commitment": "finalized" if final else "confirmed",
                                        "maxSupportedTransactionVersion": 0}])
     require(isinstance(txn, dict) and txn["meta"]["err"] is None, "Solana transfer not final or failed")
     require(txn["transaction"]["signatures"][0] == txid, "wrong Solana receipt")
@@ -100,33 +106,38 @@ def solana(intent, txid, rpc):
     require(not txn["meta"].get("innerInstructions"), "unexpected inner transfer")
 
 
-def ethereum(intent, txid, rpc):
+def ethereum(intent, txid, rpc, *, final=True):
     require(rpc("eth_chainId", []) == MAINNET["ETH"], "wrong Ethereum network")
     tx = rpc("eth_getTransactionByHash", [txid])
+    require(isinstance(tx, dict) and tx["hash"] == txid, "Ethereum transfer missing or mismatched")
+    to = intent.recipient.lower()
+    require(tx["to"].lower() == to and tx["from"].lower() != to
+            and qty(tx["value"]) == intent.amount_minor
+            and tx["input"] == "0x" + intent.invoice_marker, "ETH invoice, recipient, or amount mismatch")
+    if not final:
+        return  # Observed, not paid. The pending transaction can still disappear or revert.
     receipt = rpc("eth_getTransactionReceipt", [txid])
-    require(isinstance(tx, dict) and isinstance(receipt, dict) and receipt["status"] == "0x1",
+    require(isinstance(receipt, dict) and receipt["status"] == "0x1",
             "Ethereum transfer missing or failed")
-    require(tx["hash"] == receipt["transactionHash"] == txid, "wrong Ethereum receipt")
+    require(receipt["transactionHash"] == txid and receipt["to"].lower() == to, "wrong Ethereum receipt")
     require(tx["blockHash"] == receipt["blockHash"] and tx["blockNumber"] == receipt["blockNumber"],
             "inconsistent Ethereum inclusion")
     canonical = rpc("eth_getBlockByNumber", [receipt["blockNumber"], False])
     finalized = rpc("eth_getBlockByNumber", ["finalized", False])
     require(canonical["hash"] == receipt["blockHash"] and txid in canonical["transactions"]
             and qty(receipt["blockNumber"]) <= qty(finalized["number"]), "Ethereum payment not finalized")
-    to = intent.recipient.lower()
-    require(tx["to"].lower() == receipt["to"].lower() == to
-            and tx["from"].lower() != to and qty(tx["value"]) == intent.amount_minor
-            and tx["input"] == "0x" + intent.invoice_marker, "ETH invoice, recipient, or amount mismatch")
     require(rpc("eth_getCode", [to, receipt["blockNumber"]]) == "0x", "ETH recipient is not a plain wallet")
 
 
-def bitcoin(intent, txid, rpc):
+def bitcoin(intent, txid, rpc, *, final=True):
     require(rpc("getblockchaininfo", [])["chain"] == MAINNET["BTC"], "wrong Bitcoin network")
     tx = rpc("getrawtransaction", [txid, True])
-    require(tx["txid"] == txid and tx["confirmations"] >= 6, "Bitcoin transfer not confirmed")
-    header = rpc("getblockheader", [tx["blockhash"], True])
-    require(header["hash"] == tx["blockhash"] and header["confirmations"] >= 6
-            and rpc("getblockhash", [header["height"]]) == tx["blockhash"], "Bitcoin block not on best chain")
+    require(isinstance(tx, dict) and tx["txid"] == txid, "Bitcoin transfer missing or mismatched")
+    if final:
+        require(tx.get("confirmations", 0) >= 6, "Bitcoin transfer not confirmed")
+        header = rpc("getblockheader", [tx["blockhash"], True])
+        require(header["hash"] == tx["blockhash"] and header["confirmations"] >= 6
+                and rpc("getblockhash", [header["height"]]) == tx["blockhash"], "Bitcoin block not on best chain")
     require(tx["vin"] and not any("coinbase" in i for i in tx["vin"]), "not a buyer transfer")
     pay = []
     markers = []

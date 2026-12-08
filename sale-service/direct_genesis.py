@@ -11,7 +11,7 @@ import sqlite3
 from zipfile import is_zipfile
 
 from heritage_quotes import fixed_quote, now_utc
-from native_payment_receipts import PaymentIntent, verify
+from native_payment_receipts import PaymentIntent, inspect_chain, verify
 from ownership import init_ownership, record_sale, history
 
 PRODUCT = "MOSUL-GENESIS-000001"
@@ -45,6 +45,9 @@ class GenesisOrderBook:
                     marker TEXT UNIQUE NOT NULL, issued INTEGER NOT NULL, expires INTEGER NOT NULL,
                     quote_json TEXT NOT NULL,
                     receipt TEXT UNIQUE
+                );
+                CREATE TABLE IF NOT EXISTS genesis_native_observations (
+                    receipt_key TEXT PRIMARY KEY, order_id TEXT NOT NULL, first_seen INTEGER NOT NULL
                 );
             """)
             init_ownership(db)
@@ -110,6 +113,45 @@ class GenesisOrderBook:
                 or not compare_digest(row["access_digest"], digest(access))):
             raise PermissionError("order not available")
         return row
+
+    def currency_for(self, order_id, access):
+        with closing(self.connect()) as db:
+            return self._authorized(db,order_id,access)["currency"]
+
+    def observe(self, order_id, access, *, txid, rpc, clock=now_utc):
+        """Persist first-seen after a trusted node proves this is an invoice candidate."""
+        with closing(self.connect()) as db:
+            row = self._authorized(db, order_id, access)
+        intent = PaymentIntent(row["currency"], row["recipient"], int(row["amount_minor"]),
+                               row["marker"], row["issued"], row["expires"])
+        key = inspect_chain(intent, txid, rpc, final=False)
+        checked_at = int(clock().timestamp())
+        with self.write() as db:
+            row = self._authorized(db, order_id, access)
+            existing = db.execute("SELECT order_id,first_seen FROM genesis_native_observations WHERE receipt_key=?",
+                                  (key,)).fetchone()
+            if existing:
+                if existing["order_id"] != order_id:
+                    raise NotAvailable("receipt is already associated with a different order")
+                return existing["first_seen"]
+            if row["receipt"] or not row["issued"] <= checked_at < row["expires"]:
+                raise NotAvailable("invoice closed before payment could be observed")
+            db.execute("INSERT INTO genesis_native_observations VALUES (?,?,?)",
+                       (key,order_id,checked_at))
+        return checked_at
+
+    def confirm_observed(self, order_id, access, *, txid, rpc, now=None):
+        """Use only the durable server observation; finality is independently rechecked."""
+        with closing(self.connect()) as db:
+            row = self._authorized(db, order_id, access)
+            normalized = txid if row["currency"] == "SOL" else txid.lower()
+            key = row["currency"].lower() + ":mainnet:" + normalized
+            time = db.execute(
+                "SELECT first_seen FROM genesis_native_observations WHERE receipt_key=? AND order_id=?",
+                (key,order_id)).fetchone()
+            if time is None:
+                raise NotAvailable("payment has not been observed for this order")
+        return self.confirm(order_id,access,txid=txid,server_first_seen_at=time["first_seen"],rpc=rpc,now=now)
 
     def confirm(self, order_id, access, *, txid, server_first_seen_at, rpc, now=None):
         # Only server-side observations can supply first-seen. Do not expose this method as-is to browsers.

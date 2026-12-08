@@ -15,3 +15,12 @@ Production requires a genuine trusted chain watcher, wallet compatibility and
 quote validation, a fully authorized encrypted collector package for the exact
 approved terms, seller/settlement review, and a verified end-to-end test against
 the deployed service without using customer funds.
+
+## First-seen observation
+
+The loopback integration now calls the same node-facing verifier to identify
+a candidate transaction before finality, and persists the server's first
+successful observation atomically before expiry. Confirmation no longer relies
+on externally injected first-seen results at its HTTP boundary. The fixture
+simulates the node responses; the production node adapter and website route
+are not deployed. A candidate is not payment and never unlocks delivery.
