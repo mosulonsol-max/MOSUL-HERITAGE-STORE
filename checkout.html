@@ -16,7 +16,19 @@
 <p data-en="A digital reconstruction inspired by a documented 1932 source. The Collector Master comes with its certificate and verification files." data-ar="إعادة تصور رقمية مستلهمة من مصدر موثّق من عام 1932. تتضمن نسخة المقتني الشهادة وملفات التحقق.">A digital reconstruction inspired by a documented 1932 source. The Collector Master comes with its certificate and verification files.</p>
 <div class="buy-state" id="checkout-status" role="status"><div class="price"><bdi>100 USD</bdi></div><strong data-en="Direct purchase is not open yet" data-ar="الشراء المباشر غير متاح بعد">Direct purchase is not open yet</strong><span data-en="Orders are not being accepted. Do not send funds." data-ar="لا نقبل الطلبات حاليًا. لا ترسل أي مبلغ.">Orders are not being accepted. Do not send funds.</span></div>
 <section class="terms"><h2 data-en="Digital delivery only" data-ar="التسليم رقمي فقط">Digital delivery only</h2><p data-en="No shipping, no bidding, and no NFT. Copyright is not transferred." data-ar="لا شحن ولا مزايدة ولا NFT. حقوق النشر لا تنتقل.">No shipping, no bidding, and no NFT. Copyright is not transferred.</p><a id="provenance" class="cta" href="provenance.html?asset=MOSUL-GENESIS-000001" data-en="View ownership record" data-ar="عرض سجل الملكية">View ownership record</a></section>
-</div></article></main><footer><a href="catalog.html" data-en="Back to the Heritage collections" data-ar="العودة إلى مجموعات هيريتج">Back to the Heritage collections</a></footer>
+<section id="direct-order" hidden aria-label="Direct checkout">
+<form id="direct-create">
+<label for="direct-currency" data-en="Pay with" data-ar="عملة الدفع">Pay with</label>
+<select id="direct-currency"><option value="SOL">SOL · Solana</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option></select>
+<p><a href="https://mosul-heritage-sale-api.onrender.com/direct/terms" target="_blank" rel="noopener" data-en="Review purchase terms" data-ar="راجع شروط الشراء">Review purchase terms</a></p>
+<label><input type="checkbox" required id="direct-accept"> <span data-en="I accept the current purchase terms." data-ar="أوافق على شروط الشراء الحالية.">I accept the current purchase terms.</span></label>
+<button type="submit" id="direct-submit" data-en="Create invoice" data-ar="أنشئ الفاتورة">Create invoice</button>
+</form>
+<section id="direct-invoice" hidden><pre id="direct-details" dir="ltr" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<form id="direct-check"><label for="direct-txid" data-en="Transaction reference" data-ar="مرجع المعاملة">Transaction reference</label><input id="direct-txid" required maxlength="100" autocomplete="off"><button type="submit" id="direct-verify" data-en="Check payment" data-ar="تحقق من الدفع">Check payment</button></form>
+<button type="button" id="direct-download" hidden data-en="Download digital work" data-ar="تنزيل العمل الرقمي">Download digital work</button></section>
+<p id="direct-note" role="status"></p>
+</section></div></article></main><footer><a href="catalog.html" data-en="Back to the Heritage collections" data-ar="العودة إلى مجموعات هيريتج">Back to the Heritage collections</a></footer>
 </div><script>
 const toggle=document.getElementById("language");
 let lang=new URL(location.href).searchParams.get("lang")==="ar"?"ar":"en";
@@ -29,4 +41,4 @@ function setLanguage(){
 }
 toggle.addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";setLanguage();});
 setLanguage();
-</script></body></html>
+</script><script src="heritage-direct-checkout.js" defer></script></body></html>

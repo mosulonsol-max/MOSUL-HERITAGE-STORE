@@ -24,6 +24,7 @@ from readiness import evaluate_readiness
 from pricing import mosul_usd_quote
 from delivery import load_private_package
 from direct_delivery_candidate import probe as direct_delivery_probe
+from direct_routes import handle as direct_route, load_runtime as load_direct_runtime, ORIGIN as DIRECT_ORIGIN
 from install_delivery_artifact import install_artifact
 
 ROOT = Path(__file__).resolve().parent
@@ -39,6 +40,7 @@ ARTWORK_SIGNING_KEY_B64 = os.environ.get("ARTWORK_SIGNING_KEY_B64", "")
 DELIVERY_PACKAGE_BYTES = b""
 PARKED_READINESS = None
 DIRECT_READINESS = None
+DIRECT_RUNTIME = None
 RPC_URL = os.environ.get("SOLANA_MAINNET_RPC", "https://api.mainnet-beta.solana.com")
 ALLOWED_ORIGIN = os.environ.get("SALE_ALLOWED_ORIGIN", "")
 ADMIN_TOKEN = os.environ.get("SALE_ADMIN_TOKEN", "")
@@ -115,8 +117,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
-        if ALLOWED_ORIGIN:
-            self.send_header("Access-Control-Allow-Origin", ALLOWED_ORIGIN)
+        origin = DIRECT_ORIGIN if self.path.startswith("/direct/") else ALLOWED_ORIGIN
+        if origin:
+            self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
         super().end_headers()
 
@@ -145,6 +148,14 @@ class Handler(BaseHTTPRequestHandler):
             self.headers.get("Authorization", ""), "Bearer " + ADMIN_TOKEN)
 
     def do_OPTIONS(self) -> None:
+        if self.path.startswith("/direct/"):
+            if self.headers.get("Origin") != DIRECT_ORIGIN:
+                return self._json(403, {"error":"origin not allowed"})
+            self.send_response(204)
+            self.send_header("Access-Control-Allow-Methods","GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers","Content-Type, Authorization")
+            self.end_headers()
+            return
         if not self._same_origin():
             return self._json(403, {"error": "origin not allowed"})
         self.send_response(204)
@@ -164,8 +175,9 @@ class Handler(BaseHTTPRequestHandler):
                                                "country": SELLER_COUNTRY,
                                                                                               "support_email": SELLER_SUPPORT_EMAIL}
                                                if SALES_ENABLED else None)})
-        if parsed.path == "/direct/readiness":
-            return self._json(200, DIRECT_READINESS or {"orders_enabled":False,"payment_enabled":False,"delivery_probe":"not_configured"})
+        if parsed.path.startswith("/direct/"):
+            return direct_route(self,"GET",parsed.path,DIRECT_RUNTIME,
+                DIRECT_READINESS or {"orders_enabled":False,"payment_enabled":False,"delivery_probe":"not_configured"})
         if parsed.path == "/readiness":
             return self._json(200, PARKED_READINESS if not SALES_ENABLED and PARKED_READINESS is not None
                               else readiness_snapshot())
@@ -200,6 +212,8 @@ class Handler(BaseHTTPRequestHandler):
         self._json(404, {"error": "not found"})
 
     def do_POST(self) -> None:
+        if self.path.startswith("/direct/"):
+            return direct_route(self,"POST",urlparse(self.path).path,DIRECT_RUNTIME,DIRECT_READINESS or {})
         if not SALES_ENABLED:
             return self._json(503, {"error": "sales are not enabled"})
         if not self._same_origin():
@@ -325,9 +339,10 @@ def parked_readiness() -> dict:
 
 
 def validate_startup() -> None:
-    global DELIVERY_PACKAGE_BYTES, PARKED_READINESS, DIRECT_READINESS
+    global DELIVERY_PACKAGE_BYTES, PARKED_READINESS, DIRECT_READINESS, DIRECT_RUNTIME
     PARKED_READINESS = None
     DIRECT_READINESS = None
+    DIRECT_RUNTIME = None
     enabled = os.environ.get("SALES_ENABLED", "0")
     if enabled not in {"0", "1"}:
         raise SystemExit("SALES_ENABLED must be exactly 0 or 1")
@@ -341,6 +356,12 @@ def validate_startup() -> None:
         PARKED_READINESS = parked_readiness()
         DIRECT_READINESS = direct_delivery_probe(products=ROOT/"products",key=ARTWORK_SIGNING_KEY_B64,
             url=os.environ.get("DIRECT_GENESIS_ARTIFACT_URL"))
+        DIRECT_RUNTIME, direct_blockers = load_direct_runtime(os.environ,ROOT/"products",
+            DB_PATH.parent/"genesis-direct.sqlite3",DIRECT_READINESS)
+        DIRECT_READINESS.update(orders_enabled=DIRECT_RUNTIME is not None,
+            payment_enabled=DIRECT_RUNTIME is not None,blockers=direct_blockers)
+        if DIRECT_RUNTIME:
+            DIRECT_READINESS["terms_sha256"] = DIRECT_RUNTIME.terms_hash
         return
     if not MERCHANT_WALLET or len(DELIVERY_SECRET) < 32:
         raise SystemExit("SALES_MERCHANT_WALLET and a strong DELIVERY_TOKEN_SECRET are required")
