@@ -1,10 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createLedger} from '../src/ledger.mjs';
-const make=()=>createLedger({mint:'test-mint',network:'test',minBurnRaw:1n,maxSupplyRaw:100n});
+const config={mint:'test-mint',network:'test',minBurnRaw:1n,maxSupplyRaw:1000000n,decimals:0};
+const make=()=>createLedger(config);
 const burn={mint:'test-mint',network:'test',finalized:true,success:true,ownerSigned:true,signature:'sig',recipient:'recipient',amount:5n,balanceDelta:5n};
 test('valid burn and certificate preserve supply',()=>{const l=make();l.recordBurn(burn);l.recordCertificate({burn:'sig',id:'cert',finalized:true,amount:5n,recipient:'recipient'});assert.deepEqual(l.snapshot(),{burned:5n,certified:5n,pending:0});});
 test('reject replay',()=>{const l=make();l.recordBurn(burn);assert.throws(()=>l.recordBurn(burn));});
 test('reject unfinalized or unauthorized burn',()=>{for(const patch of [{finalized:false},{ownerSigned:false},{mint:'other'},{balanceDelta:4n}])assert.throws(()=>make().recordBurn({...burn,...patch}));});
 test('reject forged certificate',()=>{const l=make();l.recordBurn(burn);assert.throws(()=>l.recordCertificate({burn:'sig',id:'fake',finalized:true,amount:6n,recipient:'recipient'}));});
-test('reject excessive supply',()=>assert.throws(()=>make().recordBurn({...burn,amount:101n,balanceDelta:101n})));
+test('reject excessive supply',()=>assert.throws(()=>make().recordBurn({...burn,amount:1000001n,balanceDelta:1000001n})));
+test('reject mainnet and incorrect cap',()=>{for(const patch of [{network:'main'},{maxSupplyRaw:1000001n},{maxSupplyRaw:999999n}])assert.throws(()=>createLedger({...config,...patch}));});
+test('cumulative cap and unchanged state after rejection',()=>{const l=make();l.recordBurn({...burn,amount:1000000n,balanceDelta:1000000n});assert.throws(()=>l.recordBurn({...burn,signature:'second'}));assert.deepEqual(l.snapshot(),{burned:1000000n,certified:0n,pending:1});});
+test('certificate ID uniqueness across burns',()=>{const l=make();l.recordBurn(burn);l.recordBurn({...burn,signature:'second'});const c={burn:'sig',id:'cert',finalized:true,amount:5n,recipient:'recipient'};l.recordCertificate(c);assert.throws(()=>l.recordCertificate({...c,burn:'second'}));});
