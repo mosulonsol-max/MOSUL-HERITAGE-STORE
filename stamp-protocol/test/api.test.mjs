@@ -26,7 +26,10 @@ test('public dashboard and API status load, with ledger closed by default', asyn
   assert.equal(page.status, 200);
   assert.match(await page.text(), /Quantum-Ready Security/i);
   const status = await request('/api/status');
-  assert.equal((await status.json()).systems.length, 13);
+  const statusBody = await status.json();
+  assert.equal(statusBody.systems.length, 13);
+  assert.equal(statusBody.decimals, 6);
+  assert.equal(statusBody.maxSupplyRaw, '1000000000000');
   assert.equal((await request('/api/ledger')).status, 401);
   assert.equal((await request('/api/commands', issuer, {})).status, 401);
 });

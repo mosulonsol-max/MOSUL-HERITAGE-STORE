@@ -1,0 +1,6 @@
+Render browser inspection
+URL: https://qstamp-sandbox.onrender.com/
+Commit: 17cd9dd84f0f010f7f01ff521b2512085ba9d678
+Observed 2026-12-08 17:30 Asia/Baghdad
+PASS: Dashboard rendered public status from API, showed all 13 modules and refreshed the displayed timestamp on demand.
+Authenticated workflows were exercised independently over HTTPS (render-api.json) and with local Chromium (browser-check.txt).

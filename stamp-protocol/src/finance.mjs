@@ -3,6 +3,7 @@ import { supplyCapRaw } from './supply.mjs';
 
 const decimals = 6;
 const cap = supplyCapRaw(decimals);
+export const sandboxSupply = Object.freeze({ decimals, maxSupplyRaw: String(cap) });
 const identifier = /^[a-zA-Z0-9_-]{1,64}$/;
 
 export class CommandError extends Error {}
@@ -179,7 +180,7 @@ export function openFinance(path, principals, clock = () => new Date().toISOStri
     try {
       const [liquid, vault] = ownBalance(actor);
       const result = {
-        decimals, maxSupplyRaw: String(cap), totalSupplyRaw: String(supply.get().total),
+        ...sandboxSupply, totalSupplyRaw: String(supply.get().total),
         accounts: [{ id: actor, balanceRaw: String(liquid) }], vaultRaw: String(vault),
         events: recent.all(actor, actor).map(row => JSON.parse(row.receipt)),
         invoices: invoices.all(actor, actor).map(row => ({

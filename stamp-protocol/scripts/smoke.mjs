@@ -20,6 +20,7 @@ assert.match((await get('/console.css')).headers.get('content-type'), /^text\/cs
 assert.match((await get('/console.mjs')).headers.get('content-type'), /^text\/javascript/);
 const status = await (await get('/api/status')).json();
 assert.equal(status.systems.length, 13);
+assert.equal(status.maxSupplyRaw, '1000000000000');
 assert.equal(status.targetInitialPriceUsd, 1);
 assert.equal(status.targetInitialFdvUsd, 1000000);
 await get('/api/ledger', 401);

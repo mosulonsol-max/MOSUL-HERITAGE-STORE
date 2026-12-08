@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
-import { CommandError, openFinance } from './finance.mjs';
+import { CommandError, openFinance, sandboxSupply } from './finance.mjs';
 import { createRiskEngine } from './risk.mjs';
 import { createGovernance, GovernanceError } from './governance.mjs';
 import { openAssetFactory } from './factory.mjs';
@@ -93,7 +93,7 @@ export function createQstampServer({ path = ':memory:', principals = [] } = {}) 
       if (req.method === 'GET' && route === '/api/status') {
         return respond(res, 200, {
           environment: principals.length ? 'Sandbox' : 'Read-only sandbox',
-          systems, targetInitialPriceUsd: 1, targetInitialFdvUsd: 1000000, risk: risk.status(),
+          systems, ...sandboxSupply, targetInitialPriceUsd: 1, targetInitialFdvUsd: 1000000, risk: risk.status(),
         });
       }
       const isSnapshot = req.method === 'GET' && route === '/api/ledger';
