@@ -20,6 +20,7 @@ class CostingTests(unittest.TestCase):
         self.assertEqual(p["cost_usd_cents"],3680)
         self.assertEqual(p["formula_price_usd_cents"],11040)
         self.assertFalse(p["publishes_price"])
+        self.assertFalse(p["pricing_floor_applied"])
 
     def test_missing_or_unreviewed_cost_never_issues_price(self):
         x=sheet();del x["costs"]["rights_and_research"]
@@ -27,6 +28,7 @@ class CostingTests(unittest.TestCase):
         r=calculate(x)
         self.assertEqual(set(r["missing_categories"]),{"rights_and_research","packaging_and_delivery"})
         self.assertIsNone(r["cost_usd_cents"]);self.assertIsNone(r["formula_price_usd_cents"])
+        self.assertEqual(r["minimum_sale_price_usd_cents"],9000)
 
     def test_keep_approved_genesis_price_and_flag_difference(self):
         x=sheet();x["asset_id"]=APPROVED_GENESIS
@@ -49,13 +51,24 @@ class CostingTests(unittest.TestCase):
         x=sheet()
         for lines in x["costs"].values(): lines[0]["basis"]="documented_zero"
         x["costs"]["generation_and_compute"][0].update(basis="actual_usd",usd="1.005")
-        self.assertEqual(calculate(x)["formula_price_usd_cents"],303)
+        self.assertEqual(calculate(x)["cost_usd_cents"],101)
+        self.assertEqual(calculate(x)["formula_price_usd_cents"],9000)
 
-    def test_zero_does_not_auto_price_and_float_rejected(self):
+    def test_documented_zero_uses_floor_but_float_rejected(self):
         x=sheet()
         for lines in x["costs"].values(): lines[0]["basis"]="documented_zero"
-        self.assertEqual(calculate(x)["status"],"zero_cost_review")
-        self.assertIsNone(calculate(x)["formula_price_usd_cents"])
+        self.assertEqual(calculate(x)["cost_usd_cents"],0)
+        self.assertEqual(calculate(x)["pricing_cost_usd_cents"],3000)
+        self.assertEqual(calculate(x)["formula_price_usd_cents"],9000)
         x["costs"]["generation_and_compute"][0].update(basis="actual_usd",usd=1.1)
         with self.assertRaisesRegex(ValueError,"decimal string"):
             calculate(x)
+
+    def test_cost_floor_does_not_change_measured_cost(self):
+        x=sheet()
+        for lines in x["costs"].values(): lines[0]["basis"]="documented_zero"
+        x["costs"]["concept_and_design"][0].update(basis="actual_usd",usd="29.00")
+        r=calculate(x)
+        self.assertEqual(r["cost_usd_cents"],2900)
+        self.assertEqual(r["formula_price_usd_cents"],9000)
+        self.assertTrue(r["pricing_floor_applied"])

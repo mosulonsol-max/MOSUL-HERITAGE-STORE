@@ -15,8 +15,12 @@ The tool expects the product ID and six named category arrays (from
 internal evidence reference, and explicit review. See the automated tests
 for placeholder examples, never actual merchandise values. Unknown costs do
 not count as zero. Where a category has no cost, record a documented zero.
-Round total USD cost to cents once; a positive, complete cost is multiplied
-by three. This makes a proposed price, not an automatically live listing. The
+Round the total documented USD cost to cents once. The seller approved a
+minimum pricing basis of USD 30.00 per work, so the formula price is three times
+the greater of that floor and the complete recorded cost (a USD 90.00 sale
+floor). Preserve actual cost separately and flag whenever the floor is applied.
+An incomplete cost record still yields no proposed price; a floor is not evidence.
+This makes a proposed price, not an automatically live listing. The
 eventual checkout converts the fixed USD asking price to the selected coin.
 Market comparable prices are a distinct, optional reference.
 

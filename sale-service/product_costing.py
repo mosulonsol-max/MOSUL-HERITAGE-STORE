@@ -11,6 +11,7 @@ CATEGORIES = (
     "rights_and_research", "packaging_and_delivery", "allocated_overhead",
 )
 PRICE_MULTIPLIER = 3
+MIN_PRICING_COST_USD_CENTS = 3000
 APPROVED_GENESIS = "MOSUL-GENESIS-000001"
 EXISTING_GENESIS_USD_CENTS = 10000
 ASSET_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", re.ASCII)
@@ -92,13 +93,17 @@ def calculate(record):
             total += amount(line)
     established = EXISTING_GENESIS_USD_CENTS if asset_id == APPROVED_GENESIS else None
     cost = None if missing else cents(total)
-    proposed = PRICE_MULTIPLIER * cost if cost is not None and cost > 0 else None
+    pricing_cost = None if cost is None else max(cost, MIN_PRICING_COST_USD_CENTS)
+    proposed = None if pricing_cost is None else PRICE_MULTIPLIER * pricing_cost
     return {
         "asset_id": asset_id,
         "currency": "USD",
-        "status": "incomplete" if missing else ("costed" if proposed is not None else "zero_cost_review"),
+        "status": "incomplete" if missing else "costed",
         "missing_categories": missing,
         "cost_usd_cents": cost,
+        "pricing_cost_usd_cents": pricing_cost,
+        "minimum_sale_price_usd_cents": PRICE_MULTIPLIER * MIN_PRICING_COST_USD_CENTS,
+        "pricing_floor_applied": cost is not None and cost < MIN_PRICING_COST_USD_CENTS,
         "formula_price_usd_cents": proposed,
         "existing_approved_price_usd_cents": established,
         "price_review_needed": established is not None and proposed is not None and established != proposed,
