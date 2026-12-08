@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createLedger} from '../src/ledger.mjs';
+const make=()=>createLedger({mint:'test-mint',network:'test',minBurnRaw:1n,maxSupplyRaw:100n});
+const burn={mint:'test-mint',network:'test',finalized:true,success:true,ownerSigned:true,signature:'sig',recipient:'recipient',amount:5n,balanceDelta:5n};
+test('valid burn and certificate preserve supply',()=>{const l=make();l.recordBurn(burn);l.recordCertificate({burn:'sig',id:'cert',finalized:true,amount:5n,recipient:'recipient'});assert.deepEqual(l.snapshot(),{burned:5n,certified:5n,pending:0});});
+test('reject replay',()=>{const l=make();l.recordBurn(burn);assert.throws(()=>l.recordBurn(burn));});
+test('reject unfinalized or unauthorized burn',()=>{for(const patch of [{finalized:false},{ownerSigned:false},{mint:'other'},{balanceDelta:4n}])assert.throws(()=>make().recordBurn({...burn,...patch}));});
+test('reject forged certificate',()=>{const l=make();l.recordBurn(burn);assert.throws(()=>l.recordCertificate({burn:'sig',id:'fake',finalized:true,amount:6n,recipient:'recipient'}));});
+test('reject excessive supply',()=>assert.throws(()=>make().recordBurn({...burn,amount:101n,balanceDelta:101n})));
