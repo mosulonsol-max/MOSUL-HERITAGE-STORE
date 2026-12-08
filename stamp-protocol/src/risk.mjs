@@ -1,3 +1,5 @@
+import { createMemoryRiskStore, createSqliteRiskStore } from './risk-store.mjs';
+
 export const RISK_FEATURES = Object.freeze([
   'amountAnomaly',
   'transactionVelocity',
@@ -92,18 +94,37 @@ function train(observations) {
   return Object.freeze({ bias: model.bias, weights: Object.freeze(weights) });
 }
 
-export function createRiskEngine() {
-  let active = { revision: 0, model: BASELINE };
-  let previous;
-  let nextRevision = 1;
+function validRevision(value) {
+  const { revision, model } = value ?? {};
+  return Number.isSafeInteger(revision) && revision >= 0 && Number.isFinite(model?.bias) &&
+    Math.abs(model.bias) <= 54 && Array.isArray(model.weights) &&
+    model.weights.length === RISK_FEATURES.length &&
+    model.weights.every((weight) => Number.isFinite(weight) && weight >= 0 && weight <= 54);
+}
+
+function validateState(state) {
+  const { active, previous, nextRevision, version } = state ?? {};
+  if (version !== 1 || !validRevision(active) || !Number.isSafeInteger(nextRevision) ||
+      nextRevision <= active.revision || (previous !== null &&
+      (!validRevision(previous) || previous.revision >= active.revision))) {
+    throw new Error('invalid persisted risk model state');
+  }
+  return state;
+}
+
+export function createRiskEngine({ databasePath } = {}) {
+  const initial = { version: 1, active: { revision: 0, model: BASELINE }, previous: null, nextRevision: 1 };
+  const store = databasePath === undefined ? createMemoryRiskStore(initial)
+    : createSqliteRiskStore(databasePath, initial, validateState);
 
   return Object.freeze({
     score(signals) {
+      const { active } = store.read();
       const score = probability(active.model, vectorize(signals));
       return Object.freeze({ score, flagged: score >= THRESHOLD, revision: active.revision });
     },
     evaluate(observations) {
-      return measure(active.model, readObservations(observations));
+      return measure(store.read().active.model, readObservations(observations));
     },
     retrain({ training, validation }) {
       const trainSet = readObservations(training);
@@ -116,26 +137,47 @@ export function createRiskEngine() {
         throw new RangeError('training and validation overlap');
       }
       const candidate = train(trainSet);
-      const incumbent = measure(active.model, validationSet);
       const results = measure(candidate, validationSet);
-      const accepted = results.precision >= Math.max(MINIMUM_PRECISION, incumbent.precision) &&
-        results.recall >= Math.max(MINIMUM_RECALL, incumbent.recall) &&
-        results.specificity >= incumbent.specificity &&
-        results.brierScore < incumbent.brierScore;
-      if (accepted) {
-        previous = active;
-        active = { revision: nextRevision++, model: candidate };
-      }
-      return Object.freeze({ accepted, incumbent, candidate: results, revision: active.revision });
+      return store.update((state) => {
+        const { active, nextRevision } = state;
+        const incumbent = measure(active.model, validationSet);
+        const accepted = results.precision >= Math.max(MINIMUM_PRECISION, incumbent.precision) &&
+          results.recall >= Math.max(MINIMUM_RECALL, incumbent.recall) &&
+          results.specificity >= incumbent.specificity &&
+          results.brierScore < incumbent.brierScore;
+        const revision = accepted ? nextRevision : active.revision;
+        const result = Object.freeze({ accepted, incumbent, candidate: results, revision });
+        const event = {
+          type: accepted ? 'promoted' : 'rejected', revision, incumbentRevision: active.revision,
+          incumbent, candidate: results,
+        };
+        if (!accepted) return { state, result, event };
+        if (!Number.isSafeInteger(nextRevision + 1)) throw new RangeError('risk model revision exhausted');
+        const promoted = { ...state, active: { revision, model: candidate }, previous: active,
+          nextRevision: nextRevision + 1 };
+        return { state: promoted, result, event };
+      });
     },
     rollback() {
-      if (!previous) return false;
-      active = previous;
-      previous = undefined;
-      return true;
+      return store.update((state) => {
+        const { active, previous } = state;
+        if (!previous) return { state, result: false };
+        return {
+          state: { ...state, active: previous, previous: null },
+          result: true,
+          event: { type: 'rolled-back', revision: previous.revision, incumbentRevision: active.revision },
+        };
+      });
     },
     status() {
+      const { active, previous } = store.read();
       return Object.freeze({ revision: active.revision, canRollback: Boolean(previous), advisory: true });
+    },
+    history(limit = 20) {
+      return store.history(limit);
+    },
+    close() {
+      store.close();
     },
   });
 }

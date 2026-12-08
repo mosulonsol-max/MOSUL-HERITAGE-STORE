@@ -6,8 +6,8 @@ import { createQstampServer } from '../src/server.mjs';
 const issuer = 'test_issuer_token_12345678901234567890';
 const member = 'test_member_token_12345678901234567890';
 
-async function start(t, principals) {
-  const server = createQstampServer({ principals });
+async function start(t, principals, options = {}) {
+  const server = createQstampServer({ principals, ...options });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   t.after(() => new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve())));
@@ -86,4 +86,60 @@ test('factory and governance routes bind mutations to the authenticated identity
     type: 'vote', id: 'proposal', choice: 'no',
   })).status, 200);
   assert.equal((await (await request('/api/governance', issuer)).json()).proposals.length, 1);
+});
+
+test('issuer can pause and resume all sandbox commands with recorded incident actions', async t => {
+  const request = await start(t, [
+    { id: 'issuer', role: 'issuer', token: issuer }, { id: 'buyer', role: 'member', token: member },
+  ]);
+  assert.equal((await request('/api/shield', member)).status, 403);
+  assert.equal((await request('/api/shield', issuer, { held: true })).status, 200);
+  const cmd = { id: 'hold-test', type: 'issue', recipient: 'buyer', amountRaw: '10' };
+  assert.equal((await request('/api/commands', issuer, cmd)).status, 503);
+  assert.equal((await request('/api/ledger', member)).status, 200);
+  assert.equal((await request('/api/shield', issuer, { held: false })).status, 200);
+  assert.equal((await request('/api/commands', issuer, cmd)).status, 200);
+  const state = await (await request('/api/shield', issuer)).json();
+  assert.equal(state.held, false);
+  assert.deepEqual(state.events.map(event => event.category), ['incident-release', 'incident-hold']);
+});
+
+test('bridge evidence routes reserve once and revalidate without crediting any account', async t => {
+  const chain = 'solana-devnet';
+  const transactionId = '3'.repeat(88);
+  const evidence = {
+    chain, transactionId, blockId: '4'.repeat(44), position: 123, confidence: 'finalized',
+    confirmations: null, replayKey: chain + ':' + transactionId, operators: ['one', 'two'],
+    checkedAt: new Date().toISOString(),
+  };
+  const request = await start(t, [
+    { id: 'issuer', role: 'issuer', token: issuer }, { id: 'buyer', role: 'member', token: member },
+  ], { bridgeVerifiers: { [chain]: { verify: async () => evidence, revalidate: async () => evidence } } });
+  const command = { type: 'consume', chain, transactionId };
+  assert.equal((await request('/api/bridge', member, command)).status, 403);
+  assert.equal((await request('/api/bridge', issuer, command)).status, 200);
+  const replay = await request('/api/bridge', issuer, command);
+  assert.equal((await replay.json()).code, 'REPLAY');
+  const validated = await request('/api/bridge', issuer, { ...command, type: 'revalidate' });
+  assert.equal((await validated.json()).revision, 2);
+  const listing = await (await request('/api/bridge', issuer)).json();
+  assert.equal(listing.evidence[0].state, 'confirmed');
+  const ledger = await (await request('/api/ledger', issuer)).json();
+  assert.equal(ledger.totalSupplyRaw, '0');
+});
+
+test('risk scoring is advisory and limited to an authenticated issuer', async t => {
+  const { RISK_FEATURES } = await import('../src/risk.mjs');
+  const request = await start(t, [
+    { id: 'issuer', role: 'issuer', token: issuer }, { id: 'buyer', role: 'member', token: member },
+  ]);
+  assert.equal((await request('/api/risk', member)).status, 403);
+  assert.equal((await request('/api/risk', issuer, { unexpected: 1 })).status, 400);
+  const signals = Object.fromEntries(RISK_FEATURES.map(feature => [feature, 1]));
+  const verdict = await request('/api/risk', issuer, signals);
+  assert.equal(verdict.status, 200);
+  assert.equal((await verdict.json()).flagged, true);
+  const status = await (await request('/api/risk', issuer)).json();
+  assert.equal(status.advisory, true);
+  assert.deepEqual(status.history, []);
 });

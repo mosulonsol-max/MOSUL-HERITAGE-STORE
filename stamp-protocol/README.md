@@ -135,3 +135,62 @@ travel-rule, privacy, consumer protection and reporting obligations by
 jurisdiction. The [Central Bank of Iraq statement](https://cbi.iq/news/print_news/1866)
 warns about dealing in digital currencies. Verify current Iraqi rules and any
 applicable restrictions with local counsel before commercial operation. The [FATF virtual asset guidance](https://www.fatf-gafi.org/en/publications/fatfrecommendations/documents/guidance-rba-virtual-assets-2021.html) describes licensing, registration, and AML/CFT considerations for VASPs.
+
+## Quantum, AI, Bridge and Shield operations
+
+These workflows operate on sandbox state. Set `QSTAMP_DB` to a private
+SQLite path on a persistent volume to retain the model, bridge reservations
+and incident history. The default runtime uses ephemeral in-memory storage.
+The free hosted service does not supply durable storage.
+
+| Method and path | Access | Operation |
+|---|---|---|
+| GET /api/risk | Issuer | Advisory model revision and promotion history |
+| POST /api/risk | Issuer | Score the four normalized features `amountAnomaly`, `transactionVelocity`, `authenticationAnomaly` and `policyViolations` |
+| GET /api/bridge | Issuer | List up to 50 evidence reservations for the authenticated issuer |
+| POST /api/bridge | Issuer | `consume` or `revalidate` using `type`, `chain`, and `transactionId`; include `blockId` for Zcash consumption |
+| GET /api/shield | Issuer | Incident hold state and recent incident events |
+| POST /api/shield | Issuer | Set `{"held":true}` to pause new sandbox mutations, or `{"held":false}` to resume |
+
+**Quantum.** Operate `scripts/quantum-keys.mjs` against a separate private
+database and a file containing 32 random bytes with permissions 0600.
+Local operators can create, rotate and revoke versioned signing keys.
+The online registry protects private records at rest; keep its storage key
+separate from its database and offline recovery key. A sealed public
+verification history preserves previous signatures through recovery, while
+fresh signing keys are issued. Use the corresponding `kem-*` commands
+for encryption recipients. Rotation retains retired decrypt-only keys
+within the recovery window, and revocation ends use immediately. Pin the recovery digest independently and
+use an empty target database. These are application keys, separate from
+Solana, Zcash, and production custody keys.
+
+**AI.** Use `node scripts/risk-lifecycle.mjs status DATABASE` or replace
+`status` with `history` or `rollback`. The `evaluate` command takes
+`DATABASE DATASET.json`; `retrain` takes
+`DATABASE TRAINING.json VALIDATION.json`. Provide held-out labeled data
+with distinct observation IDs and groups. The engine stores promotion
+decisions and previous model state rather than source observations. A
+failed candidate leaves the incumbent active. Automatic production
+training and code changes remain outside this advisory workflow.
+
+**Bridge.** The service defaults to Solana Devnet public RPC with Solana
+and OnFinality. Set `QSTAMP_BRIDGE_PROVIDERS` to a JSON object with chain
+names and arrays of two to five independently controlled RPC operators.
+Each entry accepts `id` and `endpoint`; Zcash additionally accepts
+`authorization`. Supported keys are `solana-devnet` and
+`zcash-testnet`. Configure only trusted endpoint origins. A reservation
+remains single-use even if the observation later becomes unconfirmed or
+the block changes. Its result provides evidence only and grants no funds
+or cross-chain credit. Live Solana persistence and revalidation evidence
+is under `evidence/`. Zcash quorum requires a second independent testnet
+operator.
+
+**Shield.** Check the issuer incident history before resuming a hold. The
+failed authentication limiter is process-local and records threshold
+events without addresses, tokens or request bodies. To take a consistent
+backup, run `node scripts/shield-backup.mjs LIVE.sqlite NEW.sqlite`.
+The command verifies SQLite integrity and creates the destination with
+private permissions, leaving an existing destination intact. Restore into
+an offline sandbox and verify its balances and hold state before serving
+requests. Independent penetration testing and external monitoring remain
+release gates.
