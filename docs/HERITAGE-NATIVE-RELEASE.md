@@ -40,3 +40,11 @@ is not a suitable substitute for a per-invoice attribution scheme by amount alon
 
 The verifier unit tests use fabricated node responses. They demonstrate program
 checks, not node integration or public wallet compatibility.
+
+The staged HTTPS node transport allows read operations only, refuses redirects,
+preserves Bitcoin decimal precision and checks response IDs. Set a trusted
+per-network operator endpoint and verify chain identity before routing orders.
+There is no automatic selection of a public RPC, no node credentials in the
+repository, and no transaction-signing or sending operation. BTC needs a
+node that can resolve confirmed historical transactions (such as a properly
+configured txindex) as well as current pending transfers.
