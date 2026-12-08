@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heritage | Checkout rehearsal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#202622;background:#f7f3e9}main{max-width:680px;margin:36px auto;padding:0 16px}h1{font:3rem Georgia,serif;margin:.25em 0}article{padding:20px;background:#fffdfa;border:1px solid #d5c9b6;border-radius:12px}label{display:block;margin:.65em 0}select,input,button{font:inherit}select,input[type=text],button{padding:10px;width:100%;border:1px solid #b7b3a7;border-radius:6px}button{background:#173c32;color:white;cursor:pointer;margin-top:10px}button:disabled{opacity:.55;cursor:default}.notice{font-weight:700;color:#762f23}output{display:block;min-height:1.5em;margin:12px 0}li{overflow-wrap:anywhere}
+</style></head><body><main>
+<p class="notice">Simulation only. No funds, wallet addresses, or real artwork transfers.</p>
+<h1>Heritage</h1><p>A collection of historical places and stories.</p>
+<article><h2>Archive Sample · Checkout rehearsal</h2>
+<form id="form">
+<label>Payment currency<select id="coin"><option>SOL</option><option>BTC</option><option>ETH</option></select></label>
+<label>Buyer alias (optional)<input id="alias" type="text" maxlength="40" autocomplete="off"></label>
+<label><input type="checkbox" id="consent"> Display my alias publicly in the demo history</label>
+<label><input type="checkbox" id="resale" disabled> Authorize resale as the current demo holder</label>
+<button id="quote" type="submit">Create simulated invoice</button>
+</form>
+<output id="result" aria-live="polite"></output>
+<button id="simulate" type="button" disabled>Simulate payment confirmation</button>
+<p><a id="download" hidden>Download the sample delivery file</a></p>
+<h2>Purchase and resale history</h2><ol id="history"></ol>
+</article></main>
+<script>
+const $=(id)=>document.getElementById(id), api=async(path,body)=>{
+ const response=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+ const data=await response.json();if(!response.ok)throw new Error(data.error);return data;
+};
+let invoice=null, owner=null;
+async function refresh(){
+ const records=await api('/ownership/HERITAGE-REHEARSAL-0001');
+ $('history').replaceChildren(...records.events.map(event=>{
+   const li=document.createElement('li');li.textContent=[event.kind,event.public_alias||'Private buyer',event.currency,event.occurred_at].join(' · ');return li;
+ }));
+}
+$('form').onsubmit=async(event)=>{
+ event.preventDefault();$('quote').disabled=true;$('simulate').disabled=true;$('download').hidden=true;invoice=null;
+ try{
+  invoice=await api('/demo/invoices',{asset:$('coin').value,alias:$('alias').value,public_consent:$('consent').checked,seller_owner_token:$('resale').checked?owner:null});
+  const q=invoice.quote;$('result').textContent=q.amount+' '+q.asset+' | USD '+q.reference_usd+' | '+q.source+' | Expires '+q.expires_at_utc;
+  $('simulate').disabled=false;
+ }catch(e){$('result').textContent=e.message}finally{$('quote').disabled=false}
+};
+$('simulate').onclick=async()=>{
+ $('simulate').disabled=true;
+ try{
+  const receipt=await api('/demo/simulate',{invoice_id:invoice.invoice_id,demo_access:invoice.demo_access});
+  owner=receipt.demo_owner_token;$('resale').disabled=false;$('result').textContent='Simulated payment verified.';
+  $('download').href=receipt.demo_download;$('download').hidden=false;
+  await refresh();
+ }catch(e){$('result').textContent=e.message}
+};
+refresh().catch(e=>{$('result').textContent=e.message});
+</script></body></html>
