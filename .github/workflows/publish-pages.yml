@@ -11,6 +11,8 @@ on:
       - 'wallet-proof.html'
       - 'heritage-wallet-proof.html'
       - 'heritage-wallet-proof.js'
+      - 'heritage-seller-direct.html'
+      - 'heritage-seller-direct.js'
       - 'wallet-proof.js'
       - 'wallet-proof.css'
       - 'docs/WHITEPAPER.md'
@@ -37,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/docs _site/generated _site/auction-product
-          cp index.html catalog.html collections.json provenance.html checkout.html wallet-proof.html wallet-proof.js wallet-proof.css heritage-wallet-proof.html heritage-wallet-proof.js _site/
+          cp index.html catalog.html collections.json provenance.html checkout.html wallet-proof.html wallet-proof.js wallet-proof.css heritage-wallet-proof.html heritage-wallet-proof.js heritage-seller-direct.html heritage-seller-direct.js _site/
           cp docs/WHITEPAPER.md docs/TOKEN-VERIFICATION.md docs/SALE-TERMS.md _site/docs/
           if git ls-remote --exit-code origin refs/heads/artwork-data >/dev/null 2>&1; then
             git fetch --depth=1 origin artwork-data
@@ -57,6 +59,8 @@ jobs:
           test -s _site/wallet-proof.js
           test -s _site/heritage-wallet-proof.html
           test -s _site/heritage-wallet-proof.js
+          test -s _site/heritage-seller-direct.html
+          test -s _site/heritage-seller-direct.js
           test -s _site/docs/SALE-TERMS.md
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

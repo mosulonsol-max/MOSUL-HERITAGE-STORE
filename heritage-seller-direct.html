@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Heritage | اعتماد شروط البيع المباشر</title>
+<link rel="stylesheet" href="wallet-proof.css"><script src="heritage-seller-direct.js" defer></script>
+</head><body><main>
+<p class="eyebrow">Heritage / Solana</p><h1>اعتماد البائع لشروط Genesis</h1>
+<p>Genesis 000001 بسعر ثابت 100 دولار. راجع ملف الشروط المرسل في المحادثة. توقيع الرسالة يعتمد الشروط لهذه القطعة فقط، ولا يفتح الدفع أو يرسل أموالًا.</p>
+<section><h2>١. راجع الرسالة</h2><pre id="message" dir="ltr"></pre><label><input id="accept" type="checkbox"> قرأت الشروط وأوافق على اعتماد هذه النسخة للبيع المباشر بعد التحقق. </label></section>
+<section><h2>٢. اربط المحفظة ووقّع</h2>
+<div class="buttons"><button id="connect" type="button" disabled>ربط المحفظة</button><button id="sign" type="button" disabled>توقيع رسالة فقط</button></div>
+<p id="status" role="status" aria-live="polite">لم تُربط محفظة بعد.</p></section>
+<section><h2>٣. انسخ الإثبات</h2>
+<textarea id="proof" rows="9" readonly dir="ltr" aria-label="إثبات التوقيع"></textarea>
+<div class="buttons"><button id="copy" type="button" disabled>نسخ الإثبات</button></div></section>
+<p class="warning">إذا ظهر طلب تحويل أو موافقة على معاملة، ألغِ الطلب. اعتماد البائع لشروط Genesis لا ينقل ملكية قانونية.</p>
+</main></body></html>
