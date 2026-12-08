@@ -20,10 +20,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ai-engine"))
 from mosul_ai.provenance import sign_record
+from mosul_ai.collections import resolve
 
 from PIL import Image, ImageDraw, ImageFont
 
-MAX_ITEMS = 120
 MIN_SALES = 5
 MAX_AGE_DAYS = 90
 DIRECTIONS = [
@@ -56,9 +56,10 @@ def request_json(url, method="GET", payload=None, api_key=None):
     except urllib.error.URLError:
         raise ValueError("Provider endpoint could not be reached") from None
 
-def prompt_for(now):
-    index = now.hour % len(DIRECTIONS)
-    title, direction = DIRECTIONS[index]
+def prompt_for(now, collection=None):
+    directions = (collection or {}).get("directions") or DIRECTIONS
+    index = (now.toordinal() + now.hour) % len(directions)
+    title, direction = directions[index]
     prompt = (
         "Create one original, high-quality digital artwork for a cultural collectibles preview. "
         + direction + " The scene is interpretive contemporary art, not a documentary photograph, "
@@ -69,14 +70,14 @@ def prompt_for(now):
 
 GENERATION_DETAILS = {}
 
-def get_png(prompt, output_file):
+def get_png(prompt, output_file, *, allow_legacy_reference=True):
     backend = os.environ.get("ARTWORK_BACKEND", "cpu-free").strip().casefold()
     if backend in {"flux-local", "cpu-free"}:
         generator_name = "generate_flux.py" if backend == "flux-local" else "generate_cpu.py"
         generator = Path(__file__).with_name(generator_name)
         command = [sys.executable, str(generator), "--prompt", prompt, "--output", str(output_file)]
         reference_query = os.environ.get("ARTWORK_REFERENCE_QUERY", "").strip()
-        if backend == "flux-local" and reference_query:
+        if backend == "flux-local" and reference_query and allow_legacy_reference:
             command.extend(["--reference-query", reference_query])
         completed = subprocess.run(command, check=True, capture_output=True, text=True, timeout=3600)
         for line in reversed(completed.stdout.splitlines()):
@@ -146,7 +147,7 @@ def watermark_preview(raw):
         font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", max(18, image.width // 44))
     except OSError:
         font = ImageFont.load_default()
-    label = "MOSUL HERITAGE  |  PREVIEW  |  NOT FOR SALE"
+    label = "HERITAGE  |  PREVIEW  |  NOT FOR SALE"
     draw.text((image.width // 30, band_height // 3), label, font=font, fill=(255, 250, 239, 255))
     image.alpha_composite(band, (0, image.height - band_height))
     output = io.BytesIO()
@@ -219,12 +220,14 @@ def main():
             Path(output_file).write_text("ready=false\n", encoding="utf-8")
         return 0
     now = utc_now()
-    title, prompt = prompt_for(now)
+    collection = resolve(os.environ.get("ARTWORK_COLLECTION") or None, now)
+    title, prompt = prompt_for(now, collection)
+    GENERATION_DETAILS.clear()
     prompt += " Variation key " + now.strftime("%Y-%m-%dT%H") + " UTC; create a distinct composition."
     title += " — " + now.strftime("%Y-%m-%d %H:00 UTC")
     with tempfile.TemporaryDirectory(prefix="mosul-artwork-") as temp_dir:
         raw_path = Path(temp_dir) / "unwatermarked.png"
-        raw = get_png(prompt, raw_path)
+        raw = get_png(prompt, raw_path, allow_legacy_reference=collection["id"] == "mosul")
     if raw is None:
         print("Image provider is not configured; no image was generated.")
         if output_file:
@@ -246,6 +249,7 @@ def main():
     record = {
         "id": identifier,
         "title": title,
+        "collection_id": collection["id"],
         "prompt": prompt,
         "model": GENERATION_DETAILS.get("model", os.environ.get("ARTWORK_MODEL", "provider-default")),
         "model_revision": GENERATION_DETAILS.get("model_revision"),
@@ -268,8 +272,8 @@ def main():
     signing_key = os.environ.get("ARTWORK_SIGNING_KEY_B64", "").strip()
     if signing_key:
         try:
-            record["provenance_signature"] = sign_record(record, signing_key)
             record["watermark_status"] = "Watermarked public preview with a signed provenance record."
+            record["provenance_signature"] = sign_record(record, signing_key)
         except ValueError:
             raise ValueError("ARTWORK_SIGNING_KEY_B64 is not a valid Ed25519 seed") from None
     else:
@@ -283,16 +287,7 @@ def main():
     except (FileNotFoundError, json.JSONDecodeError):
         items = []
     items = [record] + [item for item in items if item.get("id") != identifier]
-    removed = items[MAX_ITEMS:]
-    items = items[:MAX_ITEMS]
     catalog_path.write_text(json.dumps({"items": items}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    for old in removed:
-        old_image = old.get("image", "")
-        if old_image.startswith("generated/"):
-            try:
-                (out / old_image).unlink(missing_ok=True)
-            except OSError:
-                pass
     if output_file:
         Path(output_file).write_text("ready=true\n", encoding="utf-8")
     print("Generated preview " + identifier + "; sale and mint remain disabled.")

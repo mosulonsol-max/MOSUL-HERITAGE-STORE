@@ -6,6 +6,7 @@ on:
       - '.github/workflows/hourly-artwork.yml'
       - 'ai-engine/**'
       - 'config/ai-capabilities.json'
+      - 'collections.json'
       - 'requirements*.txt'
       - 'scripts/build_catalog.py'
       - 'scripts/generate_*.py'
@@ -79,6 +80,7 @@ jobs:
           ARTWORK_API_URL: ${{ secrets.ARTWORK_API_URL }}
           ARTWORK_API_KEY: ${{ secrets.ARTWORK_API_KEY }}
           ARTWORK_MODEL: ${{ vars.ARTWORK_MODEL }}
+          ARTWORK_COLLECTION: ${{ vars.ARTWORK_COLLECTION }}
           ARTWORK_REFERENCE_QUERY: ${{ vars.ARTWORK_REFERENCE_QUERY }}
           ARTWORK_SIGNING_KEY_B64: ${{ secrets.ARTWORK_SIGNING_KEY_B64 }}
           MARKET_COMPS_API_URL: ${{ secrets.MARKET_COMPS_API_URL }}

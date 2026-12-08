@@ -5,6 +5,7 @@ on:
     paths:
       - 'index.html'
       - 'catalog.html'
+      - 'collections.json'
       - 'provenance.html'
       - 'checkout.html'
       - 'wallet-proof.html'
@@ -34,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/docs _site/generated _site/auction-product
-          cp index.html catalog.html provenance.html checkout.html wallet-proof.html wallet-proof.js wallet-proof.css _site/
+          cp index.html catalog.html collections.json provenance.html checkout.html wallet-proof.html wallet-proof.js wallet-proof.css _site/
           cp docs/WHITEPAPER.md docs/TOKEN-VERIFICATION.md docs/SALE-TERMS.md _site/docs/
           if git ls-remote --exit-code origin refs/heads/artwork-data >/dev/null 2>&1; then
             git fetch --depth=1 origin artwork-data
@@ -48,6 +49,7 @@ jobs:
           fi
           touch _site/.nojekyll
           test -s _site/catalog.html
+          test -s _site/collections.json
           test -s _site/provenance.html
           test -s _site/wallet-proof.html
           test -s _site/wallet-proof.js

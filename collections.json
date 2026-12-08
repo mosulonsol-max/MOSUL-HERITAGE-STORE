@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "legacy_collection": "mosul",
+  "collections": [
+    {
+      "id": "mosul", "en": "Mosul", "ar": "الموصل",
+      "description_en": "The founding collection: the Tigris, courtyards, and the craft of northern Iraq.",
+      "description_ar": "المجموعة الأولى: نهر دجلة والأفنية والحرف في شمال العراق.",
+      "generation_enabled": true,
+      "directions": []
+    },
+    {
+      "id": "ancient-egypt", "en": "Ancient Egypt", "ar": "مصر القديمة",
+      "description_en": "Contemporary interpretations of Nile landscapes and ancient Egyptian material culture.",
+      "description_ar": "قراءات فنية معاصرة لمناظر النيل والثقافة المادية لمصر القديمة.",
+      "generation_enabled": true,
+      "directions": [["Nile Light Study", "An abstract river landscape inspired by the Nile in Egypt, layered silt, reeds, reflected sunlight and blue pigment."], ["Stone and Pigment", "A nonfigurative study of Egyptian limestone and muted mineral pigments, with texture and geometric shadows."]]
+    },
+    {
+      "id": "silk-roads", "en": "Silk Roads", "ar": "طرق الحرير",
+      "description_en": "Works inspired by exchange across historic routes through Asia and beyond.",
+      "description_ar": "أعمال تستلهم التبادل الثقافي عبر الطرق التاريخية في آسيا وما وراءها.",
+      "generation_enabled": true,
+      "directions": [["Crossroads at Dusk", "A contemporary study of caravan-route landscapes in Central Asia, distant mountains, sunset and layered textile textures."], ["Threads Across Mountains", "An abstract weave of geometric patterns and mountain silhouettes, inspired by the circulation of textiles on the historic Silk Roads."]]
+    }
+  ]
+}
