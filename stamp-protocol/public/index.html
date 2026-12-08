@@ -15,6 +15,7 @@
     <nav aria-label="Console">
       <a href="#overview">Overview</a>
       <a href="#ledger">Ledger</a>
+      <a href="#operations">Operations</a>
       <a href="#systems">Systems</a>
     </nav>
     <span class="environment" id="environment">Connecting</span>
@@ -68,6 +69,34 @@
           <h3>Market listings</h3>
           <div id="listings" class="data muted">Connect to view market listings.</div>
         </div>
+      </div>
+    </section>
+    <section class="section" id="operations" aria-labelledby="operations-title">
+      <div class="section-head"><h2 id="operations-title">Operations</h2></div>
+      <p class="muted" id="operations-access">Connect to the ledger to manage proposals and sandbox assets.</p>
+      <div class="operations" id="operation-panels" hidden>
+        <article class="panel">
+          <h3>Governance</h3>
+          <div class="data" id="governance-records"></div>
+          <form id="governance-form">
+            <label for="governance-action">Governance action</label>
+            <select id="governance-action"></select>
+            <div class="operation-fields" id="governance-fields"></div>
+            <button type="submit">Submit governance action</button>
+          </form>
+          <p role="status" id="governance-feedback" class="muted"></p>
+        </article>
+        <article class="panel">
+          <h3>Asset factory</h3>
+          <div class="data" id="factory-records"></div>
+          <form id="factory-form">
+            <label for="factory-action">Factory action</label>
+            <select id="factory-action"></select>
+            <div class="operation-fields" id="factory-fields"></div>
+            <button type="submit">Submit factory action</button>
+          </form>
+          <p role="status" id="factory-feedback" class="muted"></p>
+        </article>
       </div>
     </section>
     <section class="section" id="systems" aria-labelledby="systems-title">

@@ -1,0 +1,249 @@
+{
+  "reference": "Farhi, Goldstone and Gutmann, A Quantum Approximate Optimization Algorithm (2014), https://arxiv.org/abs/1411.4028",
+  "reproduce": "node scripts/quantum-benchmark.mjs --verify",
+  "description": "Synthetic utility and risk inputs. Output probabilities are computed analytically by a classical state-vector simulation with one QAOA layer.",
+  "tuning": "Fixed angle grid minimizes expected penalized energy. An independently scored exhaustive optimum and uniform baseline evaluate the resulting distribution.",
+  "limits": "Small noiseless examples only. Exact enumeration returns the optimum deterministically. No quantum hardware, runtime comparison, financial recommendation, or evidence of quantum advantage.",
+  "results": [
+    {
+      "problem": {
+        "id": "four-assets",
+        "pick": 2,
+        "budget": 7,
+        "gain": [
+          9,
+          8,
+          6,
+          5
+        ],
+        "cost": [
+          5,
+          4,
+          3,
+          2
+        ],
+        "risks": [
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            2
+          ]
+        ]
+      },
+      "exact": {
+        "statesEnumerated": 16,
+        "feasible": 4,
+        "optimum": 14,
+        "selections": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "uniformBaseline": {
+        "feasibleProbability": 0.25,
+        "optimalProbability": 0.125
+      },
+      "stateVector": {
+        "layers": 1,
+        "parameterPairs": 512,
+        "gamma": 3.534291735,
+        "beta": 1.963495408,
+        "expectedEnergy": 2.409601452,
+        "feasibleProbability": 0.421226242,
+        "optimalProbability": 0.332481582,
+        "mostLikelyFeasibleSelection": [
+          0,
+          3
+        ],
+        "mostLikelyFeasibleUtility": 14
+      }
+    },
+    {
+      "problem": {
+        "id": "six-assets",
+        "pick": 3,
+        "budget": 10,
+        "gain": [
+          9,
+          10,
+          8,
+          7,
+          6,
+          3
+        ],
+        "cost": [
+          4,
+          5,
+          4,
+          2,
+          3,
+          1
+        ],
+        "risks": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            2,
+            4,
+            2
+          ]
+        ]
+      },
+      "exact": {
+        "statesEnumerated": 64,
+        "feasible": 14,
+        "optimum": 22,
+        "selections": [
+          [
+            0,
+            3,
+            4
+          ]
+        ]
+      },
+      "uniformBaseline": {
+        "feasibleProbability": 0.21875,
+        "optimalProbability": 0.015625
+      },
+      "stateVector": {
+        "layers": 1,
+        "parameterPairs": 512,
+        "gamma": 3.534291735,
+        "beta": 1.767145868,
+        "expectedEnergy": 2.895106991,
+        "feasibleProbability": 0.364527343,
+        "optimalProbability": 0.039766054,
+        "mostLikelyFeasibleSelection": [
+          1,
+          2,
+          5
+        ],
+        "mostLikelyFeasibleUtility": 21
+      }
+    },
+    {
+      "problem": {
+        "id": "eight-assets",
+        "pick": 3,
+        "budget": 12,
+        "gain": [
+          12,
+          11,
+          8,
+          10,
+          10,
+          5,
+          8,
+          6
+        ],
+        "cost": [
+          6,
+          5,
+          2,
+          5,
+          4,
+          4,
+          3,
+          2
+        ],
+        "risks": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            7,
+            2
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            6,
+            4
+          ],
+          [
+            5,
+            6,
+            2
+          ]
+        ]
+      },
+      "exact": {
+        "statesEnumerated": 256,
+        "feasible": 37,
+        "optimum": 29,
+        "selections": [
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "uniformBaseline": {
+        "feasibleProbability": 0.14453125,
+        "optimalProbability": 0.00390625
+      },
+      "stateVector": {
+        "layers": 1,
+        "parameterPairs": 512,
+        "gamma": 2.159844949,
+        "beta": 1.178097245,
+        "expectedEnergy": 28.349605972,
+        "feasibleProbability": 0.185419487,
+        "optimalProbability": 0.001474005,
+        "mostLikelyFeasibleSelection": [
+          4,
+          5,
+          6
+        ],
+        "mostLikelyFeasibleUtility": 17
+      }
+    }
+  ]
+}

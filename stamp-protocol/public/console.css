@@ -82,7 +82,7 @@ form { display: grid; gap: .55rem; }
 #commands button { justify-self: start; }
 .input-row { display: flex; flex-wrap: wrap; gap: .5rem; }
 .input-row input { flex: 1 1 8rem; }
-button, select, input {
+button, select, input, textarea {
   color: inherit;
   background: #101c22;
   border: 1px solid #647c82;
@@ -110,3 +110,12 @@ button:disabled { cursor: wait; opacity: .65; }
   .metrics > div:nth-child(2) { border-right: 0; }
   .metrics > div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
 }
+
+.operations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+}
+.operation-fields { display: grid; gap: .55rem; }
+.operations form button { justify-self: start; }
+.operations .data .record-detail { display: block; color: var(--muted); }

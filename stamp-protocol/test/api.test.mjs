@@ -51,3 +51,36 @@ test('HTTP settlement handles concurrent requests without a negative balance', a
   assert.deepEqual(snapshot.accounts, [{ id: 'buyer', balanceRaw: '0' }]);
   assert.equal(snapshot.totalSupplyRaw, '10');
 });
+
+test('factory and governance routes bind mutations to the authenticated identity', async t => {
+  const request = await start(t, [
+    { id: 'issuer', role: 'issuer', token: issuer }, { id: 'buyer', role: 'member', token: member },
+  ]);
+  assert.equal((await request('/api/factory')).status, 401);
+  assert.equal((await request('/api/governance')).status, 401);
+  const register = {
+    id: 'register', type: 'create-asset', assetId: 'credit', name: 'Test Credit', symbol: 'CREDIT',
+    decimals: 2, maxSupplyRaw: '1000', mintAuthority: 'buyer',
+  };
+  assert.equal((await request('/api/factory', member, register)).status, 400);
+  assert.equal((await request('/api/factory', issuer, register)).status, 200);
+  assert.equal((await request('/api/factory', member, {
+    id: 'mint', type: 'mint-asset', assetId: 'credit', recipient: 'buyer', amountRaw: '15',
+  })).status, 200);
+  const { assets } = await (await request('/api/factory', member)).json();
+  assert.equal(assets[0].balanceRaw, '15');
+  assert.equal(assets[0].mintedRaw, '15');
+  assert.equal((await request('/api/governance', member, {
+    type: 'propose', id: 'proposal', title: 'Test policy', description: 'Test proposal.', deadline: Date.now() + 86400000,
+  })).status, 200);
+  assert.equal((await request('/api/governance', member, {
+    type: 'vote', id: 'proposal', choice: 'yes', actor: 'issuer',
+  })).status, 200);
+  assert.equal((await request('/api/governance', member, {
+    type: 'vote', id: 'proposal', choice: 'no',
+  })).status, 400);
+  assert.equal((await request('/api/governance', issuer, {
+    type: 'vote', id: 'proposal', choice: 'no',
+  })).status, 200);
+  assert.equal((await (await request('/api/governance', issuer)).json()).proposals.length, 1);
+});

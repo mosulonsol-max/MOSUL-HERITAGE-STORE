@@ -1,5 +1,5 @@
 QSTAMP browser integration (local HTTP server, in-memory SQLite sandbox)
 v24.22.3
 Chromium 158.0.8127.0
-QSTAMP_CHROMIUM_PATH=/tmp/chromium node scripts/browser-check.cjs
-PASS Chromium mobile/desktop, authentication, issue, transfer, deposit, withdraw, invoice, payment, listing, purchase, cancellation, sign-out, refresh
+NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules QSTAMP_CHROMIUM_PATH=/tmp/chromium node scripts/browser-check.cjs
+PASS Chromium mobile/desktop, authentication, issue, transfer, deposit, withdraw, invoice, payment, listing, purchase, cancellation, governance proposal and vote, asset creation/mint/freeze, sign-out, refresh

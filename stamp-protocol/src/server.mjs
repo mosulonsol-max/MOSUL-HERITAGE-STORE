@@ -4,6 +4,8 @@ import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { CommandError, openFinance } from './finance.mjs';
 import { createRiskEngine } from './risk.mjs';
+import { createGovernance, GovernanceError } from './governance.mjs';
+import { openAssetFactory } from './factory.mjs';
 
 const assets = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
@@ -19,14 +21,14 @@ const systems = [
   ['ai', 'QSTAMP AI', 'partial', 'Bounded advisory risk model. Synthetic evaluation only.'],
   ['vault', 'QSTAMP Vault', 'sandbox', 'Internal test-unit deposits and withdrawals.'],
   ['privacy', 'QSTAMP Privacy', 'pending', 'Zero-knowledge proofs and selective disclosure await implementation.'],
-  ['factory', 'QSTAMP Factory', 'pending', 'On-chain asset creation awaits implementation.'],
+  ['factory', 'QSTAMP Factory', 'sandbox', 'Internal asset registration, capped minting and permanent issuance freezes.'],
   ['market', 'QSTAMP Market', 'sandbox', 'Atomic listings and settlement in internal test units.'],
   ['pay', 'QSTAMP Pay', 'sandbox', 'Internal invoices and one-time settlement.'],
   ['bridge', 'QSTAMP Bridge', 'partial', 'Read-only chain verification library. Bridge transfers are disabled.'],
   ['identity', 'QSTAMP Identity', 'sandbox', 'Preconfigured bearer identities with member and issuer roles.'],
   ['shield', 'QSTAMP Shield', 'partial', 'Request limits, authentication and transaction audit history.'],
   ['api', 'QSTAMP API', 'sandbox', 'Same-origin diagnostics and authenticated ledger routes.'],
-  ['governance', 'QSTAMP Governance', 'pending', 'Proposals and voting await implementation.'],
+  ['governance', 'QSTAMP Governance', 'sandbox', 'Authenticated proposals, ballots and quorum. Decisions are advisory.'],
 ].map(([id, name, status, description]) => ({ id, name, status, description }));
 
 function respond(res, status, payload) {
@@ -66,6 +68,12 @@ export function createQstampServer({ path = ':memory:', principals = [] } = {}) 
   });
   const finance = openFinance(path, principals);
   const risk = createRiskEngine();
+  const factory = openAssetFactory(path, principals);
+  const governance = principals.length > 0 ? createGovernance({
+    databasePath: path,
+    members: principals.map(({ id }) => id),
+    quorum: Math.floor(principals.length / 2) + 1,
+  }) : null;
   const server = createServer({
     requestTimeout: 10000, headersTimeout: 5000, maxHeaderSize: 8192,
   }, async (req, res) => {
@@ -90,20 +98,44 @@ export function createQstampServer({ path = ':memory:', principals = [] } = {}) 
       }
       const isSnapshot = req.method === 'GET' && route === '/api/ledger';
       const isCommand = req.method === 'POST' && route === '/api/commands';
-      if (!isSnapshot && !isCommand) return respond(res, 404, { error: 'Route not found' });
+      const isFactory = route === '/api/factory' && ['GET', 'POST'].includes(req.method);
+      const isGovernance = route === '/api/governance' && ['GET', 'POST'].includes(req.method);
+      if (!isSnapshot && !isCommand && !isFactory && !isGovernance) {
+        return respond(res, 404, { error: 'Route not found' });
+      }
       const bearer = /^Bearer ([a-zA-Z0-9_-]{32,128})$/.exec(req.headers.authorization ?? '');
       const digest = bearer && hash(bearer[1]);
       const identity = digest && identities.find(candidate => timingSafeEqual(candidate.digest, digest));
       if (!identity) return respond(res, 401, { error: 'Sandbox authentication required' });
-      return respond(res, 200, isSnapshot ? finance.snapshot(identity.id) : finance.transact(identity.id, await readCommand(req)));
+      if (isSnapshot) return respond(res, 200, finance.snapshot(identity.id));
+      if (isFactory) {
+        const result = req.method === 'GET'
+          ? factory.snapshot(identity.id)
+          : factory.transact(identity.id, await readCommand(req));
+        return respond(res, 200, result);
+      }
+      if (isGovernance) {
+        if (req.method === 'GET') return respond(res, 200, { proposals: governance.list() });
+        const { type, id, title, description, deadline, choice } = await readCommand(req);
+        if (type === 'propose') {
+          return respond(res, 200, governance.propose({ id, actor: identity.id, title, description, deadline }));
+        }
+        if (type === 'vote') return respond(res, 200, governance.vote({ id, actor: identity.id, choice }));
+        throw new CommandError('Unknown governance command');
+      }
+      return respond(res, 200, finance.transact(identity.id, await readCommand(req)));
     } catch (error) {
-      if (error instanceof CommandError) return respond(res, 400, { error: error.message });
+      if (error instanceof CommandError || error instanceof GovernanceError) return respond(res, 400, { error: error.message });
       console.error('QSTAMP request failed', error.name);
       return respond(res, 500, { error: 'Internal error' });
     }
   });
   server.setTimeout(12000, socket => socket.destroy());
-  server.on('close', finance.close);
+  server.on('close', () => {
+    finance.close();
+    factory.close();
+    governance?.close();
+  });
   return server;
 }
 

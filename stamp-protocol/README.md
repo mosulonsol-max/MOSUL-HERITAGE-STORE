@@ -48,6 +48,8 @@ filesystem access to the service account.
 | GET /api/status | Public | Environment, module capability statuses, economic targets, advisory model status |
 | GET /api/ledger | Bearer | Own balance, own vault and relevant audit events, invoices and listings |
 | POST /api/commands | Bearer | Committed sandbox receipt or validation error |
+| GET, POST /api/factory | Bearer | Asset registry and scoped balances, or a factory command receipt |
+| GET, POST /api/governance | Bearer | Recent proposals and ballot totals, or the updated proposal |
 
 Commands accept a caller-supplied unique `id` and a `type`.
 Amounts and prices are positive integer strings in raw units. Command
@@ -63,18 +65,35 @@ resource IDs from successful invoice/listing commands.
 | list | amountRaw, priceRaw |
 | buy, cancel | listingId |
 
+Factory creation requires the issuer role. POST `create-asset` with
+`id`, `assetId`, `symbol`, `name`, `decimals`, `maxSupplyRaw`, and
+`mintAuthority`. The assigned account may submit `mint-asset` with
+`id`, `assetId`, `recipient`, and `amountRaw`. The issuer who created
+an asset may permanently freeze its issuance using `freeze-asset` with
+`id` and `assetId`. Factory balances are internal test units.
+
+Governance members may POST `propose` with `id`, `title`, `description`
+and a deadline in Unix milliseconds, or `vote` with proposal `id` and
+`choice` (`yes`, `no`, or `abstain`). Each member votes once per proposal.
+The sandbox uses a majority-member quorum and a 50.01% approval threshold
+among decisive votes. Outcomes are advisory. Persisted governance policy is
+fixed to the configured membership, independently of authentication token rotation.
+
 ## Evidence and open work
 
 | Area | Evidence in this repository | Open acceptance items |
 |---|---|---|
 | Core, Vault, Pay and Market | SQLite atomicity, exact cap, authenticated HTTP commands, retry and concurrency checks, reopen recovery | Solana mint, real custody, ownership certificates, independent reserves, wallet integration and market liquidity |
-| Quantum | Hybrid ML-KEM-768/X25519 key encapsulation with AES-256-GCM; paired Ed25519/ML-DSA and Ed25519/SLH-DSA signatures; six pinned NIST ACVP cases | Key custody, rotation and recovery; risk monitoring; quantum/hybrid optimization benchmarks; independent review |
+| Quantum | Hybrid ML-KEM-768/X25519 key encapsulation with AES-256-GCM; paired Ed25519/ML-DSA and Ed25519/SLH-DSA signatures; six pinned NIST ACVP cases and a classical QAOA simulation study | Key custody, rotation and recovery; risk monitoring; larger optimization studies; independent review |
 | AI | Original bounded advisory model with synthetic evaluation, promotion thresholds and in-memory rollback | Production data, durable models, operational monitoring, recurring training, isolated repair and release gates |
 | Bridge | Read-only Solana devnet and Zcash testnet evidence adapters and mocked reorganization and disagreement checks, plus live Solana Devnet finalized transaction agreement | Live Zcash verification, durable proof consumption and secure cross-chain settlement |
 | Identity, Shield and API | Static sandbox bearer identities, bounded requests, scoped histories, security headers and rollback on rejected commands | User lifecycle, incident response, tested backups and restore drills, sustained load tests and independent review |
-| Privacy, Factory and Governance | Dashboard identifies open modules | Zero-knowledge selective disclosure, asset lifecycle contracts, voting and capture protections |
+| Factory and Governance | Local asset registration, capped minting, immutable terms and freezes; durable proposals and single ballots with concurrent tests | Solana Asset Factory contracts, tokenized certificates and governance execution and capture protections |
+| Privacy | Dashboard identifies open module | Zero-knowledge proofs and selective disclosure |
 | UI | English dashboard, sandbox forms and live local API integration | Production wallet connections, operational integrations and full accessibility review |
 | Release and legal | No external npm packages; application package SBOM | Runtime/transitive inventory and licensing review, QSTAMP trademark clearance, regional legal review, on-chain contract and testnet deployment tests |
+
+Run `node scripts/quantum-benchmark.mjs --verify` to reproduce the study. The small synthetic QAOA simulation evaluates solution quality and sampling probability on a classical CPU.
 
 The Web Crypto hybrid suite is experimental in the tested Node runtime.
 The cryptographic evidence is application-level and covers selected vectors.
