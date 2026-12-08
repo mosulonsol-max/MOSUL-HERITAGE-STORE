@@ -119,3 +119,5 @@ button:disabled { cursor: wait; opacity: .65; }
 .operation-fields { display: grid; gap: .55rem; }
 .operations form button { justify-self: start; }
 .operations .data .record-detail { display: block; color: var(--muted); }
+
+#chain-mint-address { overflow-wrap: anywhere; }

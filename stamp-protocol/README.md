@@ -194,3 +194,15 @@ private permissions, leaving an existing destination intact. Restore into
 an offline sandbox and verify its balances and hold state before serving
 requests. Independent penetration testing and external monitoring remain
 release gates.
+
+### Link a Solana mint to the dashboard
+
+Set `QSTAMP_MINT_ADDRESS` to the QSTAMP mint address and
+`QSTAMP_MINT_NETWORK` to `devnet` or `mainnet-beta`. The read-only
+`GET /api/mint` verifies the network genesis, SPL Token ownership,
+finalized mint account, six decimals, revoked mint authority and a
+current supply at or below the sandbox cap of one million. A lower
+current supply may result from burns or lower initial issuance. The
+read does not establish historical initial issuance, custody, or
+settlement. The on-chain supply display and sandbox ledger are distinct.
+Only configure a mint address independently authenticated as QSTAMP.

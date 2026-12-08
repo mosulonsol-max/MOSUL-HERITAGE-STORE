@@ -8,6 +8,7 @@ import { createRiskEngine, RISK_FEATURES } from './risk.mjs';
 import { createGovernance, GovernanceError } from './governance.mjs';
 import { openAssetFactory } from './factory.mjs';
 import { openShield } from './shield.mjs';
+import { createMintReader } from './mint-link.mjs';
 import { openBridgeJournal } from './bridge.mjs';
 import { ChainEvidenceError, createTestnetEvidenceVerifier, createZcashEvidenceRpc } from './chain-verification.mjs';
 import { createRpc } from './rpc.mjs';
@@ -100,7 +101,7 @@ function configuredBridge(raw = defaultBridgeProviders) {
   return verifiers;
 }
 
-export function createQstampServer({ path = ':memory:', principals = [], bridgeVerifiers = {} } = {}) {
+export function createQstampServer({ path = ':memory:', principals = [], bridgeVerifiers = {}, mintConfig } = {}) {
   const uniqueIds = new Set();
   const uniqueTokens = new Set();
   const identities = principals.map(({ id, role, token }) => {
@@ -115,6 +116,7 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
   const finance = openFinance(path, principals);
   const risk = createRiskEngine({ databasePath: path });
   const shield = openShield(path);
+  const readMint = createMintReader(mintConfig);
   const bridge = openBridgeJournal({ path, verifiers: bridgeVerifiers });
   let bridgeChecking = false;
   const factory = openAssetFactory(path, principals);
@@ -144,6 +146,9 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
           environment: principals.length ? 'Sandbox' : 'Read-only sandbox',
           systems, ...sandboxSupply, targetInitialPriceUsd: 1, targetInitialFdvUsd: 1000000, risk: risk.status(), bridgeNetworks: Object.keys(bridgeVerifiers),
         });
+      }
+      if (req.method === 'GET' && route === '/api/mint') {
+        return respond(res, 200, await readMint());
       }
       const isSnapshot = req.method === 'GET' && route === '/api/ledger';
       const isCommand = req.method === 'POST' && route === '/api/commands';
@@ -244,6 +249,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const server = createQstampServer({
     path: process.env.QSTAMP_DB ?? ':memory:', principals,
     bridgeVerifiers: configuredBridge(process.env.QSTAMP_BRIDGE_PROVIDERS),
+    mintConfig: { address: process.env.QSTAMP_MINT_ADDRESS, network: process.env.QSTAMP_MINT_NETWORK },
   });
   server.listen(Number(process.env.PORT ?? 8080), '0.0.0.0');
 }

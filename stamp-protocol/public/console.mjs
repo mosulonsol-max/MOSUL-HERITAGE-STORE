@@ -131,13 +131,34 @@ async function refreshLedger(token) {
   if (token === accessToken) renderLedger(ledger);
 }
 
+async function refreshMint() {
+  const state = byId('chain-mint-state');
+  const address = byId('chain-mint-address');
+  address.textContent = '';
+  try {
+    const mint = await api('/api/mint');
+    if (mint.address) address.textContent = mint.network + ' · ' + mint.address;
+    const descriptions = {
+      'not-configured': 'No Solana mint is configured.',
+      unavailable: 'Solana mint verification is temporarily unavailable.',
+      mismatch: 'The configured mint failed verification.',
+    };
+    state.textContent = mint.state === 'verified'
+      ? amount(mint.supplyRaw, mint.decimals) + ' on Solana · finalized slot ' + mint.slot.toLocaleString()
+      : descriptions[mint.state] ?? 'Solana mint status is unavailable.';
+  } catch {
+    state.textContent = 'Solana mint status could not be loaded.';
+  }
+}
+
 async function refresh() {
   if (refreshing || submitting) return;
   refreshing = true;
   byId('refresh').disabled = true;
   const token = accessToken;
   try {
-    renderStatus(await api('/api/status'));
+    const [status] = await Promise.all([api('/api/status'), refreshMint()]);
+    renderStatus(status);
     statusOutput.textContent = 'Updated ' + new Date().toLocaleTimeString();
   } catch {
     byId('environment').textContent = 'Unavailable';
