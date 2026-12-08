@@ -151,5 +151,8 @@ def bitcoin(intent, txid, rpc, *, final=True):
             pay.append(value)
         if script.get("type") == "nulldata":
             markers.append((script.get("hex"), value))
-    require(pay == [intent.amount_minor] and markers == [("6a20" + intent.invoice_marker, Decimal(0))],
+    # Wallets with a text-only memo API carry the same exact 32-byte nonce as 64 ASCII hex digits.
+    reference_scripts = {"6a20" + intent.invoice_marker, "6a40" + intent.invoice_marker.encode("ascii").hex()}
+    require(pay == [intent.amount_minor] and len(markers) == 1
+            and markers[0][0] in reference_scripts and markers[0][1] == 0,
             "BTC invoice, recipient, or amount mismatch")
