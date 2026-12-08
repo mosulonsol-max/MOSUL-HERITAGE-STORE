@@ -63,22 +63,11 @@ jobs:
               except (ValueError, OSError, KeyError):
                   raise SystemExit("Repository key does not verify the exact pinned Genesis package") from None
           del verified, ciphertext
-          public_key = """-----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA6QgrYax9SdaVV84l7M+A
-          YugiT3KAvcYKrHzANwDKvN5P55I4Lh85yqzeq9orbJ/ToFkeluqIw2WCghzeNCJf
-          WpGH0QMHeOdBlhYhEwaQ5kKgy4+zA81V0y9Pj4/OhWxKFaVBH4YOR1K0QPKekYqE
-          u8TMEiPJsfKljMCBgZePXykD6ScGgU2BJG5QUT6CpzmcaatfKVGjWp7ldS3Elqw1
-          JopiJsPSi6FNjRaY7HPLMZd02fJP5iRCHIaE3zDgXW9HYOIcK3ApjC6uKhfwylUA
-          GcKSw32IJ3/LTkznvnh3MTP18gj3ra0pQby54td/VKT3TalG06vBJ3kVoCYT23IK
-          lIwpZCkmRViR2Y/z5CljlCqzgDdfXIQm53IDMkNulFR7hXYuEIBDz1tmHYnV3iK0
-          CBSdk7dQHxJthh3X5ATp1OSE4+iuXyQxJSQSBe1zPHU6fgtGuSiMhqVEpS+wE5iW
-          UkBm3BtMWarWFbrtcjJhhWB0Nm2PkDb8dIdHDtIxfdTlAgMBAAE=
-          -----END PUBLIC KEY-----
-          """
-          import textwrap
+          import base64
+          public_key = base64.b64decode("LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQm9qQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FZOEFNSUlCaWdLQ0FZRUE2UWdyWWF4OVNkYVZWODRsN00rQQpZdWdpVDNLQXZjWUtySHpBTndES3ZONVA1NUk0TGg4NXlxemVxOW9yYkovVG9Ga2VsdXFJdzJXQ2doemVOQ0pmCldwR0gwUU1IZU9kQmxoWWhFd2FRNWtLZ3k0K3pBODFWMHk5UGo0L09oV3hLRmFWQkg0WU9SMUswUVBLZWtZcUUKdThUTUVpUEpzZktsak1DQmdaZVBYeWtENlNjR2dVMkJKRzVRVVQ2Q3B6bWNhYXRmS1ZHaldwN2xkUzNFbHF3MQpKb3BpSnNQU2k2Rk5qUmFZN0hQTE1aZDAyZkpQNWlSQ0hJYUUzekRnWFc5SFlPSWNLM0FwakM2dUtoZnd5bFVBCkdjS1N3MzJJSjMvTFRrem52bmgzTVRQMThnajNyYTBwUWJ5NTR0ZC9WS1QzVGFsRzA2dkJKM2tWb0NZVDIzSUsKbEl3cFpDa21SVmlSMlkvejVDbGpsQ3F6Z0RkZlhJUW01M0lETWtOdWxGUjdoWFl1RUlCRHoxdG1IWW5WM2lLMApDQlNkazdkUUh4SnRoaDNYNUFUcDFPU0U0K2l1WHlReEpTUVNCZTF6UEhVNmZndEd1U2lNaHFWRXBTK3dFNWlXClVrQm0zQnRNV2FyV0ZicnRjakpoaFdCME5tMlBrRGI4ZElkSER0SXhmZFRsQWdNQkFBRT0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==", validate=True)
           with tempfile.TemporaryDirectory() as tmp:
               p = Path(tmp) / "recipient.pem"
-              p.write_text(textwrap.dedent("          " + public_key).strip() + "\\n")
+              p.write_bytes(public_key)
               sealed = subprocess.run(
                   ["openssl", "pkeyutl", "-encrypt", "-pubin", "-inkey", str(p),
                    "-pkeyopt", "rsa_padding_mode:oaep", "-pkeyopt", "rsa_oaep_md:sha256"],
