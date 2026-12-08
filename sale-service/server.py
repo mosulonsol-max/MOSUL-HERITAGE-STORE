@@ -35,6 +35,7 @@ DELIVERY_SECRET = os.environ.get("DELIVERY_TOKEN_SECRET", "")
 DELIVERY_ENCRYPTED_PACKAGE = Path(os.environ.get("DELIVERY_ENCRYPTED_PACKAGE_PATH", ""))
 ARTWORK_SIGNING_KEY_B64 = os.environ.get("ARTWORK_SIGNING_KEY_B64", "")
 DELIVERY_PACKAGE_BYTES = b""
+PARKED_READINESS = None
 RPC_URL = os.environ.get("SOLANA_MAINNET_RPC", "https://api.mainnet-beta.solana.com")
 ALLOWED_ORIGIN = os.environ.get("SALE_ALLOWED_ORIGIN", "")
 ADMIN_TOKEN = os.environ.get("SALE_ADMIN_TOKEN", "")
@@ -85,11 +86,11 @@ def seller_signature_valid() -> bool:
         return False
 
 
-def readiness_snapshot() -> dict:
+def readiness_snapshot(*, package_probe: bytes | None = None) -> dict:
     return evaluate_readiness(
         product_path=PRODUCT_PATH,
         asset_manifest_path=ASSET_MANIFEST_PATH,
-        delivery_package_bytes=DELIVERY_PACKAGE_BYTES or None,
+        delivery_package_bytes=(DELIVERY_PACKAGE_BYTES if package_probe is None else package_probe) or None,
         seller_signature_valid=seller_signature_valid(),
         auction_configured=AUCTION is not None,
         seller_disclosure_complete=all((
@@ -161,7 +162,8 @@ class Handler(BaseHTTPRequestHandler):
                                                                                               "support_email": SELLER_SUPPORT_EMAIL}
                                                if SALES_ENABLED else None)})
         if parsed.path == "/readiness":
-            return self._json(200, readiness_snapshot())
+            return self._json(200, PARKED_READINESS if not SALES_ENABLED and PARKED_READINESS is not None
+                              else readiness_snapshot())
         if not SALES_ENABLED:
             return self._json(503, {"error": "sales are not enabled"})
         if parsed.path == "/auction" and AUCTION:
@@ -284,7 +286,34 @@ class Handler(BaseHTTPRequestHandler):
             self._json(503, {"error": "service unavailable"})
 
 
+def load_configured_delivery() -> bytes:
+    assets = json.loads(ASSET_MANIFEST_PATH.read_text(encoding="utf-8"))
+    package = assets["delivery_package"]
+    return load_private_package(
+        DELIVERY_ENCRYPTED_PACKAGE,
+        signing_seed_b64=ARTWORK_SIGNING_KEY_B64,
+        expected_encrypted_sha256=package["encrypted_artifact_sha256"],
+        expected_package_sha256=package["sha256"],
+        product_id=PRODUCT.id,
+    )
+
+
+def parked_readiness() -> dict:
+    if not ARTWORK_SIGNING_KEY_B64 or not DELIVERY_ENCRYPTED_PACKAGE.is_file():
+        return {**readiness_snapshot(package_probe=b""), "delivery_probe": "not_configured"}
+    try:
+        # Cache only the readiness result. Never retain/deploy decrypted bytes in parked mode.
+        report = readiness_snapshot(package_probe=load_configured_delivery())
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError):
+        return {**readiness_snapshot(package_probe=b""), "delivery_probe": "failed"}
+    return {**report, "delivery_probe": "verified" if any(
+        gate["name"] == "delivery_package" and gate["passed"] for gate in report["gates"]
+    ) else "failed"}
+
+
 def validate_startup() -> None:
+    global DELIVERY_PACKAGE_BYTES, PARKED_READINESS
+    PARKED_READINESS = None
     enabled = os.environ.get("SALES_ENABLED", "0")
     if enabled not in {"0", "1"}:
         raise SystemExit("SALES_ENABLED must be exactly 0 or 1")
@@ -294,6 +323,8 @@ def validate_startup() -> None:
         DB_PATH.parent.mkdir(parents=True, exist_ok=True)
         with connect(DB_PATH) as db:
             init_auction(db)
+        DELIVERY_PACKAGE_BYTES = b""
+        PARKED_READINESS = parked_readiness()
         return
     if not MERCHANT_WALLET or len(DELIVERY_SECRET) < 32:
         raise SystemExit("SALES_MERCHANT_WALLET and a strong DELIVERY_TOKEN_SECRET are required")
@@ -301,7 +332,6 @@ def validate_startup() -> None:
         validate_pubkey(MERCHANT_WALLET)
     except ValueError:
         raise SystemExit("SALES_MERCHANT_WALLET must be a valid Solana public key") from None
-    global DELIVERY_PACKAGE_BYTES
     if not DELIVERY_ENCRYPTED_PACKAGE.is_file():
         raise SystemExit("DELIVERY_ENCRYPTED_PACKAGE_PATH must point to the private encrypted product artifact")
     if not ARTWORK_SIGNING_KEY_B64:
@@ -317,18 +347,10 @@ def validate_startup() -> None:
         )
     except (ValueError, PermissionError) as exc:
         raise SystemExit(f"valid seller wallet signature over the exact terms is required: {exc}") from None
-    assets = json.loads(ASSET_MANIFEST_PATH.read_text(encoding="utf-8"))
-    package_manifest = assets.get("delivery_package", {})
     try:
-        DELIVERY_PACKAGE_BYTES = load_private_package(
-            DELIVERY_ENCRYPTED_PACKAGE,
-            signing_seed_b64=ARTWORK_SIGNING_KEY_B64,
-            expected_encrypted_sha256=package_manifest.get("encrypted_artifact_sha256", ""),
-            expected_package_sha256=package_manifest.get("sha256", ""),
-            product_id=PRODUCT.id,
-        )
-    except (OSError, ValueError) as exc:
-        raise SystemExit(f"private delivery artifact verification failed: {exc}") from None
+        DELIVERY_PACKAGE_BYTES = load_configured_delivery()
+    except (OSError, ValueError, TypeError, KeyError):
+        raise SystemExit("private delivery artifact verification failed") from None
     readiness = readiness_snapshot()
     if not readiness["auction_ready"]:
         raise SystemExit("auction readiness gates failed: " + ", ".join(readiness["blockers"]))
