@@ -1,6 +1,40 @@
 {
   "items": [
     {
+      "id": "MH-20261208T202955Z-7d590acb",
+      "title": "Crossroads at Dusk — 2026-12-08 20:00 UTC",
+      "collection_id": "silk-roads",
+      "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. A contemporary study of caravan-route landscapes in Central Asia, distant mountains, sunset and layered textile textures. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2026-12-08T20 UTC; create a distinct composition.",
+      "model": "segmind/small-sd",
+      "model_revision": "728f8b598d7d305bd30c20cbdfbaa6ffa7eec9cc",
+      "model_license": "CreativeML Open RAIL-M",
+      "generation_compute": "github-hosted-cpu",
+      "generation_seed": 2335253039,
+      "automated_quality_gate": {
+        "status": "passed",
+        "contrast": 48.43,
+        "sampled_colors": 12178
+      },
+      "category": "digital-art-one-of-one",
+      "created_at": "2026-12-08T20:29:55Z",
+      "image": "generated/MH-20261208T202955Z-7d590acb.png",
+      "sha256": "d545d59c9a39781d8614d5b39cdbbb0a76cbc1a51a774d0fdae56ea18192f86a",
+      "classification": "AI-generated, heritage-inspired contemporary artwork; not historical evidence.",
+      "status": "PUBLIC PREVIEW — NOT FOR SALE",
+      "price_benchmark": {
+        "status": "unavailable",
+        "reason": "Comparable-sales source is not configured."
+      },
+      "watermark_status": "Watermarked public preview with a signed provenance record.",
+      "mint_status": "Not minted",
+      "provenance_signature": {
+        "algorithm": "Ed25519",
+        "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
+        "signature_b64": "pED+8f5qz39YdPaOfAJ4yQpCTUelfSklJ73JllksI2dDaMpHH8hCupGnLT1DjvOFWAFfKujS9hsXc9hLzqgBDg==",
+        "scope": "Canonical JSON record excluding provenance_signature"
+      }
+    },
+    {
       "id": "MH-20261208T122644Z-5accc163",
       "title": "Brick and Shadow Study — 2026-12-08 12:00 UTC",
       "collection_id": "mosul",
