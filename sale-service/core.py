@@ -12,7 +12,7 @@ import secrets
 import sqlite3
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from cryptography.exceptions import InvalidSignature
@@ -82,6 +82,19 @@ class Product:
     payment_mint: str = USDC_MINT
     payment_program_id: str = TOKEN_PROGRAM_ID
     payment_decimals: int = 6
+    payment_assets: tuple[str, ...] = ()
+
+
+def allowed_payment_assets(product: Product) -> tuple[str, ...]:
+    return product.payment_assets or (product.payment_asset,)
+
+
+def select_payment_asset(product: Product, asset: str) -> Product:
+    if asset not in allowed_payment_assets(product):
+        raise ValueError("unsupported payment asset for this lot")
+    mint, program, decimals = SUPPORTED_PAYMENT_ASSETS[asset]
+    return replace(product, payment_asset=asset, payment_mint=mint,
+                   payment_program_id=program, payment_decimals=decimals)
 
 
 def load_product(path: str | Path) -> Product:
@@ -103,6 +116,11 @@ def load_product(path: str | Path) -> Product:
             or data.get("payment_program_id") != payment_program_id
             or int(data.get("payment_decimals", -1)) != payment_decimals):
         raise ValueError("payment asset mint, token program and decimals must match the supported asset")
+    assets = data.get("payment_assets", [payment_asset])
+    if (not isinstance(assets, list) or not assets or
+            any(not isinstance(a, str) or a not in SUPPORTED_PAYMENT_ASSETS for a in assets) or
+            len(set(assets)) != len(assets) or payment_asset not in assets):
+        raise ValueError("invalid payment asset list")
     return Product(
         id=str(data["id"]), title=str(data["title"]), category=str(data["category"]),
         price_usd=str(data["price_usd"]), amount_raw=amount,
@@ -112,6 +130,7 @@ def load_product(path: str | Path) -> Product:
         auction_increment_usd=str(data.get("auction_increment_usd", "")),
         payment_asset=payment_asset, payment_mint=payment_mint,
         payment_program_id=payment_program_id, payment_decimals=payment_decimals,
+        payment_assets=tuple(assets),
     )
 
 
@@ -127,6 +146,10 @@ def seller_terms_message(*, legal_name: str, trade_name: str, wallet: str,
         raise ValueError("seller terms signature time must be ISO-8601") from None
     if timestamp.tzinfo is None:
         raise ValueError("seller terms signature time must include a timezone")
+    payment_authorization = (" to receive the winning payment in " +
+                             " or ".join(allowed_payment_assets(product)) + " on Solana."
+                             if len(allowed_payment_assets(product)) > 1
+                             else " to receive the winning MOSUL payment.")
     return (
         "MOSUL HERITAGE SELLER TERMS ACCEPTANCE\n"
         f"Seller: {legal_name.strip()}\n"
@@ -136,8 +159,8 @@ def seller_terms_message(*, legal_name: str, trade_name: str, wallet: str,
         f"Terms version: {product.terms_version}\n"
         f"Terms SHA-256: {product.terms_sha256}\n"
         f"Signed at: {signed_at}\n"
-        "I approve these exact auction and buyer terms and authorize this wallet "
-        "to receive the winning MOSUL payment."
+        "I approve these exact auction and buyer terms and authorize this wallet"
+        + payment_authorization
     )
 
 
@@ -284,6 +307,11 @@ def create_order(db: sqlite3.Connection, *, product: Product, merchant_wallet: s
         "SELECT * FROM orders WHERE idempotency_key=?", (idempotency_key,)
     ).fetchone()
     if existing:
+        if (existing["product_id"] != product.id or existing["buyer_wallet"] != buyer_wallet
+                or existing["merchant_wallet"] != merchant_wallet or existing["mint"] != product.payment_mint
+                or existing["auction_bid_id"] != auction_bid_id
+                or existing["terms_sha256"] != product.terms_sha256):
+            raise ValueError("idempotency key belongs to another order")
         return public_order(existing, product)
     now = utc_now()
     expires = now + dt.timedelta(minutes=max(5, min(int(ttl_minutes), 1440)))

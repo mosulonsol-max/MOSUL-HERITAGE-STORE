@@ -10,7 +10,7 @@ and duplicate sale, records the completed price, and releases a private ZIP
 through a short-lived, download-limited token.
 
 It does not hold a wallet private key and never signs or sends a transaction.
-The buyer signs in their own wallet. The seller receives MOSUL directly at the seller-authorized wallet. Each payment order records the DEX Screener reference price, pool, liquidity display and quote time; an unavailable quote fails closed.
+The buyer signs in their own wallet. The seller receives the selected USDC or MOSUL at the seller-authorized wallet. A MOSUL order records its market reference and is unavailable without a quote; USDC does not rely on the MOSUL market.
 
 ## Auction price
 
@@ -50,7 +50,7 @@ are supplied:
 - SELLER_LEGAL_NAME, SELLER_TRADE_NAME, SELLER_COUNTRY, SELLER_ADDRESS,
   SELLER_SUPPORT_EMAIL
 - SELLER_TERMS_SIGNED_AT and SELLER_TERMS_SIGNATURE_B64, produced by
-  `seller-sign-terms.html` using the receiving wallet
+  `seller-sign-terms-v2.html` using the receiving wallet
 - DELIVERY_TOKEN_SECRET: at least 32 random characters
 - DELIVERY_PACKAGE_PATH: private ZIP containing the Collector Master,
   certificate, verification records, and signed buyer license
@@ -92,3 +92,12 @@ paid order passes the short-lived HMAC token and download-count checks. A bad,
 missing, stale, or mismatched artifact prevents the service from starting in
 sales-enabled mode. Replacing an artifact requires updating its manifest and
 restarting the service.
+
+### Multiple payment assets
+
+The winning bidder chooses USDC or MOSUL on Solana. The signed challenge and
+order pin the asset; a pending order cannot change assets. USDC uses a 1:1 USD
+reference for the auction amount; only MOSUL requires a DEX pool quote. Never
+accept a token by symbol or let a client provide its mint address. Other
+currencies and networks are not implemented. With revised terms, regenerate
+the private collector package and obtain a new seller signature before going live.

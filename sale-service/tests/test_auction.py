@@ -180,13 +180,13 @@ class AuctionTests(unittest.TestCase):
         winner, active = payable_winner(self.db, cfg, PRODUCT.id, closed)
         self.assertEqual(active["id"], order["id"])
         challenge = create_winner_order_challenge(
-            self.db, cfg, PRODUCT.id, MERCHANT, "winner-order-recovery", TERMS, wallet, closed,
+            self.db, cfg, PRODUCT.id, MERCHANT, "winner-order-recovery", TERMS, wallet, closed, payment_asset="USDC",
         )
         signed = base64.b64encode(key.sign(challenge["message"].encode())).decode()
         consume_winner_order_challenge(
             self.db, cfg, challenge["challenge_id"], signed, winner=winner,
             merchant_wallet=MERCHANT, idempotency_key="winner-order-recovery",
-            terms_sha256=TERMS, now=closed,
+            terms_sha256=TERMS, now=closed, payment_asset="USDC",
         )
         restored = renew_pending_order_claim(
             self.db, order_id=active["id"], buyer_wallet=wallet,

@@ -15,7 +15,11 @@
   "auction_opening_bid_usd": "100.00",
   "auction_increment_usd": "10.00",
   "reserve_policy": "no_hidden_reserve_opening_bid_is_minimum_sale_price",
-  "terms_version": "2026-10-18-v3",
-  "terms_sha256": "47a6af605ea00177b592bc68624ab7e3b6af93dd78a616d92f840242290d2f12",
-  "activation_status": "blocked_until_owner_wallet_signature_business_address_and_deployment_are_supplied"
+  "terms_version": "2026-12-08-v4",
+  "terms_sha256": "a95a50c1c23714435966d92ea974424c30168ae1e9fdbf7f568f413363d549e1",
+  "activation_status": "blocked_until_owner_wallet_signature_business_address_and_deployment_are_supplied",
+  "payment_assets": [
+    "USDC",
+    "MOSUL"
+  ]
 }

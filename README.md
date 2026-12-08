@@ -70,11 +70,10 @@ The `ai-engine/` directory contains an Ollama/Qwen planning layer, deterministic
 The repository now contains a fail-closed timed ascending auction for the
 one-of-one `MOSUL-GENESIS-000001`. The final price is the highest eligible
 wallet-signed bid at the announced close; there is no fixed sale price. The
-winner receives a 24-hour exact-amount MOSUL payment request. The USD
-reference bid is converted with a fresh DEX Screener price quote, whose price,
-pool, displayed liquidity and time are recorded on the order. The service
-verifies the finalized Mainnet Token-2022 transfer, rejects replay, prevents
-duplicate sale, and protects private delivery. Bid messages do not escrow funds.
+winner may request a 24-hour payment in USDC or MOSUL on Solana. USDC uses a
+1:1 USD reference for checkout; MOSUL uses a DEX Screener pool quote stored on
+the order. The service pins the selected asset and verifies the exact finalized
+Solana transfer before private delivery. Bid messages do not escrow funds.
 
 This is not yet an active offer. Activation requires the owner's signed seller
 terms and their SHA-256, a seller-selected and signed receiving wallet, auction dates and

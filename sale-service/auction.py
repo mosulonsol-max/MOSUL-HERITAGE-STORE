@@ -14,7 +14,7 @@ from decimal import Decimal, InvalidOperation
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
-from core import b58decode, validate_pubkey, utc_now
+from core import SUPPORTED_PAYMENT_ASSETS, b58decode, validate_pubkey, utc_now
 
 AUCTION_ID_RE = re.compile(r"^[A-Za-z0-9_-]{8,80}$")
 
@@ -286,7 +286,8 @@ def create_winner_order_challenge(db: sqlite3.Connection, cfg: AuctionConfig,
                                   product_id: str, merchant_wallet: str,
                                   idempotency_key: str, terms_sha256: str,
                                   buyer_wallet: str,
-                                  now: dt.datetime | None = None) -> dict:
+                                  now: dt.datetime | None = None, *,
+                                  payment_asset: str = "MOSUL") -> dict:
     """Request fresh wallet consent before reserving a winning bidder's order."""
     init_auction(db)
     if not re.fullmatch(r"[A-Za-z0-9._:-]{8,100}", idempotency_key or ""):
@@ -295,7 +296,11 @@ def create_winner_order_challenge(db: sqlite3.Connection, cfg: AuctionConfig,
         raise ValueError("invalid terms hash")
     merchant_wallet = validate_pubkey(merchant_wallet)
     buyer_wallet = validate_pubkey(buyer_wallet)
-    winner, _ = payable_winner(db, cfg, product_id, now)
+    winner, active = payable_winner(db, cfg, product_id, now)
+    if payment_asset not in SUPPORTED_PAYMENT_ASSETS:
+        raise ValueError("unsupported payment asset")
+    if active and active["payment_asset"] != payment_asset:
+        raise ValueError("existing order uses " + active["payment_asset"] + "; select it to recover the payment request")
     if not winner:
         raise ValueError("auction ended without a valid bid")
     if not hmac.compare_digest(buyer_wallet, winner["bidder_wallet"]):
@@ -310,7 +315,7 @@ def create_winner_order_challenge(db: sqlite3.Connection, cfg: AuctionConfig,
         f"Winning bid: {winner['id']}\n"
         f"Bidder: {winner['bidder_wallet']}\n"
         f"Amount: {usd_text(winner['amount_raw'])} USD\n"
-        "Payment asset: MOSUL (Solana Token-2022)\n"
+        f"Payment asset: {payment_asset} (Solana)\n"
         f"Merchant wallet: {merchant_wallet}\n"
         f"Terms SHA-256: {terms_sha256}\n"
         f"Idempotency key: {idempotency_key}\n"
@@ -333,7 +338,8 @@ def consume_winner_order_challenge(db: sqlite3.Connection, cfg: AuctionConfig,
                                    challenge_id: str, signature_b64: str,
                                    *, winner: sqlite3.Row, merchant_wallet: str,
                                    idempotency_key: str, terms_sha256: str,
-                                   now: dt.datetime | None = None) -> None:
+                                   now: dt.datetime | None = None,
+                                   payment_asset: str = "MOSUL") -> None:
     """Accept the exact current winner, terms, merchant, amount and one-time signature."""
     init_auction(db)
     challenge = db.execute(
@@ -350,7 +356,9 @@ def consume_winner_order_challenge(db: sqlite3.Connection, cfg: AuctionConfig,
             or challenge["amount_raw"] != winner["amount_raw"]
             or challenge["merchant_wallet"] != merchant_wallet
             or challenge["idempotency_key"] != idempotency_key
-            or challenge["terms_sha256"] != terms_sha256):
+            or challenge["terms_sha256"] != terms_sha256
+            or payment_asset not in SUPPORTED_PAYMENT_ASSETS
+            or f"Payment asset: {payment_asset} (Solana)" not in challenge["message"].splitlines()):
         raise PermissionError("winner order challenge does not match the current order")
     try:
         signature = base64.b64decode(signature_b64, validate=True)

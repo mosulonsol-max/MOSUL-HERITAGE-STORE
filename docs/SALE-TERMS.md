@@ -50,14 +50,15 @@ containing the auction ID, wallet, bid amount, nonce, expiry and SHA-256 of
 these terms. That wallet signature records acceptance of this version and the
 bid; the platform retains the message, signature and UTC time.
 
-The seller separately signs the same terms hash with the receiving wallet they choose and connect in the signing flow; the signature authorizes that wallet to receive this product's winning MOSUL payment. Any change to these terms creates a new hash and requires a new seller
+The seller separately signs the same terms hash with the receiving wallet they choose and connect in the signing flow; the signature authorizes that wallet to receive this product's winning payment in USDC or MOSUL on Solana. Any change to these terms creates a new hash and requires a new seller
 signature. Wallet signatures are cryptographic evidence of wallet control and
 agreement; they are not represented as a government-issued identity or an
 accredited Iraqi authentication certificate.
 
 ## 4. Winner, payment and default
 
-- After close, the highest eligible bidder has 24 hours to pay the exact winning USD value converted to MOSUL using the quoted MOSUL/USD price shown in the payment request, and sent on Solana Mainnet to the seller-authorized receiving wallet. The quote records the DEX Screener pool address, displayed USD price, displayed liquidity and UTC time. It is a reference quote, not a guaranteed executable market price. The MOSUL amount is fixed for that payment request until its 24-hour deadline; if no valid pool quote is available, no payment request is issued. There is no buyer's premium. The buyer pays their own network fee and any tax legally due.
+- After close, the highest eligible bidder has 24 hours to pay the winning USD reference amount on Solana Mainnet to the seller-authorized wallet. The bidder chooses either native Solana USDC (one USDC per USD of the bid for checkout calculation, not a market price guarantee) or MOSUL (using the reference pool quote shown before transfer). The order pins one exact asset and amount. A pending order cannot switch assets; reopening it requires matching the existing asset. If a MOSUL quote is unavailable before creating the order, USDC may still be selected. There is no buyer's premium. The buyer pays their own network fee and any tax legally due.
+- When using MOSUL, the order shows the DEX Screener pool address, displayed USD price, displayed liquidity and UTC quote retrieval time. The reference quote is not a guaranteed executable market price. The MOSUL amount remains fixed for the order's payment window.
 - Payment must use the unique order reference and memo. Sending another asset,
   another amount or using another network does not satisfy the order.
 - The service recognizes payment only after an exact, successful, finalized

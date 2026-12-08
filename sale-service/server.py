@@ -14,7 +14,8 @@ from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from core import (MainnetRpc, authorize_download, comparable_sales, confirm_order,
-                  connect, create_order, load_product, renew_pending_order_claim,
+                  allowed_payment_assets, connect, create_order, load_product,
+                  renew_pending_order_claim, select_payment_asset,
                   validate_pubkey,
                   verify_seller_terms_signature)
 from auction import (AuctionConfig, auction_snapshot, consume_winner_order_challenge,
@@ -166,7 +167,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(503, {"error": "sales are not enabled"})
         if parsed.path == "/auction" and AUCTION:
             with connect(DB_PATH) as db:
-                return self._json(200, auction_snapshot(db, AUCTION, product_id=PRODUCT.id))
+                return self._json(200, auction_snapshot(db, AUCTION, product_id=PRODUCT.id) |
+                                  {"payment_assets": list(allowed_payment_assets(PRODUCT))})
         if parsed.path == "/comparables" and self._admin():
             with connect(DB_PATH) as db:
                 return self._json(200, comparable_sales(db))
@@ -179,7 +181,7 @@ class Handler(BaseHTTPRequestHandler):
                 package_bytes = DELIVERY_PACKAGE_BYTES
                 size = len(package_bytes)
                 self.send_response(200)
-                self.send_header("Content-Type", mimetypes.guess_type(DELIVERY_PACKAGE.name)[0]
+                self.send_header("Content-Type", mimetypes.guess_type("MOSUL-GENESIS-000001.zip")[0]
                                  or "application/octet-stream")
                 self.send_header("Content-Disposition",
                                  'attachment; filename="MOSUL-GENESIS-000001.zip"')
@@ -218,16 +220,20 @@ class Handler(BaseHTTPRequestHandler):
                     accepted = str(body["accepted_terms_sha256"])
                     if not hmac.compare_digest(accepted, PRODUCT.terms_sha256):
                         raise PermissionError("accept the current auction terms first")
+                    selected = select_payment_asset(PRODUCT, str(body["payment_asset"]))
                     result = create_winner_order_challenge(
                         db, AUCTION, PRODUCT.id, MERCHANT_WALLET,
                         str(body["idempotency_key"]), accepted,
-                        str(body["buyer_wallet"]),
+                        str(body["buyer_wallet"]), payment_asset=selected.payment_asset,
                     )
                 elif self.path == "/orders" and AUCTION:
                     accepted = str(body["accepted_terms_sha256"])
                     if not hmac.compare_digest(accepted, PRODUCT.terms_sha256):
                         raise PermissionError("accept the current auction terms first")
+                    selected = select_payment_asset(PRODUCT, str(body["payment_asset"]))
                     winner, active_order = payable_winner(db, AUCTION, PRODUCT.id)
+                    if active_order and active_order["payment_asset"] != selected.payment_asset:
+                        raise ValueError("existing order uses " + active_order["payment_asset"])
                     if not winner:
                         raise ValueError("auction ended without a valid bid")
                     buyer_wallet = str(body.get("buyer_wallet", ""))
@@ -238,18 +244,18 @@ class Handler(BaseHTTPRequestHandler):
                         str(body["signature_base64"]), winner=winner,
                         merchant_wallet=MERCHANT_WALLET,
                         idempotency_key=str(body["idempotency_key"]),
-                        terms_sha256=accepted,
+                        terms_sha256=accepted, payment_asset=selected.payment_asset,
                     )
                     if active_order:
                         result = renew_pending_order_claim(
                             db, order_id=active_order["id"], buyer_wallet=buyer_wallet,
                             auction_bid_id=winner["id"], merchant_wallet=MERCHANT_WALLET,
-                            product=PRODUCT,
+                            product=selected,
                         )
                     else:
-                        quote = mosul_usd_quote() if PRODUCT.payment_asset == "MOSUL" else None
+                        quote = mosul_usd_quote() if selected.payment_asset == "MOSUL" else None
                         result = create_order(
-                            db, product=PRODUCT, merchant_wallet=MERCHANT_WALLET,
+                            db, product=selected, merchant_wallet=MERCHANT_WALLET,
                             idempotency_key=str(body["idempotency_key"]),
                             buyer_wallet=buyer_wallet, accepted_terms_sha256=accepted,
                             ttl_minutes=1440, price_usd=usd_text(winner["amount_raw"]),
