@@ -16,7 +16,7 @@ export function createMintReader({ address, network, rpc, clock = Date.now } = {
     throw new Error('Invalid QSTAMP mint configuration');
   }
   const [endpoint, genesis] = networks[network];
-  const request = rpc ?? createRpc(endpoint, { timeoutMs: 3500 });
+  const request = rpc ?? createRpc(endpoint, { timeoutMs: 7000 });
   let previous;
   let pending;
 
@@ -24,11 +24,10 @@ export function createMintReader({ address, network, rpc, clock = Date.now } = {
     const checkedAt = new Date(clock()).toISOString();
     const base = { address, network, checkedAt };
     try {
-      const [chain, account] = await Promise.all([
-        request('getGenesisHash'),
-        request('getAccountInfo', [address, { encoding: 'jsonParsed', commitment: 'finalized' }]),
-      ]);
-      if (chain !== genesis) return { ...base, state: 'mismatch', reason: 'wrong-network' };
+      if (await request('getGenesisHash') !== genesis) {
+        return { ...base, state: 'mismatch', reason: 'wrong-network' };
+      }
+      const account = await request('getAccountInfo', [address, { encoding: 'jsonParsed', commitment: 'finalized' }]);
       const mint = account?.value;
       const parsed = mint?.data?.parsed;
       const info = parsed?.info;
