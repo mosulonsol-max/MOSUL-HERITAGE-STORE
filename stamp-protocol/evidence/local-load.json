@@ -1,0 +1,9 @@
+{
+  "node": "v24.22.3",
+  "mode": "loopback in-memory SQLite",
+  "requests": 1000,
+  "concurrency": 40,
+  "failed": 0,
+  "elapsedMs": 884,
+  "p95Ms": 66
+}

@@ -63,3 +63,81 @@ test('database survives process-style reopen with its balance and command histor
   assert.deepEqual(second.transact('owner', command), receipt);
   assert.equal(second.snapshot('buyer').accounts[0].balanceRaw, '99');
 });
+
+test('independent database connections cannot concurrently exceed the emission cap', async t => {
+  const { Worker } = await import('node:worker_threads');
+  const dir = mkdtempSync(join(tmpdir(), 'qstamp-concurrent-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const path = join(dir, 'test.sqlite');
+  openFinance(path, principals).close();
+  const moduleUrl = new URL('../src/finance.mjs', import.meta.url).href;
+  const lock = new SharedArrayBuffer(4);
+  const gate = new Int32Array(lock);
+  const workerSource = `
+    const { workerData, parentPort } = require('node:worker_threads');
+    (async () => {
+      const { openFinance, CommandError } = await import(workerData.moduleUrl);
+      const ledger = openFinance(workerData.path, workerData.principals);
+      const gate = new Int32Array(workerData.lock);
+      parentPort.postMessage({ ready: true });
+      Atomics.wait(gate, 0, 0, 5000);
+      try {
+        ledger.transact('owner', { id: workerData.id, type: 'issue', recipient: 'buyer', amountRaw: '600000000000' });
+        parentPort.postMessage({ ok: true });
+      } catch (error) {
+        if (!(error instanceof CommandError)) throw error;
+        parentPort.postMessage({ error: error.message });
+      } finally {
+        ledger.close();
+      }
+    })().catch(error => { throw error; });
+  `;
+  const workers = ['a', 'b'].map(id => new Worker(workerSource, {
+    eval: true, workerData: { moduleUrl, path, principals, id, lock },
+  }));
+  t.after(() => Promise.all(workers.map(worker => worker.terminate())));
+  let ready = 0;
+  const results = await Promise.all(workers.map(worker => new Promise((resolve, reject) => {
+    worker.on('error', reject);
+    worker.on('message', result => {
+      if (!result.ready) return resolve(result);
+      ready += 1;
+      if (ready === workers.length) {
+        Atomics.store(gate, 0, 1);
+        Atomics.notify(gate, 0);
+      }
+    });
+  })));
+  assert.equal(results.filter(result => result.ok).length, 1);
+  assert.equal(results.filter(result => result.error === 'Supply cap exceeded').length, 1);
+  const ledger = openFinance(path, principals);
+  t.after(ledger.close);
+  assert.equal(ledger.snapshot('buyer').totalSupplyRaw, '600000000000');
+});
+
+test('SQLite backup restores ledger balances, reserves and idempotency receipts', async t => {
+  const { DatabaseSync, backup } = await import('node:sqlite');
+  const dir = mkdtempSync(join(tmpdir(), 'qstamp-backup-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const original = join(dir, 'original.sqlite');
+  const archive = join(dir, 'archive.sqlite');
+  const ledger = openFinance(original, principals);
+  const issued = ledger.transact('owner', issue('buyer', '99'));
+  ledger.transact('buyer', { id: 'reserve', type: 'deposit', amountRaw: '50' });
+  const snapshot = ledger.snapshot('buyer');
+  const source = new DatabaseSync(original, { readOnly: true });
+  try {
+    await backup(source, archive);
+  } finally {
+    source.close();
+    ledger.close();
+  }
+  rmSync(original);
+  const restored = openFinance(archive, principals);
+  try {
+    assert.deepEqual(restored.snapshot('buyer'), snapshot);
+    assert.deepEqual(restored.transact('owner', issue('buyer', '99')), issued);
+  } finally {
+    restored.close();
+  }
+});

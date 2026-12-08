@@ -1,0 +1,1 @@
+{"origin":"http://127.0.0.1:45943","timestamp":"2026-12-08T14:21:49.232Z","environment":"Read-only sandbox","checks":6,"result":"pass"}

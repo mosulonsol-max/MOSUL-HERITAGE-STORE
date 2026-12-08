@@ -27,6 +27,7 @@ function solanaRpc({
     }
     if (method === 'getTransaction') {
       assert.equal(params[1].commitment, 'finalized');
+      assert.equal(params[1].maxSupportedTransactionVersion, 1);
       return { slot: 123, transaction: { signatures: [signature] }, meta: { err: transactionError } };
     }
     if (method === 'getBlock') {

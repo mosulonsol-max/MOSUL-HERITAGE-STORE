@@ -32,7 +32,7 @@ async function readSolana(rpc, { transactionId }) {
     'Missing, failed or non-finalized Solana transaction',
   );
 
-  const configuration = { commitment: 'finalized', maxSupportedTransactionVersion: 0 };
+  const configuration = { commitment: 'finalized', maxSupportedTransactionVersion: 1 };
   const [transaction, block] = await Promise.all([
     rpc('getTransaction', [transactionId, { ...configuration, encoding: 'json' }]),
     rpc('getBlock', [status.slot, { ...configuration, transactionDetails: 'signatures', rewards: false }]),

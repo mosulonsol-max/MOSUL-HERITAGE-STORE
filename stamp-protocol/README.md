@@ -70,7 +70,7 @@ resource IDs from successful invoice/listing commands.
 | Core, Vault, Pay and Market | SQLite atomicity, exact cap, authenticated HTTP commands, retry and concurrency checks, reopen recovery | Solana mint, real custody, ownership certificates, independent reserves, wallet integration and market liquidity |
 | Quantum | Hybrid ML-KEM-768/X25519 key encapsulation with AES-256-GCM; paired Ed25519/ML-DSA and Ed25519/SLH-DSA signatures; six pinned NIST ACVP cases | Key custody, rotation and recovery; risk monitoring; quantum/hybrid optimization benchmarks; independent review |
 | AI | Original bounded advisory model with synthetic evaluation, promotion thresholds and in-memory rollback | Production data, durable models, operational monitoring, recurring training, isolated repair and release gates |
-| Bridge | Read-only Solana devnet and Zcash testnet evidence adapters and mocked reorganization and disagreement checks | Live dual-provider transaction verification, durable proof consumption and secure cross-chain settlement |
+| Bridge | Read-only Solana devnet and Zcash testnet evidence adapters and mocked reorganization and disagreement checks, plus live Solana Devnet finalized transaction agreement | Live Zcash verification, durable proof consumption and secure cross-chain settlement |
 | Identity, Shield and API | Static sandbox bearer identities, bounded requests, scoped histories, security headers and rollback on rejected commands | User lifecycle, incident response, tested backups and restore drills, sustained load tests and independent review |
 | Privacy, Factory and Governance | Dashboard identifies open modules | Zero-knowledge selective disclosure, asset lifecycle contracts, voting and capture protections |
 | UI | English dashboard, sandbox forms and live local API integration | Production wallet connections, operational integrations and full accessibility review |
@@ -91,3 +91,28 @@ market services and optional AI, security and verification services.
 Sandbox receipts currently disclose a zero fee. No mandatory burn or
 buyback is wired to the sandbox ledger. Production rates, expenses and
 jurisdiction-specific obligations remain to be determined.
+
+## Release evidence and regulatory review
+
+Run the local throughput check with `node scripts/load-check.mjs`. Run the
+read-only deployment smoke check with `node scripts/smoke.mjs <origin>`.
+The browser check uses external QA tools with Playwright available to Node and
+a Chromium executable selected by `QSTAMP_CHROMIUM_PATH`. Execution logs in
+`evidence/` specify their scope. The package audit does not cover the Node.js
+runtime or independently installed browser tooling.
+
+QSTAMP uses an independent project identity in development. Quantstamp
+already provides services in blockchain security. The overlap in wording and
+field requires professional clearance before public branding or commercial use.
+Check the Iraqi trademark registry and relevant foreign registries, including
+[USPTO](https://www.uspto.gov/trademarks/search) and WIPO, for exact and
+confusingly similar names, classes, territories, and existing market use.
+The product slogan and name remain provisional pending review.
+
+Map the operating entity, customer jurisdictions and each service's role in
+custody, exchange, payment processing, issuance and financial promotion.
+Counsel must assess any licensing and registration, AML/CFT, sanctions,
+travel-rule, privacy, consumer protection and reporting obligations by
+jurisdiction. The [Central Bank of Iraq statement](https://cbi.iq/news/print_news/1866)
+warns about dealing in digital currencies. Verify current Iraqi rules and any
+applicable restrictions with local counsel before commercial operation. The [FATF virtual asset guidance](https://www.fatf-gafi.org/en/publications/fatfrecommendations/documents/guidance-rba-virtual-assets-2021.html) describes licensing, registration, and AML/CFT considerations for VASPs.
