@@ -1,0 +1,33 @@
+name: Stage verified Genesis direct-sale package
+on:
+  push:
+    branches: [heritage/genesis-direct-delivery-package]
+    paths: ['.github/workflows/heritage-direct-package.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seal:
+    if: github.repository == 'mosulonsol-max/MOSUL-HERITAGE-STORE' && github.ref == 'refs/heads/heritage/genesis-direct-delivery-package'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip --disable-pip-version-check install 'cryptography>=42,<51' 'Pillow>=10,<13'
+      - name: Fetch the exact original encrypted Genesis delivery
+        run: curl -fsSL --max-time 40 'https://raw.githubusercontent.com/mosulonsol-max/MOSUL-HERITAGE-STORE/461951caee694ee10dec16d8610acd3045cb6ef9/auction-product/MOSUL-GENESIS-000001-package.zip.aes' -o "$RUNNER_TEMP/source.aes"
+      - name: Re-sign the certificate, preserve the artwork and verify the new encrypted package
+        env:
+          ARTWORK_SIGNING_KEY_B64: ${{ secrets.ARTWORK_SIGNING_KEY_B64 }}
+        run: python scripts/rebind_genesis_direct.py "$RUNNER_TEMP/source.aes" "$RUNNER_TEMP/genesis-direct"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: genesis-direct-encrypted-delivery
+          path: |
+            ${{ runner.temp }}/genesis-direct/MOSUL-GENESIS-000001-direct-package.zip.aes
+            ${{ runner.temp }}/genesis-direct/direct-product.json
+            ${{ runner.temp }}/genesis-direct/direct-assets.json
+          if-no-files-found: error
+          retention-days: 30
