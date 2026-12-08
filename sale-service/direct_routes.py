@@ -11,7 +11,7 @@ from direct_delivery_candidate import PATH as PACKAGE
 from delivery import load_private_package
 from heritage_quotes import exchange_rate, now_utc
 from native_payment_receipts import MAINNET, PaymentIntent, Unverified
-from native_rpc import NativeReadRPC, NodeUnavailable
+from native_rpc import BitcoinEsplora, NativeReadRPC, NodeUnavailable
 
 ID = re.compile(r"/direct/orders/([a-zA-Z0-9_-]{24})/(observe|confirm|download)")
 TERMS_PATH = "/direct/terms"
@@ -85,7 +85,9 @@ def load_runtime(env, products, db, delivery_report):
         validate_seller(env,product,destinations)
         nodes={asset:NativeReadRPC(asset,env[f"DIRECT_{asset}_RPC_HTTPS"],
                                   authorization=env.get(f"DIRECT_{asset}_RPC_AUTH") or None)
-               for asset in NETWORKS}
+               for asset in NETWORKS if asset != "BTC" or env.get("DIRECT_BTC_RPC_HTTPS")}
+        if "BTC" not in nodes:
+            nodes["BTC"] = BitcoinEsplora()
         for asset,destination in destinations.items():
             PaymentIntent(asset,destination,1,"0"*64,1,2).validate()
         # Confirm that each configured node really points at its approved mainnet.

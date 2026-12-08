@@ -113,3 +113,12 @@ class ReceiptTests(unittest.TestCase):
         intent,tx,data=fixture("ETH");data["eth_getCode"]="0x1234"
         with self.assertRaisesRegex(Unverified,"plain wallet"):
             verify(intent,tx,40,checker(data))
+
+    def test_bitcoin_text_wallet_memo_encodes_same_exact_nonce(self):
+        intent, tx, data = fixture("BTC")
+        memo = data["getrawtransaction"]["vout"][1]["scriptPubKey"]
+        memo["hex"] = "6a40" + MARK.encode("ascii").hex()
+        self.assertTrue(verify(intent, tx, 40, checker(data)).startswith("btc:mainnet:"))
+        memo["hex"] = "6a40" + ("f"*64).encode("ascii").hex()
+        with self.assertRaisesRegex(Unverified, "invoice"):
+            verify(intent, tx, 40, checker(data))

@@ -6,7 +6,22 @@
  const root=$('direct-order'), note=$('direct-note');
  if(!root||!note)return;
  let ready=null, invoice=null;
- const readValid=x=>x&&/^[A-Za-z0-9_-]{24}$/.test(x.order_id)&&/^[A-Za-z0-9_-]{43}$/.test(x.access)&&/^[a-f0-9]{64}$/.test(x.invoice_marker);
+ const validAddress={
+  SOL:x=>/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(x),
+  BTC:x=>/^bc1p[023456789acdefghjklmnpqrstuvwxyz]{58}$/.test(x),
+  ETH:x=>/^0x[0-9a-fA-F]{40}$/.test(x),
+ };
+ const precision={SOL:9,BTC:8,ETH:18};
+ const validInvoiceAmount=x=>{
+  if (!Object.hasOwn(precision,x.asset) || typeof x.amount!=='string' ||
+      !/^\d{1,8}(?:\.\d{1,18})?$/.test(x.amount) ||
+      typeof x.amount_minor!=='string' || !/^[1-9]\d{0,26}$/.test(x.amount_minor)) return false;
+  const [whole,sub='']=x.amount.split('.');
+  return sub.length<=precision[x.asset] &&
+    BigInt(whole+sub.padEnd(precision[x.asset],'0'))===BigInt(x.amount_minor);
+ };
+ const readValid=x=>x&&validInvoiceAmount(x)&&validAddress[x.asset](x.recipient)&&
+  Number.isFinite(Date.parse(x.expires_at_utc))&&/^[A-Za-z0-9_-]{24}$/.test(x.order_id)&&/^[A-Za-z0-9_-]{43}$/.test(x.access)&&/^[a-f0-9]{64}$/.test(x.invoice_marker);
  const choose=(en,ar)=>document.documentElement.lang==='ar'?ar:en;
  const status=(en,ar)=>{note.textContent=choose(en,ar);};
  const auth=()=>({Authorization:'Bearer '+invoice.access});
@@ -17,6 +32,7 @@
    if(!r.ok)throw new Error(String(r.status));
    return r;
  };
+ const pending=()=>invoice&&Date.now()<Date.parse(invoice.expires_at_utc)&&!$('direct-txid').value;
  const showInvoice=()=>{
    $('direct-invoice').hidden=false;
    $('direct-details').textContent=[
@@ -26,7 +42,53 @@
     choose('Reference: ','المصدر: ')+invoice.source+' · '+invoice.rate_time_utc,
    ].join('\n');
    $('direct-create').hidden=true;
+   const sol=$('direct-sol-pay'), wallet=$('direct-wallet-pay');
+   sol.hidden=invoice.asset!=='SOL'||!pending();
+   wallet.hidden=invoice.asset==='SOL'||!pending();
+   if(invoice.asset==='SOL') {
+     const query=new URLSearchParams({amount:invoice.amount,memo:'heritage:'+invoice.invoice_marker,label:'Heritage'});
+     sol.href='solana:'+invoice.recipient+'?'+query.toString();
+   }
  };
+ $('direct-sol-pay').addEventListener('click',event=>{if(!pending())event.preventDefault();});
+ $('direct-wallet-pay').addEventListener('click',async()=>{
+   if(!pending())return;
+   const button=$('direct-wallet-pay');
+   button.disabled=true;
+   try {
+     let txid;
+     if(invoice.asset==='ETH') {
+       const provider=window.ethereum??window.okxwallet?.ethereum??window.okxwallet;
+       if(!provider?.request)throw new Error();
+       const [from]=await provider.request({method:'eth_requestAccounts'});
+       if(await provider.request({method:'eth_chainId'})!=='0x1'||!validAddress.ETH(from)||
+          from.toLowerCase()===invoice.recipient.toLowerCase()||!pending())throw new Error();
+       txid=await provider.request({method:'eth_sendTransaction',params:[{
+         from,to:invoice.recipient,value:'0x'+BigInt(invoice.amount_minor).toString(16),
+         data:'0x'+invoice.invoice_marker,chainId:'0x1',
+       }]});
+       if(!/^0x[0-9a-fA-F]{64}$/.test(txid))throw new Error();
+     } else if(invoice.asset==='BTC') {
+       const provider=window.okxwallet?.bitcoin;
+       if(!provider?.connect||!provider?.send)throw new Error();
+       const account=await provider.connect(), from=account.address;
+       if(!/^(?:bc1[ac-hj-np-z02-9]{11,87}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(from)||
+          from===invoice.recipient||!pending())throw new Error();
+       const response=await provider.send({
+         from,to:invoice.recipient,value:invoice.amount,memo:invoice.invoice_marker,memoPos:1,
+       });
+       txid=response.txhash;
+       if(!/^[0-9a-fA-F]{64}$/.test(txid))throw new Error();
+     } else throw new Error();
+     $('direct-txid').value=txid;
+     button.hidden=true;
+     try{sessionStorage.setItem('heritage-genesis-tx-v1:'+invoice.order_id,txid);}catch{}
+     $('direct-check').requestSubmit();
+   } catch {
+     status('Wallet did not return a transaction reference. If you approved anything, check wallet history before trying again.',
+            'لم تُرجع المحفظة مرجع المعاملة. إذا وافقت على الدفع، راجع سجل المحفظة قبل إعادة المحاولة.');
+   } finally {button.disabled=false;}
+ });
  (async()=>{
    try {
     const data=await (await request('/direct/readiness')).json();
@@ -37,7 +99,8 @@
       const el=$('checkout-status').querySelector(selector);el.dataset.en=en;el.dataset.ar=ar;el.textContent=choose(en,ar);
     }
     try{const remembered=JSON.parse(sessionStorage.getItem('heritage-genesis-order-v1'));
-      if(remembered?.terms===data.terms_sha256&&readValid(remembered.invoice)){invoice=remembered.invoice;showInvoice();}
+      if(remembered?.terms===data.terms_sha256&&readValid(remembered.invoice)){invoice=remembered.invoice;
+       $('direct-txid').value=sessionStorage.getItem('heritage-genesis-tx-v1:'+invoice.order_id)||'';showInvoice();}
     }catch{}
    }catch{} // Stay closed whenever availability cannot be independently read.
  })();
