@@ -66,11 +66,20 @@ const defaultBridgeProviders = JSON.stringify({
   ],
 });
 
-function paceRpc(rpc) {
+function monitorRpc(id, rpc, minimumDelay = 0) {
   let next = Promise.resolve();
   return (method, params) => {
-    const current = next.then(() => rpc(method, params));
-    next = current.then(() => delay(850), () => delay(850));
+    const current = next.then(async () => {
+      try {
+        return await rpc(method, params);
+      } catch (error) {
+        const status = /^RPC HTTP (\d{3})$/.exec(error.message)?.[1];
+        const reason = status ?? (error.name === 'TimeoutError' ? 'timeout' : 'transport-or-response');
+        console.warn('QSTAMP upstream RPC unavailable', JSON.stringify({ provider: id, method, reason }));
+        throw error;
+      }
+    });
+    next = current.then(() => delay(minimumDelay), () => delay(minimumDelay));
     return current;
   };
 }
@@ -83,8 +92,8 @@ function configuredBridge(raw = defaultBridgeProviders) {
     if (new Set(endpoints).size !== entries.length) throw new Error('Independent RPC origins are required');
     const providers = entries.map(({ id, endpoint, authorization }) => ({
       id, rpc: chain === 'zcash-testnet'
-        ? createZcashEvidenceRpc(endpoint, { authorization, timeoutMs: 5500 })
-        : paceRpc(createRpc(endpoint, { timeoutMs: 4000 })),
+        ? monitorRpc(id, createZcashEvidenceRpc(endpoint, { authorization, timeoutMs: 5500 }))
+        : monitorRpc(id, createRpc(endpoint, { timeoutMs: 4000 }), 850),
     }));
     verifiers[chain] = createTestnetEvidenceVerifier({ chain, providers });
   }
