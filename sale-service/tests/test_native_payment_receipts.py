@@ -20,7 +20,7 @@ def fixture(asset):
         transfer = {"programId": SYSTEM_PROGRAM, "parsed": {"type": "transfer", "info": {
             "source": "4"*44, "destination": order.recipient, "lamports": order.amount_minor}}}
         memo = {"programId": MEMO_PROGRAM, "parsed": "heritage:" + MARK}
-        return order, SOL_TX, {"getGenesisHash": MAINNET["SOL"], "getTransaction": {
+        return order, SOL_TX, {"getGenesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d", "getTransaction": {
             "meta": {"err": None}, "transaction": {"signatures": [SOL_TX], "message": {
                 "accountKeys": [{"pubkey": "4"*44, "signer": True}], "instructions": [transfer, memo]}}}}
     if asset == "ETH":

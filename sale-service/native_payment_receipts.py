@@ -10,7 +10,7 @@ import re
 
 
 MAINNET = {
-    "SOL": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2zQU",
+    "SOL": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
     "ETH": "0x1",
     "BTC": "main",
 }
