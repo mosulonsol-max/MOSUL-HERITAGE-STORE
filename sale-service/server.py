@@ -23,6 +23,7 @@ from auction import (AuctionConfig, auction_snapshot, consume_winner_order_chall
 from readiness import evaluate_readiness
 from pricing import mosul_usd_quote
 from delivery import load_private_package
+from direct_delivery_candidate import probe as direct_delivery_probe
 from install_delivery_artifact import install_artifact
 
 ROOT = Path(__file__).resolve().parent
@@ -37,6 +38,7 @@ DELIVERY_ENCRYPTED_PACKAGE = Path(os.environ.get("DELIVERY_ENCRYPTED_PACKAGE_PAT
 ARTWORK_SIGNING_KEY_B64 = os.environ.get("ARTWORK_SIGNING_KEY_B64", "")
 DELIVERY_PACKAGE_BYTES = b""
 PARKED_READINESS = None
+DIRECT_READINESS = None
 RPC_URL = os.environ.get("SOLANA_MAINNET_RPC", "https://api.mainnet-beta.solana.com")
 ALLOWED_ORIGIN = os.environ.get("SALE_ALLOWED_ORIGIN", "")
 ADMIN_TOKEN = os.environ.get("SALE_ADMIN_TOKEN", "")
@@ -162,6 +164,8 @@ class Handler(BaseHTTPRequestHandler):
                                                "country": SELLER_COUNTRY,
                                                                                               "support_email": SELLER_SUPPORT_EMAIL}
                                                if SALES_ENABLED else None)})
+        if parsed.path == "/direct/readiness":
+            return self._json(200, DIRECT_READINESS or {"orders_enabled":False,"payment_enabled":False,"delivery_probe":"not_configured"})
         if parsed.path == "/readiness":
             return self._json(200, PARKED_READINESS if not SALES_ENABLED and PARKED_READINESS is not None
                               else readiness_snapshot())
@@ -321,8 +325,9 @@ def parked_readiness() -> dict:
 
 
 def validate_startup() -> None:
-    global DELIVERY_PACKAGE_BYTES, PARKED_READINESS
+    global DELIVERY_PACKAGE_BYTES, PARKED_READINESS, DIRECT_READINESS
     PARKED_READINESS = None
+    DIRECT_READINESS = None
     enabled = os.environ.get("SALES_ENABLED", "0")
     if enabled not in {"0", "1"}:
         raise SystemExit("SALES_ENABLED must be exactly 0 or 1")
@@ -334,6 +339,8 @@ def validate_startup() -> None:
             init_auction(db)
         DELIVERY_PACKAGE_BYTES = b""
         PARKED_READINESS = parked_readiness()
+        DIRECT_READINESS = direct_delivery_probe(products=ROOT/"products",key=ARTWORK_SIGNING_KEY_B64,
+            url=os.environ.get("DIRECT_GENESIS_ARTIFACT_URL"))
         return
     if not MERCHANT_WALLET or len(DELIVERY_SECRET) < 32:
         raise SystemExit("SALES_MERCHANT_WALLET and a strong DELIVERY_TOKEN_SECRET are required")
