@@ -1,0 +1,17 @@
+{
+  "id": "MOSUL-GENESIS-000001",
+  "title": "Mosul 1932 — Al-Hadba Over the Old City",
+  "category": "digital-art-one-of-one",
+  "edition": "1/1",
+  "sale_type": "fixed_price_direct",
+  "price_usd": "100.00",
+  "terms_version": "HERITAGE-GENESIS-DIRECT-2026-12-08",
+  "terms_sha256": "3c4e37e70a949c7d57fde1c3748ec5a446b74176128b3a03f0f40bb789664f4a",
+  "routing_sha256": "3d70d9e6d120e69287d3a6a5a1edee935dadf8b03a39dfec36789ba4a4a70b73",
+  "payment_assets": [
+    "SOL",
+    "BTC",
+    "ETH"
+  ],
+  "activation_status": "staged_not_live"
+}
