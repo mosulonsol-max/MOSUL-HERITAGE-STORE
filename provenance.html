@@ -28,7 +28,7 @@ const dict={
  ar:{heading:'سجل الملكية',note:'يعرض السجل عمليات البيع المتحقّق منها عبر هيريتج فقط. يظهر اسم العرض بموافقة المقتني، والسجل لا يثبت حقوق النشر أو الهوية القانونية.',invalid:'معرف القطعة غير صالح.',unavailable:'السجل العام غير متاح بعد.',loading:'جارٍ التحقق من السجل…',empty:'لا توجد عمليات بيع موثّقة لهذه القطعة.',primary:'بيع أول',resale:'إعادة بيع',private:'اسم المقتني غير منشور'}
 };
 const units={USD:2,USDC:6,MOSUL:6,SOL:9,BTC:8,ETH:18};
-let language='en', view='loading', events=[];
+let language=new URL(location.href).searchParams.get('lang')==='ar'?'ar':'en', view='loading', events=[];
 function amount(value,currency){
  const digits=units[currency];
  if(!/^\d{1,64}$/.test(String(value)))return '—';

@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ai-engine"))
 from mosul_ai.provenance import sign_record
+from mosul_ai.collections import resolve
 
 def safe_extract(bundle: Path, dest: Path) -> None:
     with zipfile.ZipFile(bundle) as zf:
@@ -80,6 +81,7 @@ def main() -> int:
                     raise ValueError("Image dimensions or format are not accepted")
         except ImportError as exc:
             raise RuntimeError("Pillow must be installed by the workflow") from exc
+        record["collection_id"] = resolve(record.get("collection_id"))["id"]
         signing_key = os.environ.get("ARTWORK_SIGNING_KEY_B64", "").strip()
         if signing_key:
             record["watermark_status"] = "Signed public preview record; not a sale or legal authorship claim."
@@ -100,7 +102,7 @@ def main() -> int:
         except (FileNotFoundError, json.JSONDecodeError):
             old_items = []
         old_items = [item for item in old_items if item.get("id") != record["id"]]
-        catalog_path.write_text(json.dumps({"items": [record] + old_items[:119]}, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
+        catalog_path.write_text(json.dumps({"items": [record] + old_items}, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
         audit_src = tmp / "ai-audit.jsonl"
         if audit_src.is_file():
             with (data / "ai-audit.jsonl").open("a", encoding="utf-8") as dst:
