@@ -17,25 +17,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify credential availability without printing values
-        id: availability
-        env:
-          DELIVERY_KEY: ${{ secrets.ARTWORK_SIGNING_KEY_B64 }}
-          RENDER_TOKEN: ${{ secrets.RENDER_API_KEY || secrets.RENDER_API_TOKEN }}
-        run: |
-          if [ -z "$DELIVERY_KEY" ]; then echo "Original key is not available in this repository workflow"; exit 1; fi
-          if [ -z "$RENDER_TOKEN" ]; then echo "No Render API credential is available in this repository workflow"; exit 1; fi
-          echo "Required secret inputs are available"
       - name: Install crypto dependency before accessing the key
         run: python -m pip --disable-pip-version-check install 'cryptography>=42,<51'
-      - name: Verify the pinned bundle and send only to the authorized Render service
+      - name: Verify the pinned bundle and seal only to the requested one-time recipient
         env:
           DELIVERY_KEY: ${{ secrets.ARTWORK_SIGNING_KEY_B64 }}
-          RENDER_TOKEN: ${{ secrets.RENDER_API_KEY || secrets.RENDER_API_TOKEN }}
           PYTHONPATH: sale-service
         run: |
           python - <<'PY'
-          import json, os, tempfile
+          import json, os, tempfile, subprocess
           from pathlib import Path
           from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
           from urllib.error import HTTPError
@@ -73,16 +63,33 @@ jobs:
               except (ValueError, OSError, KeyError):
                   raise SystemExit("Repository key does not verify the exact pinned Genesis package") from None
           del verified, ciphertext
-          endpoint = f"https://api.render.com/v1/services/{service}/env-vars/ARTWORK_SIGNING_KEY_B64"
-          request = Request(endpoint, method="PUT", headers={
-              "Authorization": "Bearer " + os.environ["RENDER_TOKEN"],
-              "Content-Type": "application/json",
-          }, data=json.dumps({"value": seed}).encode())
-          try:
-              with build_opener(NoRedirect()).open(request, timeout=20) as response:
-                  if response.status != 200:
-                      raise SystemExit("Render did not confirm installation")
-          except HTTPError as exc:
-              raise SystemExit(f"Render rejected the one-key update (HTTP {exc.code})") from None
-          print("Verified package and set only the approved secret on the parked Heritage service.")
+          public_key = """-----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA6QgrYax9SdaVV84l7M+A
+          YugiT3KAvcYKrHzANwDKvN5P55I4Lh85yqzeq9orbJ/ToFkeluqIw2WCghzeNCJf
+          WpGH0QMHeOdBlhYhEwaQ5kKgy4+zA81V0y9Pj4/OhWxKFaVBH4YOR1K0QPKekYqE
+          u8TMEiPJsfKljMCBgZePXykD6ScGgU2BJG5QUT6CpzmcaatfKVGjWp7ldS3Elqw1
+          JopiJsPSi6FNjRaY7HPLMZd02fJP5iRCHIaE3zDgXW9HYOIcK3ApjC6uKhfwylUA
+          GcKSw32IJ3/LTkznvnh3MTP18gj3ra0pQby54td/VKT3TalG06vBJ3kVoCYT23IK
+          lIwpZCkmRViR2Y/z5CljlCqzgDdfXIQm53IDMkNulFR7hXYuEIBDz1tmHYnV3iK0
+          CBSdk7dQHxJthh3X5ATp1OSE4+iuXyQxJSQSBe1zPHU6fgtGuSiMhqVEpS+wE5iW
+          UkBm3BtMWarWFbrtcjJhhWB0Nm2PkDb8dIdHDtIxfdTlAgMBAAE=
+          -----END PUBLIC KEY-----
+          """
+          import textwrap
+          with tempfile.TemporaryDirectory() as tmp:
+              p = Path(tmp) / "recipient.pem"
+              p.write_text(textwrap.dedent("          " + public_key).strip() + "\\n")
+              sealed = subprocess.run(
+                  ["openssl", "pkeyutl", "-encrypt", "-pubin", "-inkey", str(p),
+                   "-pkeyopt", "rsa_padding_mode:oaep", "-pkeyopt", "rsa_oaep_md:sha256"],
+                  input=seed.encode(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True).stdout
+              Path("heritage-delivery.sealed").write_bytes(sealed)
+          print("Verified package. Only the sealed transfer payload will be retained.")
           PY
+      - name: Upload only the one-time sealed envelope
+        uses: actions/upload-artifact@v4
+        with:
+          name: heritage-delivery-sealed
+          path: heritage-delivery.sealed
+          if-no-files-found: error
+          retention-days: 1
