@@ -1,0 +1,88 @@
+name: One-time verified Heritage key installation
+on:
+  push:
+    branches: [heritage/one-time-render-delivery-key-20261208]
+    paths: ['.github/workflows/heritage-render-key-20261208.yml']
+permissions:
+  contents: read
+concurrency:
+  group: heritage-approved-render-key-20261208
+  cancel-in-progress: false
+jobs:
+  install:
+    if: github.repository == 'mosulonsol-max/MOSUL-HERITAGE-STORE'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify credential availability without printing values
+        id: availability
+        env:
+          DELIVERY_KEY: ${{ secrets.ARTWORK_SIGNING_KEY_B64 }}
+          RENDER_TOKEN: ${{ secrets.RENDER_API_KEY || secrets.RENDER_API_TOKEN }}
+        run: |
+          if [ -z "$DELIVERY_KEY" ]; then echo "Original key is not available in this repository workflow"; exit 1; fi
+          if [ -z "$RENDER_TOKEN" ]; then echo "No Render API credential is available in this repository workflow"; exit 1; fi
+          echo "Required secret inputs are available"
+      - name: Install crypto dependency before accessing the key
+        run: python -m pip --disable-pip-version-check install 'cryptography>=42,<51'
+      - name: Verify the pinned bundle and send only to the authorized Render service
+        env:
+          DELIVERY_KEY: ${{ secrets.ARTWORK_SIGNING_KEY_B64 }}
+          RENDER_TOKEN: ${{ secrets.RENDER_API_KEY || secrets.RENDER_API_TOKEN }}
+          PYTHONPATH: sale-service
+        run: |
+          python - <<'PY'
+          import json, os, tempfile
+          from pathlib import Path
+          from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
+          from urllib.error import HTTPError
+          from delivery import load_private_package, MAX_ENCRYPTED_BYTES
+          from readiness import evaluate_readiness
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          service = "srv-dbhvhng473hc7398bi9g"
+          product = "MOSUL-GENESIS-000001"
+          health = "https://mosul-heritage-sale-api.onrender.com/health"
+          with urlopen(health, timeout=12) as response:
+              live = json.load(response)
+          if live.get("sales_enabled") is not False or live.get("product_id") != product:
+              raise SystemExit("Target service is not the matching parked Heritage store")
+          seed = os.environ["DELIVERY_KEY"]
+          assets = Path("sale-service/products/MOSUL-GENESIS-000001.assets.json")
+          manifest = json.loads(assets.read_text())["delivery_package"]
+          source = "https://raw.githubusercontent.com/mosulonsol-max/MOSUL-HERITAGE-STORE/461951caee694ee10dec16d8610acd3045cb6ef9/auction-product/MOSUL-GENESIS-000001-package.zip.aes"
+          with tempfile.TemporaryDirectory() as tmp:
+              encrypted = Path(tmp) / "package.aes"
+              with urlopen(source, timeout=20) as response:
+                  ciphertext = response.read(MAX_ENCRYPTED_BYTES + 1)
+              encrypted.write_bytes(ciphertext)
+              try:
+                  verified = load_private_package(encrypted, signing_seed_b64=seed,
+                      expected_encrypted_sha256=manifest["encrypted_artifact_sha256"],
+                      expected_package_sha256=manifest["sha256"], product_id=product)
+                  report = evaluate_readiness(product_path="sale-service/products/MOSUL-GENESIS-000001.json",
+                                               asset_manifest_path=assets, delivery_package_bytes=verified)
+                  if not any(gate["name"] == "delivery_package" and gate["passed"] for gate in report["gates"]):
+                      raise ValueError
+              except (ValueError, OSError, KeyError):
+                  raise SystemExit("Repository key does not verify the exact pinned Genesis package") from None
+          del verified, ciphertext
+          endpoint = f"https://api.render.com/v1/services/{service}/env-vars/ARTWORK_SIGNING_KEY_B64"
+          request = Request(endpoint, method="PUT", headers={
+              "Authorization": "Bearer " + os.environ["RENDER_TOKEN"],
+              "Content-Type": "application/json",
+          }, data=json.dumps({"value": seed}).encode())
+          try:
+              with build_opener(NoRedirect()).open(request, timeout=20) as response:
+                  if response.status != 200:
+                      raise SystemExit("Render did not confirm installation")
+          except HTTPError as exc:
+              raise SystemExit(f"Render rejected the one-key update (HTTP {exc.code})") from None
+          print("Verified package and set only the approved secret on the parked Heritage service.")
+          PY
