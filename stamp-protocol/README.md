@@ -1,23 +1,27 @@
-# STAMP Protocol — independent development
+# QSTAMP — AI & Quantum-Ready Financial Infrastructure
 
-Status: development only; no token issued, no production deployment. Independent of the existing STAMP token and Zcash organizations.
+Development only. No production assets, custody, or token issuance authorized. Independent of STAMP, Quantstamp, Solana and Zcash organizations. Name subject to trademark clearance.
 
-## Approved requirements
-- Maximum initial issuance: 1,000,000 STAMP.
-- Target initial trading price: USD 1, subject to later liquidity approval.
-- Complete and test the product before token launch. No guaranteed market price.
+## Product requirements
+Maximum issuance: 1,000,000 QSTAMP; target initial price USD 1, not guaranteed. No mandatory burn. Optional burn evidence is a legacy service, not the economic core.
 
-## Original implementation plan
-1. Solana wallet connection and transaction preview; explicit irreversible burn consent.
-2. Finalized burn verifier with mint, owner, signer, amount and recipient checks; exact integer arithmetic and replay protection.
-3. Zcash certificate issuer and independent verifier; distinguish public inscriptions from future native shielded assets.
-4. Durable job queue, retries, archival RPC fallback, chain reorganization handling and reconciliation.
-5. Certificate ownership tracking and marketplace feasibility study; no claims of redemption or liquidity.
-6. Operator dashboard, fee disclosure, monitoring, secret management and recovery.
-7. Automated unit, integration, adversarial and testnet end-to-end tests; independent security review before production.
+## Acceptance matrix
+All rows are OPEN until implementation, reproducible tests and evidence are linked.
 
-## Reference review
-Public documentation at https://github.com/BasedDEV101/ZcashMEME describes burn-to-inscription mechanics. No reuse license was located; do not copy its source, branding, keys or production configuration. Implement independently. Original minimum burn of 1,000,000 tokens is incompatible with our entire supply; minimum burn remains undecided. Original documentation reports incomplete transfer tracking and dependence on archival RPC. Mainnet test evidence is not proof of production readiness.
+| Module | Required evidence |
+|---|---|
+| Vault | Authorized deposits and withdrawals, solvency reconciliation, replay and concurrency tests, testnet receipts |
+| Payments | Exact integer settlement, idempotency, fee disclosure and reconciliation |
+| Asset factory | Supply caps, authority controls, testnet mint and transfer |
+| Market | Ownership, atomic settlement, cancellation and adversarial tests |
+| Privacy and identity | Explicit disclosure policy, verified proofs, authorization and negative tests |
+| Solana and Zcash | Independent chain adapters, finality, reorg handling, testnet evidence; no unsupported native shielded asset claims |
+| Quantum security | Crypto agility, hybrid authentication, ML-KEM/ML-DSA/SLH-DSA standard vectors, threat model and migration plan; application security does not imply chain security |
+| AI | Measured risk detection, model evaluation, isolated repair proposals, regression gates and audit trail |
+| API and UI | Authenticated endpoints, accessible workflows, integration tests |
+| Operations | Durable state, recovery drills, monitoring, secret isolation, independent security review |
+| Legal | Trademark clearance, dependency licenses and SBOM, jurisdiction-specific financial compliance |
+| Release | Reproducible build, testnet deployment, independent review and explicit production authorization |
 
-## Release gates
-No mainnet issuance or real burns until testnet acceptance, security review, approved token distribution and liquidity plan, and explicit launch authorization. All deployment identifiers must be independent. Keep existing MOSUL store untouched.
+## Implementation constraints
+Use original implementation and appropriately licensed dependencies. Public ZcashMEME documentation is a conceptual reference only; no reuse license was located. Do not copy its source, branding or configuration. Preserve existing burn verifier tests as optional functionality. Do not claim quantum hardware use or advantage without measured evidence against classical baselines. No automated AI access to production signing keys. No real funds, mainnet issuance or production deployment without explicit approval. Keep all changes inside stamp-protocol on stamp-protocol-development; never modify MOSUL store or main.
