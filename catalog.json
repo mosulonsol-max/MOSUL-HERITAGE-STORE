@@ -1,6 +1,39 @@
 {
   "items": [
     {
+      "id": "MH-20261208T074457Z-8efabcb5",
+      "title": "Garden After Rain — 2026-12-08 07:00 UTC",
+      "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. A peaceful garden courtyard after rain, stone, water reflections and native greenery, Mosul-inspired contemporary art. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2026-12-08T07 UTC; create a distinct composition.",
+      "model": "segmind/small-sd",
+      "model_revision": "728f8b598d7d305bd30c20cbdfbaa6ffa7eec9cc",
+      "model_license": "CreativeML Open RAIL-M",
+      "generation_compute": "github-hosted-cpu",
+      "generation_seed": 3902105987,
+      "automated_quality_gate": {
+        "status": "passed",
+        "contrast": 62.81,
+        "sampled_colors": 11805
+      },
+      "category": "digital-art-one-of-one",
+      "created_at": "2026-12-08T07:44:57Z",
+      "image": "generated/MH-20261208T074457Z-8efabcb5.png",
+      "sha256": "ddb950ce190a3e4ca3c5655d27993df500c4bf03a4f595339061b1b5868f46ee",
+      "classification": "AI-generated, heritage-inspired contemporary artwork; not historical evidence.",
+      "status": "PUBLIC PREVIEW — NOT FOR SALE",
+      "price_benchmark": {
+        "status": "unavailable",
+        "reason": "Comparable-sales source is not configured."
+      },
+      "watermark_status": "Watermarked public preview with a signed provenance record.",
+      "mint_status": "Not minted",
+      "provenance_signature": {
+        "algorithm": "Ed25519",
+        "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
+        "signature_b64": "OmUi4qEBXh29nfu50TzWVG6VssHJsW9X/fLPtLv0mAYojiIF4QmOZ+M9RlinM973rxxuZOrlbo+AdELLcc7IBQ==",
+        "scope": "Canonical JSON record excluding provenance_signature"
+      }
+    },
+    {
       "id": "MH-20261207T215828Z-14de9deb",
       "title": "River Memory Study — 2026-12-07 21:00 UTC",
       "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. An abstract view of the Tigris as a ribbon of blue and gold through layered Mosul-inspired forms, contemporary fine-art print. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2026-12-07T21 UTC; create a distinct composition.",
@@ -3924,39 +3957,6 @@
         "algorithm": "Ed25519",
         "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
         "signature_b64": "/wrE61rYyE/GhOiRpduVWW7x9RUagg4kALrXCWTTOdsai3gy7VpORlqZSPPu0FnaOF/MlClUbOG2jIWvjkRQCg==",
-        "scope": "Canonical JSON record excluding provenance_signature"
-      }
-    },
-    {
-      "id": "MH-20261108T185703Z-9445c99e",
-      "title": "Brick and Shadow Study — 2026-11-08 18:00 UTC",
-      "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. A sculptural arrangement of sunlit brick arches and long shadows, inspired by northern Iraqi craft, modern museum-quality art. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2026-11-08T18 UTC; create a distinct composition.",
-      "model": "segmind/small-sd",
-      "model_revision": "728f8b598d7d305bd30c20cbdfbaa6ffa7eec9cc",
-      "model_license": "CreativeML Open RAIL-M",
-      "generation_compute": "github-hosted-cpu",
-      "generation_seed": 2230570963,
-      "automated_quality_gate": {
-        "status": "passed",
-        "contrast": 70.11,
-        "sampled_colors": 9660
-      },
-      "category": "digital-art-one-of-one",
-      "created_at": "2026-11-08T18:57:03Z",
-      "image": "generated/MH-20261108T185703Z-9445c99e.png",
-      "sha256": "d3bdd95dafde0fdc5f016d05276254e12bb65b8d762bab279785b4b672804f8f",
-      "classification": "AI-generated, heritage-inspired contemporary artwork; not historical evidence.",
-      "status": "PUBLIC PREVIEW — NOT FOR SALE",
-      "price_benchmark": {
-        "status": "unavailable",
-        "reason": "Comparable-sales source is not configured."
-      },
-      "watermark_status": "Watermarked public preview with a signed provenance record.",
-      "mint_status": "Not minted",
-      "provenance_signature": {
-        "algorithm": "Ed25519",
-        "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
-        "signature_b64": "Q1C3h+3NQdOPEiXM7ug065XD/T+T5J4BH2BHYfBxGr9FVO+iIZOYPdoTHtfjB+gMWmXrPPlFx3vb46zcrIwPAQ==",
         "scope": "Canonical JSON record excluding provenance_signature"
       }
     }
