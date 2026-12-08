@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFinalizedBurn} from '../src/solana-evidence.mjs';
+const program='TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',memo='MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr';
+function fixture(){const bal={accountIndex:1,mint:'mint',owner:'owner',programId:program,uiTokenAmount:{amount:'10',decimals:0}};return {genesis:'test-genesis',status:{slot:12,confirmationStatus:'finalized',err:null},tx:{slot:12,meta:{err:null,preTokenBalances:[bal],postTokenBalances:[{...bal,uiTokenAmount:{amount:'5',decimals:0}}]},transaction:{signatures:['sig'],message:{accountKeys:[{pubkey:'owner',signer:true},{pubkey:'account',signer:false}],instructions:[{programId:program,parsed:{type:'burn',info:{mint:'mint',account:'account',authority:'owner',amount:'5'}}},{program:'spl-memo',programId:memo,parsed:'recipient'}]}}}};}
+function run(f,patch={}){return readFinalizedBurn({rpc:async(method)=>({getGenesisHash:f.genesis,getSignatureStatuses:{value:[f.status]},getTransaction:f.tx})[method],signature:'sig',mint:'mint',program,decimals:0,network:'test',minBurnRaw:1n,expectedGenesisHash:'test-genesis',validateRecipient:async x=>x==='recipient',...patch});}
+test('accept matching finalized evidence',async()=>{assert.equal((await run(fixture())).amount,5n);});
+test('reject wrong chain and mainnet configuration',async()=>{const f=fixture();f.genesis='other';await assert.rejects(run(f),/chain mismatch/);await assert.rejects(run(fixture(),{network:'main'}));});
+test('reject pending status and inconsistent slot',async()=>{for(const p of [{confirmationStatus:'confirmed'},{slot:13},{err:{failure:1}}]){const f=fixture();Object.assign(f.status,p);await assert.rejects(run(f));}});
+test('reject missing signer and changed account owner',async()=>{let f=fixture();f.tx.transaction.message.accountKeys[0].signer=false;await assert.rejects(run(f));f=fixture();f.tx.meta.postTokenBalances[0].owner='other';await assert.rejects(run(f));});
+test('reject wrong program and spoofed memo',async()=>{for(const i of [0,1]){const f=fixture();f.tx.transaction.message.instructions[i].programId='fake';await assert.rejects(run(f));}});
+test('reject extra burns, missing balances and mismatched delta',async()=>{let f=fixture();f.tx.transaction.message.instructions.push(f.tx.transaction.message.instructions[0]);await assert.rejects(run(f));f=fixture();f.tx.meta.postTokenBalances=[];await assert.rejects(run(f));f=fixture();f.tx.meta.postTokenBalances[0].uiTokenAmount.amount='4';await assert.rejects(run(f));});
+test('reject async recipient denial and nonboolean approval',async()=>{for(const value of [false,'true',1])await assert.rejects(run(fixture(),{validateRecipient:async()=>value}));});
