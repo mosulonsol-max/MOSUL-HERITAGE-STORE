@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
+import { supplyCapRaw } from './supply.mjs';
 import { CommandError } from './finance.mjs';
 
 const slotGenesis = 'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG';
@@ -11,17 +12,19 @@ const signature = /^[1-9A-HJ-NP-Za-km-z]{64,88}$/;
 export function verifyInvoicePayment(invoice, tx) {
   const message = tx?.transaction?.message;
   if (tx?.meta?.err !== null || !Array.isArray(message?.instructions) ||
-      !Number.isSafeInteger(tx.blockTime) || tx.blockTime < invoice.created || tx.blockTime > invoice.expires ||
-      !message.accountKeys?.some(({ pubkey, signer }) => pubkey === invoice.payer && signer === true)) return false;
-  const memos = message.instructions.filter(ix => ix.programId === memoProgram);
-  const transfers = message.instructions.filter(ix => ix.programId === tokenProgram);
+      !Array.isArray(message.accountKeys) || !Array.isArray(tx.meta.preTokenBalances) ||
+      !Array.isArray(tx.meta.postTokenBalances) || !Number.isSafeInteger(tx.blockTime) || tx.blockTime < invoice.created || tx.blockTime > invoice.expires ||
+      !message.accountKeys.some(key => key?.pubkey === invoice.payer && key.signer === true)) return false;
+  const memos = message.instructions.filter(ix => ix?.programId === memoProgram);
+  const transfers = message.instructions.filter(ix => ix?.programId === tokenProgram);
   if (memos.length !== 1 || memos[0].parsed !== invoice.reference || transfers.length !== 1) return false;
   const { type, info } = transfers[0].parsed ?? {};
   if (type !== 'transferChecked' || info?.mint !== invoice.mint || info.destination !== invoice.destination ||
       info.authority !== invoice.payer || info.tokenAmount?.amount !== invoice.amount ||
       info.tokenAmount.decimals !== 6) return false;
-  const index = message.accountKeys.findIndex(({ pubkey }) => pubkey === invoice.destination);
-  const matches = balance => balance.accountIndex === index && balance.mint === invoice.mint &&
+  const index = message.accountKeys.findIndex(key => key?.pubkey === invoice.destination);
+  if (index < 0) return false;
+  const matches = balance => balance?.accountIndex === index && balance.mint === invoice.mint &&
     balance.programId === tokenProgram && balance.uiTokenAmount?.decimals === 6;
   const before = tx.meta.preTokenBalances?.find(matches)?.uiTokenAmount?.amount;
   const after = tx.meta.postTokenBalances?.find(matches)?.uiTokenAmount?.amount;
@@ -51,7 +54,7 @@ export function openDevnetInvoices({ path, mint, destination, rpc, clock = Date.
   return {
     create(owner, { payer, amount } = {}) {
       if (typeof payer !== 'string' || !address.test(payer) || typeof amount !== 'string' ||
-          !/^[1-9]\d{0,12}$/.test(amount) || BigInt(amount) > 1_000_000_000_000n) {
+          !/^[1-9]\d{0,12}$/.test(amount) || BigInt(amount) > supplyCapRaw(6)) {
         throw new CommandError('Invalid payer or raw amount');
       }
       const reference = 'qstamp-devnet:' + randomUUID();

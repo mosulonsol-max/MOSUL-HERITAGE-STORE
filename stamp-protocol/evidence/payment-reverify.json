@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-09T09:29:40.050Z",
+  "network": "devnet",
+  "reverifiedExistingTransactions": [
+    {
+      "signature": "4UsRnVFisigSfAnZuq2T3NUmdiF5w5pfvwYnnE1YdjLSmkyvLkdFoLF9WckYHhearnYghuu5dhmTqt1ZoKkMe7pa",
+      "matched": true,
+      "slot": 531135183
+    },
+    {
+      "signature": "3og5WZpp8vc4EHBL3i1J6LCoPFGSZV7oyanYHhDZ2dLDv7t9qmYEBADJW3RFnczR31DKZCjoMJmmwLMRK36fUA3K",
+      "matched": false,
+      "slot": 531135176
+    }
+  ]
+}
