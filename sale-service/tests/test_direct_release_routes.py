@@ -62,6 +62,7 @@ class DirectReleaseTests(unittest.TestCase):
                 code,q=call("POST","/direct/orders",{"currency":"ETH","terms_sha256":TERMS})
                 self.assertEqual(code,201);self.assertEqual(q["reference_usd"],"100.00")
                 base="/direct/orders/"+q["order_id"];token=q["access"]
+                self.assertEqual(call("GET",base+"/receipt",token=token)[0],403)
                 self.assertEqual(call("GET",base+"/download",token=token)[0],403)
                 self.assertEqual(call("POST",base+"/confirm",{"txid":tx},token=token)[0],409)
                 payload["eth_getTransactionByHash"].update(input="0x"+q["invoice_marker"],value=hex(int(q["amount_minor"])))
@@ -70,6 +71,19 @@ class DirectReleaseTests(unittest.TestCase):
                 self.assertEqual(call("POST",base+"/confirm",{"txid":tx},token=token)[1]["status"],"verified")
                 self.assertEqual(call("GET",base+"/download",token=token),(200,sample))
                 self.assertEqual(call("GET",base+"/download",token="x"*43)[0],403)
+                self.assertEqual(call("GET",base+"/receipt",token="x"*43)[0],403)
+                self.assertEqual(call("GET",base+"/receipt",token=token,origin="https://invalid.test")[0],403)
+                # Use a fresh runtime and database connection, as following restart.
+                reopened=GenesisOrderBook(Path(d)/"test.sqlite",recipients={"ETH":ep.recipient},
+                    terms_sha256=TERMS,load_delivery=lambda:sample,ready=lambda:True)
+                with patch.object(server,"DIRECT_RUNTIME",Runtime(reopened,{},b"terms fixture",TERMS)):
+                    status,receipt=call("GET",base+"/receipt",token=token)
+                    self.assertEqual(status,200)
+                    self.assertEqual(receipt,{"status":"verified","product":"MOSUL-GENESIS-000001",
+                        "order_id":q["order_id"],"asset":"ETH","amount":q["amount"],
+                        "reference_usd":"100.00","settled_at":"2026-12-08T15:00:00.000000+00:00"})
+                    self.assertEqual(call("GET",base+"/download",token=token),(200,sample))
+
             with patch.object(server,"DIRECT_RUNTIME",runtime),patch("direct_routes.now_utc",return_value=now), \
                  patch("direct_genesis.now_utc",return_value=now),patch("direct_routes.exchange_rate",return_value=Rate("ETH",Decimal("2500"),now,"fixture")):
                 # observe's default captures its own clock; the HTTP route passes the server clock.

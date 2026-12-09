@@ -24,11 +24,19 @@
 <label><input type="checkbox" required id="direct-accept"> <span data-en="I accept the current purchase terms." data-ar="أوافق على شروط الشراء الحالية.">I accept the current purchase terms.</span></label>
 <button type="submit" id="direct-submit" data-en="Create invoice" data-ar="أنشئ الفاتورة">Create invoice</button>
 </form>
+<form id="direct-recover">
+<label for="direct-recovery-code" data-en="Already paid? Restore your download with your private order code." data-ar="دفعت سابقًا؟ استرجع التنزيل باستخدام رمز طلبك الخاص.">Already paid? Restore your download with your private order code.</label>
+<input id="direct-recovery-code" type="password" required maxlength="68" autocomplete="off" dir="ltr">
+<button type="submit" data-en="Restore download" data-ar="استرجع التنزيل">Restore download</button>
+</form>
 <section id="direct-invoice" hidden><pre id="direct-details" dir="ltr" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<label for="direct-save-code" data-en="Save this private order code before paying. Anyone with the code can recover the file after payment." data-ar="احفظ رمز الطلب الخاص قبل الدفع. من يملك الرمز يمكنه استرجاع الملف بعد الدفع.">Save this private order code before paying. Anyone with the code can recover the file after payment.</label>
+<input id="direct-save-code" type="text" readonly autocomplete="off" dir="ltr">
 <a id="direct-sol-pay" class="cta" hidden data-en="Open a Solana Pay wallet" data-ar="افتح محفظة تدعم Solana Pay">Open a Solana Pay wallet</a>
 <button type="button" id="direct-wallet-pay" hidden data-en="Open wallet to review payment" data-ar="افتح المحفظة لمراجعة الدفع">Open wallet to review payment</button>
 <form id="direct-check"><label for="direct-txid" data-en="Transaction reference" data-ar="مرجع المعاملة">Transaction reference</label><input id="direct-txid" required maxlength="100" autocomplete="off"><button type="submit" id="direct-verify" data-en="Check payment" data-ar="تحقق من الدفع">Check payment</button></form>
 <button type="button" id="direct-download" hidden data-en="Download digital work" data-ar="تنزيل العمل الرقمي">Download digital work</button></section>
+<p id="direct-paid-receipt" hidden dir="ltr"></p>
 <p id="direct-note" role="status"></p>
 </section></div></article></main><footer><a href="catalog.html" data-en="Back to the Heritage collections" data-ar="العودة إلى مجموعات هيريتج">Back to the Heritage collections</a></footer>
 </div><script>

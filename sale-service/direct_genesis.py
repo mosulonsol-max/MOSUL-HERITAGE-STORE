@@ -179,6 +179,18 @@ class GenesisOrderBook:
             db.execute("UPDATE genesis_direct_order SET receipt=? WHERE order_id=?", (receipt, order_id))
             return event
 
+    def paid_receipt(self, order_id, access):
+        """Return only buyer-visible receipt fields for a settled, authorized order."""
+        with closing(self.connect()) as db:
+            row = self._authorized(db, order_id, access)
+            if not row["receipt"]:
+                raise PermissionError("receipt locked until payment is verified")
+            sale = history(db, PRODUCT)[0]
+            quote = json.loads(row["quote_json"])
+            return {"status": "verified", "product": PRODUCT, "order_id": order_id,
+                    "asset": row["currency"], "amount": quote["amount"],
+                    "reference_usd": quote["reference_usd"], "settled_at": sale["occurred_at"]}
+
     def deliver(self, order_id, access):
         with closing(self.connect()) as db:
             row = self._authorized(db, order_id, access)
