@@ -9,6 +9,7 @@ import { createGovernance, GovernanceError } from './governance.mjs';
 import { openAssetFactory } from './factory.mjs';
 import { openShield } from './shield.mjs';
 import { createMintReader } from './mint-link.mjs';
+import { openDevnetInvoices } from './devnet-invoices.mjs';
 import { openBridgeJournal } from './bridge.mjs';
 import { ChainEvidenceError, createTestnetEvidenceVerifier, createZcashEvidenceRpc } from './chain-verification.mjs';
 import { createRpc } from './rpc.mjs';
@@ -101,7 +102,7 @@ function configuredBridge(raw = defaultBridgeProviders) {
   return verifiers;
 }
 
-export function createQstampServer({ path = ':memory:', principals = [], bridgeVerifiers = {}, mintConfig } = {}) {
+export function createQstampServer({ path = ':memory:', principals = [], bridgeVerifiers = {}, mintConfig, invoiceConfig } = {}) {
   const uniqueIds = new Set();
   const uniqueTokens = new Set();
   const identities = principals.map(({ id, role, token }) => {
@@ -117,6 +118,7 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
   const risk = createRiskEngine({ databasePath: path });
   const shield = openShield(path);
   const readMint = createMintReader(mintConfig);
+  const devnetInvoices = invoiceConfig ? openDevnetInvoices({ ...invoiceConfig, path }) : null;
   const bridge = openBridgeJournal({ path, verifiers: bridgeVerifiers });
   let bridgeChecking = false;
   const factory = openAssetFactory(path, principals);
@@ -157,7 +159,8 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
       const isShield = route === '/api/shield' && ['GET', 'POST'].includes(req.method);
       const isBridge = route === '/api/bridge' && ['GET', 'POST'].includes(req.method);
       const isRisk = route === '/api/risk' && ['GET', 'POST'].includes(req.method);
-      if (!isSnapshot && !isCommand && !isFactory && !isGovernance && !isShield && !isBridge && !isRisk) {
+      const isDevnetInvoice = route === '/api/devnet-invoices' && ['GET','POST'].includes(req.method);
+      if (!isDevnetInvoice && !isSnapshot && !isCommand && !isFactory && !isGovernance && !isShield && !isBridge && !isRisk) {
         return respond(res, 404, { error: 'Route not found' });
       }
       const bearer = /^Bearer ([a-zA-Z0-9_-]{32,128})$/.exec(req.headers.authorization ?? '');
@@ -191,6 +194,14 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
       const command = req.method === 'POST' ? await readCommand(req) : null;
       if (command && shield.held()) {
         return respond(res, 503, { error: 'Sandbox commands paused by incident hold' });
+      }
+      if (isDevnetInvoice) {
+        if (!devnetInvoices) return respond(res, 503, { error: 'Devnet invoices are not configured' });
+        if (identity.role !== 'issuer') return respond(res, 403, { error: 'Issuer access required' });
+        if (!command) return respond(res, 200, { invoices: devnetInvoices.list(identity.id) });
+        if (command.type === 'create') return respond(res, 201, devnetInvoices.create(identity.id, command));
+        if (command.type === 'verify') return respond(res, 200, await devnetInvoices.verify(identity.id, command));
+        throw new CommandError('Unknown Devnet invoice command');
       }
       if (isBridge) {
         if (identity.role !== 'issuer') return respond(res, 403, { error: 'Issuer access required' });
@@ -235,6 +246,7 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
   server.setTimeout(25000, socket => socket.destroy());
   server.on('close', () => {
     finance.close();
+    devnetInvoices?.close();
     shield.close();
     bridge.close();
     risk.close?.();
@@ -246,7 +258,15 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const principals = JSON.parse(process.env.QSTAMP_SANDBOX_ACCOUNTS ?? '[]');
+  const invoiceDestination = process.env.QSTAMP_DEVNET_INVOICE_DESTINATION;
+  if (invoiceDestination && process.env.QSTAMP_MINT_NETWORK !== 'devnet') {
+    throw Error('Devnet invoices require a Devnet mint');
+  }
   const server = createQstampServer({
+    invoiceConfig: invoiceDestination ? {
+      mint: process.env.QSTAMP_MINT_ADDRESS, destination: invoiceDestination,
+      rpc: createRpc('https://api.devnet.solana.com', { timeoutMs: 6500 }),
+    } : undefined,
     path: process.env.QSTAMP_DB ?? ':memory:', principals,
     bridgeVerifiers: configuredBridge(process.env.QSTAMP_BRIDGE_PROVIDERS),
     mintConfig: { address: process.env.QSTAMP_MINT_ADDRESS, network: process.env.QSTAMP_MINT_NETWORK },

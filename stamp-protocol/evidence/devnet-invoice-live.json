@@ -1,0 +1,26 @@
+{
+  "network": "devnet",
+  "mint": "EkEcogP8Z6NTFp3RtesscKPgrCdCshosZyG3CokHDdxp",
+  "successfulTransaction": "4UsRnVFisigSfAnZuq2T3NUmdiF5w5pfvwYnnE1YdjLSmkyvLkdFoLF9WckYHhearnYghuu5dhmTqt1ZoKkMe7pa",
+  "failedTransaction": "3og5WZpp8vc4EHBL3i1J6LCoPFGSZV7oyanYHhDZ2dLDv7t9qmYEBADJW3RFnczR31DKZCjoMJmmwLMRK36fUA3K",
+  "receipt": {
+    "reference": "qstamp-devnet:0c0b9647-ca99-4f52-bbba-d1d9933c6b4a",
+    "payer": "EWtuodd3tcarpPTEMSbDS5WFj3DP59UiqmwkGg7DVoCc",
+    "amount": "1000000",
+    "mint": "EkEcogP8Z6NTFp3RtesscKPgrCdCshosZyG3CokHDdxp",
+    "destination": "C3rxHYq4CBQUbenmCL9MTgT2txn3sD5SuNYAKk5pRM3D",
+    "created": 1796807757,
+    "expires": 1796811357,
+    "signature": "4UsRnVFisigSfAnZuq2T3NUmdiF5w5pfvwYnnE1YdjLSmkyvLkdFoLF9WckYHhearnYghuu5dhmTqt1ZoKkMe7pa",
+    "state": "settled"
+  },
+  "checks": [
+    "separate wallet signs transfer",
+    "failed transaction rejected",
+    "correct transfer settled",
+    "same invoice retry idempotent",
+    "different invoice rejected",
+    "recovered after server restart"
+  ],
+  "checkedAt": "2026-12-09T09:16:01.086Z"
+}

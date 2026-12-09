@@ -206,3 +206,16 @@ current supply may result from burns or lower initial issuance. The
 read does not establish historical initial issuance, custody, or
 settlement. The on-chain supply display and sandbox ledger are distinct.
 Only configure a mint address independently authenticated as QSTAMP.
+
+### Devnet invoice verification
+
+With the Devnet mint configured, set
+`QSTAMP_DEVNET_INVOICE_DESTINATION` to the merchant's existing token account.
+Issuer-authenticated `POST /api/devnet-invoices` accepts
+`{"type":"create","payer":"ADDRESS","amount":"1000000"}` to create an invoice
+with one QSTAMP in six-decimal raw units. Send an SPL `transferChecked` from
+the declared payer and include the returned reference as a Memo Program
+instruction. Submit `{"type":"verify","reference":"REFERENCE","signature":"SIGNATURE"}`
+to verify and record a finalized payment. The matching GET lists the
+issuer's latest invoices. Supply `QSTAMP_DB` for restart durability.
+See [release and pilot criteria](LAUNCH-READINESS.md).
