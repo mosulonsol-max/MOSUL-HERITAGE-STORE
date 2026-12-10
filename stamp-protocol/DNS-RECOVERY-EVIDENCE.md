@@ -30,3 +30,22 @@ dependencies and evaluating the project. The HTTPS path does not use a local
 repository or fetch via Git. Git is used locally to validate the reconstructed
 tree. A truncated tree and a same-length modified blob are explicitly rejected
 in regression tests. See [AQIC operations evidence](AUTONOMOUS-OPERATIONS-EVIDENCE.md).
+
+## Pinned archives in AQIC
+
+For unavailable Git transport with no usable local object cache, AQIC tries a
+commit-pinned GitHub archive before the per-file API route. Archive downloads
+have bounded retries and deadlines. The per-file route adjusts request width
+based on measured batch latency, from two to eight parallel downloads.
+Transport failure can select the next route. Malformed archives and mismatched
+trees abort before running the restored code.
+
+The archive reader decodes bounded gzip and TAR data, permits only regular
+files and directories, and materializes only the requested project subtree.
+It hashes Git blob and tree objects from archive bytes and checks the approved
+tree pin without invoking Git for verification. The recovered lab can still
+require Git for its own tests. Cold npm cache checks use the pinned lockfile
+offline; the project currently has no third-party npm dependencies. This
+does not prove offline installation of unavailable third-party packages.
+
+[Executed archive recovery with an empty npm cache](evidence/aqic-pinned-archive.json)

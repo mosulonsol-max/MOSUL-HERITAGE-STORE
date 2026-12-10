@@ -32,3 +32,16 @@ test('AQIC rejects an incompatible runtime before accessing checkout state', () 
     category: 'runtime-incompatible', observed: '22.16.0', required: '>=24.15 <25',
   });
 });
+
+test('AQIC uses a compatible node from approved runtime candidates before validating the checkout arguments', () => {
+  const entry = new URL('../scripts/aqic.mjs', import.meta.url);
+  const injected = `Object.defineProperty(process.versions,'node',{value:'22.16.0'});
+    process.argv = [process.execPath,'aqic.mjs','--recover'];
+    await import(${JSON.stringify(entry.href)});`;
+  const result = spawnSync(process.execPath, ['--input-type=module', '-e', injected], {
+    encoding: 'utf8', timeout: 8_000,
+    env: { ...process.env, QSTAMP_APPROVED_NODE24_PATHS: process.execPath },
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Usage: node scripts\/recover-lab-checkout\.mjs/);
+});

@@ -1,0 +1,30 @@
+{
+  "initiatedBy": "AQIC",
+  "observedRuntime": "24.22.3",
+  "selectedRuntime": "24.22.3",
+  "recovered": {
+    "startedAt": "2026-12-10T14:08:16.274Z",
+    "finishedAt": "2026-12-10T14:09:46.494Z",
+    "commit": "8b2544f7d28f05cddfc94cc9fd9543ea6cda245e",
+    "subtree": "bcc56f04551f0889394b01550241f08bf0e16ffb",
+    "route": "github-pinned-archive",
+    "transport": "dns",
+    "verifiedFiles": 171,
+    "dependencyInstall": "passed-offline",
+    "emptyNpmCache": true,
+    "labGate": "pass",
+    "tests": {
+      "total": 147,
+      "pass": 147,
+      "fail": 0,
+      "outputSha256": "32d267e2be843694ad0db1292456ac0527ad198d23d60c379afc7e58f47709ad",
+      "error": null
+    },
+    "baselineSourceCount": 25,
+    "sourceStatus": {
+      "unavailable": 19,
+      "unchanged": 5,
+      "changed": 1
+    }
+  }
+}

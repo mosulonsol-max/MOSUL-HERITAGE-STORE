@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { isAbsolute } from 'node:path';
+import { delimiter, dirname, isAbsolute } from 'node:path';
 import { planFollowups } from '../src/aqic.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -14,18 +14,28 @@ if (process.argv[2] === '--recover') {
   let runtime = process.execPath;
   let runtimeVersion = current;
   if (!compatible(current)) {
-    runtime = configuredNode;
-    const probe = runtime && spawnSync(runtime, ['-p', 'process.versions.node'], {
-      encoding: 'utf8', timeout: 4_000, env: { TZ: 'UTC' },
-    });
-    runtimeVersion = probe?.status === 0 ? probe.stdout.trim() : '';
+    const candidates = configuredNode ? [configuredNode] :
+      (process.env.QSTAMP_APPROVED_NODE24_PATHS ?? '').split(delimiter).filter(isAbsolute).slice(0, 8);
+    runtimeVersion = '';
+    for (const candidate of candidates) {
+      const probe = spawnSync(candidate, ['-p', 'process.versions.node'], {
+        encoding: 'utf8', timeout: 4_000, env: { TZ: 'UTC' },
+      });
+      const version = probe.status === 0 ? probe.stdout.trim() : '';
+      if (compatible(version)) {
+        runtime = candidate;
+        runtimeVersion = version;
+        break;
+      }
+    }
     if (!compatible(runtimeVersion)) {
       console.error(JSON.stringify({ category: 'runtime-incompatible', observed: current, required: '>=24.15 <25' }));
       process.exit(1);
     }
   }
   const result = spawnSync(runtime, ['scripts/recover-lab-checkout.mjs', ...args.filter(value => value !== nodeArg)], {
-    cwd: root, encoding: 'utf8', timeout: 360_000, maxBuffer: 1024 * 1024,
+    cwd: root, env: { ...process.env, PATH: dirname(runtime) + delimiter + (process.env.PATH ?? '') },
+    encoding: 'utf8', timeout: 360_000, maxBuffer: 1024 * 1024,
   });
   if (result.status !== 0) {
     process.stderr.write(result.stderr ?? 'AQIC checkout recovery failed\n');

@@ -40,3 +40,7 @@ AQIC recovery can be initiated via the central CLI. The compatible runtime
 check, pinned-cache route, and GitHub metadata and raw-content verification
 have dedicated acceptance evidence. The production-like recurring scheduler
 gate still requires three independently observed successful cycles.
+
+`OPS-CHECKOUT` remains PARTIALLY_VERIFIED. AQIC verified and ran the
+archive-restored checkout with no local Git cache and an empty npm cache.
+Per-file API availability and scheduled production-like recovery remain distinct gates.

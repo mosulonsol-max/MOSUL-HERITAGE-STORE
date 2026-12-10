@@ -19,3 +19,9 @@ entry point with direct Git deliberately excluded. It verified 167 cached
 files and ran the source-enabled acceptance gate for the pinned checkout.
 The invocation was manual. Recurring unattended runs and moving work
 automatically across hosts remain unverified.
+
+AQIC checks approved runtime candidates in `QSTAMP_APPROVED_NODE24_PATHS`
+when its runtime is incompatible, allowing the executable to be chosen
+without a per-run flag. The test injects an incompatible version observation
+and confirms that execution reaches the recovery CLI through an approved Node 24
+binary. This does not provision a runtime on a different host.

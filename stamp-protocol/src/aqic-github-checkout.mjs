@@ -15,8 +15,8 @@ async function fetchBytes(url, request) {
     // Use the environment's permitted HTTPS transport, with no config file or redirects.
     try {
       const { stdout } = await curl('curl', ['--disable', '--fail', '--silent', '--proto', '=https',
-        '--max-time', '10', '--max-filesize', String(maxBytes), url],
-        { encoding: 'buffer', timeout: 11_000, maxBuffer: maxBytes });
+        '--retry', '2', '--retry-max-time', '22', '--max-time', '8', '--max-filesize', String(maxBytes), url],
+        { encoding: 'buffer', timeout: 32_000, maxBuffer: maxBytes });
       return stdout;
     } catch {
       throw Error('GitHub HTTPS source unavailable or over budget');
@@ -69,8 +69,10 @@ export async function restoreFromGitHub({ commit, subtree, destination, request 
       files.reduce((sum, row) => sum + row.size, 0) > 16 * 1024 * 1024) throw Error('GitHub subtree exceeds file budget');
 
   const raw = `https://raw.githubusercontent.com/${slug}/${commit}/stamp-protocol/`;
-  for (let i = 0; i < files.length; i += 16) {
-    const batch = await Promise.allSettled(files.slice(i, i + 16).map(async row => {
+  let width = 4;
+  for (let i = 0; i < files.length;) {
+    const started = performance.now();
+    const batch = await Promise.allSettled(files.slice(i, i + width).map(async row => {
       const contents = await fetchBytes(raw + row.path, request);
       const fingerprint = createHash('sha1').update(`blob ${contents.length}\0`).update(contents).digest('hex');
       if (row.size !== contents.length || row.sha !== fingerprint) throw Error('GitHub blob mismatch');
@@ -80,6 +82,10 @@ export async function restoreFromGitHub({ commit, subtree, destination, request 
     }));
     const failed = batch.find(item => item.status === 'rejected');
     if (failed) throw failed.reason;
+    i += batch.length;
+    const elapsed = performance.now() - started;
+    if (elapsed > 2000) width = Math.max(2, Math.floor(width / 2));
+    else if (elapsed < 1000) width = Math.min(8, width + 1);
   }
   return files.length;
 }
