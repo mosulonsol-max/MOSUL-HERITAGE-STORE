@@ -12,7 +12,7 @@ import { createMintReader } from './mint-link.mjs';
 import { openDevnetInvoices } from './devnet-invoices.mjs';
 import { openBridgeJournal } from './bridge.mjs';
 import { ChainEvidenceError, createTestnetEvidenceVerifier, createZcashEvidenceRpc } from './chain-verification.mjs';
-import { createRpc } from './rpc.mjs';
+import { createRpc, createConsensusRpc } from './rpc.mjs';
 
 const assets = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
@@ -265,7 +265,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const server = createQstampServer({
     invoiceConfig: invoiceDestination ? {
       mint: process.env.QSTAMP_MINT_ADDRESS, destination: invoiceDestination,
-      rpc: createRpc('https://api.devnet.solana.com', { timeoutMs: 6500 }),
+      rpc: createConsensusRpc(JSON.parse(process.env.QSTAMP_INVOICE_RPC_ENDPOINTS ?? '["https://api.devnet.solana.com","https://solana-devnet.api.onfinality.io/public"]'), { timeoutMs: 6500 }),
     } : undefined,
     path: process.env.QSTAMP_DB ?? ':memory:', principals,
     bridgeVerifiers: configuredBridge(process.env.QSTAMP_BRIDGE_PROVIDERS),
