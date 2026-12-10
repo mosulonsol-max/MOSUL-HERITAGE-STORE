@@ -1,0 +1,138 @@
+{
+  "observedAt": "2026-12-10T14:23:38.125290+00:00",
+  "results": [
+    {
+      "id": "com",
+      "url": "https://rdap.verisign.com/com/v1/domain/telorith.com",
+      "effectiveUrl": "https://rdap.verisign.com/com/v1/domain/telorith.com",
+      "status": 404,
+      "exit": 0
+    },
+    {
+      "id": "org",
+      "url": "https://rdap.publicinterestregistry.org/rdap/domain/telorith.org",
+      "effectiveUrl": "https://rdap.publicinterestregistry.org/rdap/domain/telorith.org",
+      "status": 404,
+      "exit": 0,
+      "errorCode": 404
+    },
+    {
+      "id": "io",
+      "url": "https://rdap.nic.io/domain/telorith.io",
+      "effectiveUrl": "https://rdap.nic.io/domain/telorith.io",
+      "status": 503,
+      "exit": 0
+    },
+    {
+      "id": "ai",
+      "url": "https://rdap.identitydigital.services/rdap/domain/telorith.ai",
+      "effectiveUrl": "https://rdap.identitydigital.services/rdap/domain/telorith.ai",
+      "status": 404,
+      "exit": 0,
+      "errorCode": 404
+    },
+    {
+      "id": "xyz",
+      "url": "https://rdap.centralnic.com/xyz/domain/telorith.xyz",
+      "effectiveUrl": "https://rdap.centralnic.com/xyz/domain/telorith.xyz",
+      "status": 404,
+      "exit": 0,
+      "errorCode": 404,
+      "objectClassName": "error"
+    },
+    {
+      "id": "npm-name",
+      "url": "https://registry.npmjs.org/telorith",
+      "effectiveUrl": "https://registry.npmjs.org/telorith",
+      "status": 404,
+      "exit": 0
+    },
+    {
+      "id": "npm-symbol",
+      "url": "https://registry.npmjs.org/tlrth",
+      "effectiveUrl": "https://registry.npmjs.org/tlrth",
+      "status": 404,
+      "exit": 0
+    },
+    {
+      "id": "pypi-name",
+      "url": "https://pypi.org/pypi/telorith/json",
+      "effectiveUrl": "https://pypi.org/pypi/telorith/json",
+      "status": 404,
+      "exit": 0,
+      "message": "Not Found"
+    },
+    {
+      "id": "pypi-symbol",
+      "url": "https://pypi.org/pypi/tlrth/json",
+      "effectiveUrl": "https://pypi.org/pypi/tlrth/json",
+      "status": 404,
+      "exit": 0,
+      "message": "Not Found"
+    },
+    {
+      "id": "github-name",
+      "url": "https://api.github.com/search/repositories?q=telorith",
+      "effectiveUrl": "https://api.github.com/search/repositories?q=telorith",
+      "status": 200,
+      "exit": 0,
+      "total_count": 0
+    },
+    {
+      "id": "github-symbol",
+      "url": "https://api.github.com/search/repositories?q=tlrth",
+      "effectiveUrl": "https://api.github.com/search/repositories?q=tlrth",
+      "status": 200,
+      "exit": 0,
+      "total_count": 0
+    },
+    {
+      "id": "dex-name",
+      "url": "https://api.dexscreener.com/latest/dex/search?q=telorith",
+      "effectiveUrl": "https://api.dexscreener.com/latest/dex/search?q=telorith",
+      "status": 200,
+      "exit": 0,
+      "pairs": 0,
+      "pairMatches": []
+    },
+    {
+      "id": "dex-symbol",
+      "url": "https://api.dexscreener.com/latest/dex/search?q=tlrth",
+      "effectiveUrl": "https://api.dexscreener.com/latest/dex/search?q=tlrth",
+      "status": 200,
+      "exit": 0,
+      "pairs": 0,
+      "pairMatches": []
+    },
+    {
+      "id": "gecko-name",
+      "url": "https://api.coingecko.com/api/v3/search?query=telorith",
+      "effectiveUrl": "https://api.coingecko.com/api/v3/search?query=telorith",
+      "status": 200,
+      "exit": 0,
+      "coins": 0,
+      "coinMatches": [],
+      "exchanges": 0,
+      "nfts": 0
+    },
+    {
+      "id": "gecko-symbol",
+      "url": "https://api.coingecko.com/api/v3/search?query=tlrth",
+      "effectiveUrl": "https://api.coingecko.com/api/v3/search?query=tlrth",
+      "status": 200,
+      "exit": 0,
+      "coins": 0,
+      "coinMatches": [],
+      "exchanges": 0,
+      "nfts": 0
+    },
+    {
+      "id": "uk-company",
+      "url": "https://find-and-update.company-information.service.gov.uk/search/companies?q=TELORITH",
+      "effectiveUrl": "https://find-and-update.company-information.service.gov.uk/search/companies?q=TELORITH",
+      "status": 200,
+      "exit": 0,
+      "noResultsPhrase": true
+    }
+  ]
+}

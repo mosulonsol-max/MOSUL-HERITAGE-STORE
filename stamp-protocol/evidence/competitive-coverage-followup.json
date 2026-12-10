@@ -1,0 +1,431 @@
+{
+  "observations": [
+    {
+      "checkedAt": "2026-12-10T14:24:40.008Z",
+      "gate": "pass",
+      "tests": {
+        "total": 151,
+        "pass": 151,
+        "fail": 0,
+        "outputSha256": "a4b630638eb9e0a155213ee571c1d1d124c6196435ecfc0b44deea7f73206db1",
+        "error": null
+      },
+      "coverage": {
+        "status": "complete",
+        "monitored": 25,
+        "observed": 25,
+        "unavailable": 0,
+        "viaAlternate": 1,
+        "viaHttpsFallback": 25
+      },
+      "sources": [
+        {
+          "id": "algorand",
+          "url": "https://specs.algorand.co/crypto/crypto-falcon",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "e0bbdceb30c7018fe4a0cc7bf02df51176df49d61d2de717f024fe5dc7cc4448"
+        },
+        {
+          "id": "qrl",
+          "url": "https://docs.theqrl.org/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "94668073a45a67341f01acb88c64198ab6be148fa1798c410beb5d35328752fb"
+        },
+        {
+          "id": "solana-pay",
+          "url": "https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/tools/solana-pay/index.mdx",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "481e82fcc305760cb75e611c8c9196bc81afe57e7773fa1a1e60b855e5d8d824"
+        },
+        {
+          "id": "chainlink",
+          "url": "https://docs.chain.link/ccip",
+          "status": "changed",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "0d0ccba9d8d6bad7ae048e6dcc32973fdaf28361d02118237f36c2090a0a05eb"
+        },
+        {
+          "id": "zcash",
+          "url": "https://zips.z.cash/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "5b76ea603e0ac1cf486957b43e0ec41004838cd605931c7954503751350ffeb2"
+        },
+        {
+          "id": "jupiter",
+          "url": "https://developers.jup.ag/docs/swap",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "7e58555e551a2144b72affe1445523f51d0e3dc57aeaea7bd4641d056ba3209f"
+        },
+        {
+          "id": "stripe",
+          "url": "https://docs.stripe.com/payments/stablecoin-payments",
+          "status": "changed",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "055fd4282f5eca4df127c2de621dfa3f0f4ea912f489e4cadce38e1cc3cda882"
+        },
+        {
+          "id": "ripple",
+          "url": "https://docs.ripple.com/products/payments-direct-2",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "cb4d3ac85ee6058436f63b35372f4b6fab01bb167568f2a537494267a4624900"
+        },
+        {
+          "id": "stellar",
+          "url": "https://raw.githubusercontent.com/stellar/stellar-protocol/master/ecosystem/sep-0024.md",
+          "status": "observed",
+          "transport": "https",
+          "alternate": true,
+          "prefixSha256": "b7a85d5d82f88dafbebabf2c1f4dec12186b2d4f2945597000de4d63f8ed1386"
+        },
+        {
+          "id": "quantstamp",
+          "url": "https://www.quantstamp.com/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "00a044e08f10c2e0199c5fb8b48a43456f54e3ab5f89d934653dafaccd4ad185"
+        },
+        {
+          "id": "fetch",
+          "url": "https://www.fetch.ai/docs",
+          "status": "changed",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "0c2b1ceda3bc31d4b00db3913046e9a3a3115cf14f1a1ac4c9a14c8fcd313bc1"
+        },
+        {
+          "id": "wormhole",
+          "url": "https://wormhole.com/docs/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "78fb381317098871f8d19a3004eb2e8d29a4775c3b7c734f0ab9c30229feb1f5"
+        },
+        {
+          "id": "layerzero",
+          "url": "https://docs.layerzero.network/v2/get-started/overview",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "230eec9cfcb3d9a36f70beb7772b7b24290564dff80dae352db864b1670fba9e"
+        },
+        {
+          "id": "circle",
+          "url": "https://developers.circle.com/cctp",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "c97db3a88c14270102a7964eb33d0f1c865101455ba30f6a1a4f74c8aa1c1e1c"
+        },
+        {
+          "id": "fireblocks",
+          "url": "https://developers.fireblocks.com/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "11877bb7f7687bf54a8428403410e7b8704dfc58ef1ca99cf23e681fa5181bb6"
+        },
+        {
+          "id": "openzeppelin",
+          "url": "https://docs.openzeppelin.com/contracts",
+          "status": "changed",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "4e73a4aa95377c40cff0c5cc56444547f579b78ba71138b9dc89b52ec65991c7"
+        },
+        {
+          "id": "oqs",
+          "url": "https://openquantumsafe.org/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "d695117873bd13cdb3aefd3a3d3f362ebffaf8a4a3e2f3722fb633dd6a249104"
+        },
+        {
+          "id": "near",
+          "url": "https://docs.near-intents.org/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "76cfc2ae94e90f16ba439514d9655e4caac8be64c087e8c24acbb6671d10564c"
+        },
+        {
+          "id": "starknet",
+          "url": "https://docs.starknet.io/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "a6bd67c5addf50155339370b74b6413698643a0036f41edd5ea841c8c7084039"
+        },
+        {
+          "id": "visa",
+          "url": "https://developer.visa.com/docs/visa_direct",
+          "status": "changed",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "395f39e8f05b386c8657e50cb0befc739e7b519e36fa2faefdacf64366d4754c"
+        },
+        {
+          "id": "mastercard",
+          "url": "https://developer.mastercard.com/cross-border-services/documentation/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "cbc0092e94572ec07e0ab95662efe79b40350f4db440034817738034684e78f1"
+        },
+        {
+          "id": "paypal",
+          "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/payments_payouts_batch_v1.json",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "32303eccace69704abf7604e1a9fba4d6dbd66c5992f41886002a0dad8a28aab"
+        },
+        {
+          "id": "arc",
+          "url": "https://docs.arc.io/arc/concepts/running-a-node",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "34486a169dfe3051b16f4c3fc56d60eeea063a426fcb44d619effb91841b2e23"
+        },
+        {
+          "id": "tempo",
+          "url": "https://raw.githubusercontent.com/tempoxyz/tempo/main/README.md",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "6c16374846b9447157a4915847ecf76f44f33bda42f1acaccfeb7303bba482c5"
+        },
+        {
+          "id": "miden",
+          "url": "https://raw.githubusercontent.com/0xMiden/docs/main/docs/builder/faq.md",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "d579e9808576a9b3611434fb843dfabb7ce78a0dc4ede54760b72d9345e974f3"
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-10T14:25:58.830Z",
+      "gate": "pass",
+      "tests": {
+        "total": 151,
+        "pass": 151,
+        "fail": 0,
+        "outputSha256": "887ad4d5dd75677a46b428daddfc887fa8ceb7d0dd159d928273600e255c629a",
+        "error": null
+      },
+      "coverage": {
+        "status": "partial",
+        "monitored": 25,
+        "observed": 20,
+        "unavailable": 5,
+        "viaAlternate": 3,
+        "viaHttpsFallback": 20
+      },
+      "sources": [
+        {
+          "id": "algorand",
+          "url": "https://specs.algorand.co/crypto/crypto-falcon",
+          "status": "unavailable"
+        },
+        {
+          "id": "qrl",
+          "url": "https://docs.theqrl.org/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "94668073a45a67341f01acb88c64198ab6be148fa1798c410beb5d35328752fb"
+        },
+        {
+          "id": "solana-pay",
+          "url": "https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/tools/solana-pay/index.mdx",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "481e82fcc305760cb75e611c8c9196bc81afe57e7773fa1a1e60b855e5d8d824"
+        },
+        {
+          "id": "chainlink",
+          "url": "https://docs.chain.link/ccip",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "0d0ccba9d8d6bad7ae048e6dcc32973fdaf28361d02118237f36c2090a0a05eb"
+        },
+        {
+          "id": "zcash",
+          "url": "https://zips.z.cash/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "5b76ea603e0ac1cf486957b43e0ec41004838cd605931c7954503751350ffeb2"
+        },
+        {
+          "id": "jupiter",
+          "url": "https://developers.jup.ag/docs/swap",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "7e58555e551a2144b72affe1445523f51d0e3dc57aeaea7bd4641d056ba3209f"
+        },
+        {
+          "id": "stripe",
+          "url": "https://docs.stripe.com/payments/stablecoin-payments",
+          "status": "changed",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "3ecc7b09ac5dc082f4aa96d3989b26169319b09b4ae48b6d63ae4c37d319d34b"
+        },
+        {
+          "id": "ripple",
+          "url": "https://docs.ripple.com/products/payments-direct-2",
+          "status": "unavailable"
+        },
+        {
+          "id": "stellar",
+          "url": "https://raw.githubusercontent.com/stellar/stellar-protocol/master/ecosystem/sep-0024.md",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": true,
+          "prefixSha256": "b7a85d5d82f88dafbebabf2c1f4dec12186b2d4f2945597000de4d63f8ed1386"
+        },
+        {
+          "id": "quantstamp",
+          "url": "https://www.quantstamp.com/",
+          "status": "unavailable"
+        },
+        {
+          "id": "fetch",
+          "url": "https://raw.githubusercontent.com/fetchai/uAgents/main/README.md",
+          "status": "observed",
+          "transport": "https",
+          "alternate": true,
+          "prefixSha256": "76349e59546620613d03c72e676cc8636d5e0d782439b925b2214f65c1f46674"
+        },
+        {
+          "id": "wormhole",
+          "url": "https://wormhole.com/docs/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "78fb381317098871f8d19a3004eb2e8d29a4775c3b7c734f0ab9c30229feb1f5"
+        },
+        {
+          "id": "layerzero",
+          "url": "https://docs.layerzero.network/v2/get-started/overview",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "230eec9cfcb3d9a36f70beb7772b7b24290564dff80dae352db864b1670fba9e"
+        },
+        {
+          "id": "circle",
+          "url": "https://developers.circle.com/cctp",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "c97db3a88c14270102a7964eb33d0f1c865101455ba30f6a1a4f74c8aa1c1e1c"
+        },
+        {
+          "id": "fireblocks",
+          "url": "https://raw.githubusercontent.com/fireblocks/ts-sdk/main/README.md",
+          "status": "observed",
+          "transport": "https",
+          "alternate": true,
+          "prefixSha256": "4653cdbba9cb0ee314fb4ba6c19d6dbed37933b6a48e2fa5ecac5e1e4e067656"
+        },
+        {
+          "id": "openzeppelin",
+          "url": "https://docs.openzeppelin.com/contracts",
+          "status": "changed",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "13c28fcb0d0fea41be8e216743a8f4d7771060b0b664934151aa79d53ba175bb"
+        },
+        {
+          "id": "oqs",
+          "url": "https://openquantumsafe.org/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "d695117873bd13cdb3aefd3a3d3f362ebffaf8a4a3e2f3722fb633dd6a249104"
+        },
+        {
+          "id": "near",
+          "url": "https://docs.near-intents.org/",
+          "status": "unavailable"
+        },
+        {
+          "id": "starknet",
+          "url": "https://docs.starknet.io/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "a6bd67c5addf50155339370b74b6413698643a0036f41edd5ea841c8c7084039"
+        },
+        {
+          "id": "visa",
+          "url": "https://developer.visa.com/docs/visa_direct",
+          "status": "unavailable"
+        },
+        {
+          "id": "mastercard",
+          "url": "https://developer.mastercard.com/cross-border-services/documentation/",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "cbc0092e94572ec07e0ab95662efe79b40350f4db440034817738034684e78f1"
+        },
+        {
+          "id": "paypal",
+          "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/payments_payouts_batch_v1.json",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "32303eccace69704abf7604e1a9fba4d6dbd66c5992f41886002a0dad8a28aab"
+        },
+        {
+          "id": "arc",
+          "url": "https://docs.arc.io/arc/concepts/running-a-node",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "34486a169dfe3051b16f4c3fc56d60eeea063a426fcb44d619effb91841b2e23"
+        },
+        {
+          "id": "tempo",
+          "url": "https://raw.githubusercontent.com/tempoxyz/tempo/main/README.md",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "6c16374846b9447157a4915847ecf76f44f33bda42f1acaccfeb7303bba482c5"
+        },
+        {
+          "id": "miden",
+          "url": "https://raw.githubusercontent.com/0xMiden/docs/main/docs/builder/faq.md",
+          "status": "unchanged",
+          "transport": "https",
+          "alternate": false,
+          "prefixSha256": "d579e9808576a9b3611434fb843dfabb7ce78a0dc4ede54760b72d9345e974f3"
+        }
+      ]
+    }
+  ]
+}

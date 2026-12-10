@@ -3,7 +3,11 @@
     "id": "algorand",
     "name": "Algorand",
     "url": "https://specs.algorand.co/crypto/crypto-falcon",
-    "focus": "FALCON application integration, confirm source path if unavailable"
+    "focus": "FALCON application integration, confirm source path if unavailable",
+    "alternatives": [
+      "https://raw.githubusercontent.com/algorandfoundation/specs/master/src/crypto/crypto-falcon.md",
+      "https://github.com/algorandfoundation/specs/blob/master/src/crypto/crypto-falcon.md"
+    ]
   },
   {
     "id": "qrl",
@@ -64,7 +68,8 @@
     "url": "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md",
     "focus": "Anchor interoperability and fiat interfaces, source validation pending if unavailable",
     "alternatives": [
-      "https://raw.githubusercontent.com/stellar/stellar-protocol/master/ecosystem/sep-0024.md"
+      "https://raw.githubusercontent.com/stellar/stellar-protocol/master/ecosystem/sep-0024.md",
+      "https://developers.stellar.org/docs/platforms/anchor-platform"
     ],
     "markers": [
       "interactive",
@@ -116,7 +121,11 @@
     "id": "fireblocks",
     "name": "Fireblocks",
     "url": "https://developers.fireblocks.com/",
-    "focus": "Custody and transaction orchestration interfaces"
+    "focus": "Custody and transaction orchestration interfaces",
+    "alternatives": [
+      "https://raw.githubusercontent.com/fireblocks/ts-sdk/main/README.md",
+      "https://developers.fireblocks.com/reference"
+    ]
   },
   {
     "id": "openzeppelin",
@@ -156,7 +165,8 @@
     "url": "https://developer.visa.com/docs/visa_direct",
     "focus": "Payment and payout network",
     "alternatives": [
-      "https://developer.visa.com/capabilities/visa_direct"
+      "https://developer.visa.com/capabilities/visa_direct",
+      "https://developer.visa.com/capabilities/visa_direct/docs"
     ],
     "markers": [
       "visa direct",
@@ -168,7 +178,11 @@
     "id": "mastercard",
     "name": "Mastercard Cross-Border",
     "url": "https://developer.mastercard.com/cross-border-services/documentation/",
-    "focus": "Cross-border payouts integration"
+    "focus": "Cross-border payouts integration",
+    "alternatives": [
+      "https://developer.mastercard.com/cross-border-services/",
+      "https://www.mastercard.com/global/en/business/payments/mastercard-move.html"
+    ]
   },
   {
     "id": "paypal",
@@ -192,6 +206,10 @@
     "id": "miden",
     "name": "Miden",
     "url": "https://raw.githubusercontent.com/0xMiden/docs/main/docs/builder/faq.md",
-    "focus": "Client-side proving and privacy boundary"
+    "focus": "Client-side proving and privacy boundary",
+    "alternatives": [
+      "https://raw.githubusercontent.com/0xMiden/miden-vm/main/README.md",
+      "https://docs.miden.xyz/"
+    ]
   }
 ]

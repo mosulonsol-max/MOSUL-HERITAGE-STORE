@@ -23,3 +23,10 @@ configured terms and same-URL differences for triage, together with the
 digest and retrieval metadata. Keyword or hash changes are review signals;
 a technical claim still needs supporting text and independent confirmation.
 This implementation does not retain complete third-party documents.
+
+The December 10 follow-up exercised the same revised source configuration
+in two consecutive manual cycles. The first reached all 25 sources,
+including the six previously unreachable. The second reached 20. Its five
+failures were Algorand, Ripple, Quantstamp, NEAR and Visa. These are bounded
+cycle measurements rather than a continuous-availability claim.
+See [follow-up coverage](evidence/competitive-coverage-followup.json).
