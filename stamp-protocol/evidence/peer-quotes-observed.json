@@ -1,0 +1,85 @@
+{
+  "observedAt": "2026-12-10T08:45:26.839Z",
+  "network": "Solana mainnet read-only quotes",
+  "inputMint": "So11111111111111111111111111111111111111112",
+  "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "requestedSlippageBps": 50,
+  "pairedObservations": 3,
+  "samples": [
+    {
+      "amount": "10000000",
+      "observations": [
+        {
+          "provider": "Jupiter",
+          "endpoint": "https://api.jup.ag/swap/v2/order",
+          "requestedAt": "2026-12-10T08:45:21.594Z",
+          "actualInput": "10000000",
+          "output": "599017",
+          "minimumOutput": "596021",
+          "returnedSlippageBps": 50,
+          "quoteLatencyMs": 3703
+        },
+        {
+          "provider": "Raydium",
+          "endpoint": "https://transaction-v1.raydium.io/compute/swap-base-in",
+          "requestedAt": "2026-12-10T08:45:21.610Z",
+          "actualInput": "10000000",
+          "output": "599016",
+          "minimumOutput": "596020",
+          "returnedSlippageBps": 50,
+          "quoteLatencyMs": 4096
+        }
+      ]
+    },
+    {
+      "amount": "100000000",
+      "observations": [
+        {
+          "provider": "Jupiter",
+          "endpoint": "https://api.jup.ag/swap/v2/order",
+          "requestedAt": "2026-12-10T08:45:25.706Z",
+          "actualInput": "100000000",
+          "output": "5992502",
+          "minimumOutput": "5992502",
+          "returnedSlippageBps": 0,
+          "quoteLatencyMs": 196
+        },
+        {
+          "provider": "Raydium",
+          "endpoint": "https://transaction-v1.raydium.io/compute/swap-base-in",
+          "requestedAt": "2026-12-10T08:45:25.706Z",
+          "actualInput": "100000000",
+          "output": "5990031",
+          "minimumOutput": "5960080",
+          "returnedSlippageBps": 50,
+          "quoteLatencyMs": 568
+        }
+      ]
+    },
+    {
+      "amount": "1000000000",
+      "observations": [
+        {
+          "provider": "Jupiter",
+          "endpoint": "https://api.jup.ag/swap/v2/order",
+          "requestedAt": "2026-12-10T08:45:26.274Z",
+          "actualInput": "1000000000",
+          "output": "59903983",
+          "minimumOutput": "59903983",
+          "returnedSlippageBps": 0,
+          "quoteLatencyMs": 189
+        },
+        {
+          "provider": "Raydium",
+          "endpoint": "https://transaction-v1.raydium.io/compute/swap-base-in",
+          "requestedAt": "2026-12-10T08:45:26.276Z",
+          "actualInput": "1000000000",
+          "output": "59889614",
+          "minimumOutput": "59590165",
+          "returnedSlippageBps": 50,
+          "quoteLatencyMs": 563
+        }
+      ]
+    }
+  ]
+}

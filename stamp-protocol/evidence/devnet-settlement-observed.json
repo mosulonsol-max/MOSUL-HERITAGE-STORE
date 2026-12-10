@@ -1,0 +1,31 @@
+{
+  "source": "https://api.devnet.solana.com",
+  "observedAt": "2026-12-10T08:45:03.307Z",
+  "scope": "read-only finalized Devnet receipts; round-trip is retrieval latency",
+  "successful": {
+    "signature": "2pX8QhRwNkCGHc2EgZe1wP1p2HgeSnzCDdHW5K17mwPFmKJZNM4CgXeVvrBtVbGk7Whnmxvy5VjQyKv9c2SYKnen",
+    "slot": 531483048,
+    "blockTime": 1796891405,
+    "feeLamports": 10000,
+    "failed": false,
+    "deltas": [
+      "1000000",
+      "5000",
+      "-1005000"
+    ],
+    "rpcRoundTripMs": 3831
+  },
+  "failed": {
+    "signature": "fQrGWKC9sbeczbzwSJYwU9W7m1ZQ8VbjZKWVTJjn8WKmAnbudMsvFEVAre2NNFXw5SBhJVcuAc5DANACyAz8jwS",
+    "slot": 531483041,
+    "blockTime": 1796891404,
+    "feeLamports": 10000,
+    "failed": true,
+    "deltas": [
+      "0",
+      "0",
+      "0"
+    ],
+    "rpcRoundTripMs": 92
+  }
+}

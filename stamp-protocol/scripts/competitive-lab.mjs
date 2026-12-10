@@ -50,7 +50,7 @@ async function observe(source, previous) {
   try {
     const response = await fetch(source.url, { signal: AbortSignal.timeout(8500), redirect: 'error',
       headers: { accept: 'text/html,application/json;q=0.9,*/*;q=0.1' } });
-    if (!response.ok || !response.body) return { id: source.id, status: 'unavailable', httpStatus: response.status };
+    if (!response.ok || !response.body) return { id: source.id, status: 'unavailable', url: source.url, httpStatus: response.status };
     const reader = response.body.getReader();
     const chunks = [];
     let remaining = 65_536;
@@ -64,10 +64,10 @@ async function observe(source, previous) {
       }
     } finally { await reader.cancel().catch(() => {}); }
     const prefixSha256 = digest(Buffer.concat(chunks));
-    return { id: source.id, status: previous ? (previous === prefixSha256 ? 'unchanged' : 'changed') : 'observed',
+    return { id: source.id, url: source.url, status: previous ? (previous === prefixSha256 ? 'unchanged' : 'changed') : 'observed',
       prefixSha256, bytes: 65_536 - remaining, observedAt: new Date().toISOString() };
   } catch {
-    return { id: source.id, status: 'unavailable' };
+    return { id: source.id, status: 'unavailable', url: source.url };
   }
 }
 
@@ -77,16 +77,19 @@ async function cycle({ sources, output }) {
   const quantum = run(['scripts/quantum-benchmark.mjs', '--verify']);
   const routing = await exerciseRouting();
   const config = JSON.parse(await readFile(new URL('../COMPETITIVE-SOURCES.json', import.meta.url), 'utf8'));
-  let prior = {};
+  const published = JSON.parse(await readFile(new URL('../COMPETITIVE-BENCHMARKS.json', import.meta.url), 'utf8'));
+  let prior = published;
   if (output) {
     try { prior = JSON.parse(await readFile(output, 'utf8')); }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
   }
-  const previous = new Map((prior.sources ?? []).filter(source=>source.prefixSha256).map(s=>[s.id,s.prefixSha256]));
+  const previous = new Map([...published.sources, ...(prior.sources ?? [])]
+    .filter(source => source.prefixSha256 && source.url)
+    .map(source => [source.url, source.prefixSha256]));
   const observations = [];
   if (sources) {
     for (let i=0;i<config.length;i+=4) {
-      observations.push(...await Promise.all(config.slice(i,i+4).map(item=>observe(item,previous.get(item.id)))));
+      observations.push(...await Promise.all(config.slice(i,i+4).map(item=>observe(item,previous.get(item.url)))));
     }
   }
   const readCounter = key => Number(tests.output.match(new RegExp('^ℹ '+key+' (\\d+)$','m'))?.[1] ?? 0);

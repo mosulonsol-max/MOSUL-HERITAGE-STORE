@@ -14,7 +14,7 @@
   {
     "id": "solana-pay",
     "name": "Solana Pay",
-    "url": "https://docs.solanapay.com/spec",
+    "url": "https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/tools/solana-pay/index.mdx",
     "focus": "Payment request links and reference validation"
   },
   {
@@ -128,19 +128,25 @@
   {
     "id": "paypal",
     "name": "PayPal Payouts",
-    "url": "https://developer.paypal.com/docs/payouts/standard/",
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/payments_payouts_batch_v1.json",
     "focus": "Bulk payout initiation and tracking"
   },
   {
     "id": "arc",
     "name": "Circle Arc",
-    "url": "https://docs.arc.network/",
+    "url": "https://docs.arc.io/arc/concepts/running-a-node",
     "focus": "Emerging stablecoin settlement infrastructure; deployment maturity requires separate evidence"
   },
   {
     "id": "tempo",
     "name": "Tempo",
-    "url": "https://docs.tempo.xyz/",
+    "url": "https://raw.githubusercontent.com/tempoxyz/tempo/main/README.md",
     "focus": "Emerging payments infrastructure; deployment maturity requires separate evidence"
+  },
+  {
+    "id": "miden",
+    "name": "Miden",
+    "url": "https://raw.githubusercontent.com/0xMiden/docs/main/docs/builder/faq.md",
+    "focus": "Client-side proving and privacy boundary"
   }
 ]

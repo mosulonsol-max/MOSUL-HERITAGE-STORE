@@ -1,0 +1,13 @@
+{
+  "node": "v24.22.3",
+  "mode": "loopback in-memory SQLite",
+  "requests": 10000,
+  "concurrency": 40,
+  "startedAt": "2026-12-10T08:44:28.459Z",
+  "failed": 0,
+  "peakRssKiB": 257956,
+  "cpuMs": 4891,
+  "transactionsPerSecond": 3170,
+  "elapsedMs": 3155,
+  "p95Ms": 22
+}

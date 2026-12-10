@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-10T08:39:31.266Z",
+  "checkedAt": "2026-12-10T08:45:31.772Z",
   "baseCommit": "35cb21727ace81465e73e8a547887a067ef38504",
   "runtime": {
     "node": "v24.22.3",
@@ -12,7 +12,7 @@
     "total": 137,
     "pass": 137,
     "fail": 0,
-    "outputSha256": "808a87127523988d1377a399f234d94ea63da5e63a0b1b2cc82af1173a85e075",
+    "outputSha256": "5cf30f1cf69f179a98a3c81243bad00d66119b7b05cad73d694bd28eb83d6d16",
     "error": null
   },
   "quantum": {
@@ -23,7 +23,7 @@
   "routing": {
     "scope": "local routing policy on synthetic data",
     "observations": 350,
-    "p95Ms": 0.0608,
+    "p95Ms": 0.0302,
     "checks": [
       {
         "name": "exact net and fee",
@@ -59,165 +59,206 @@
   "sources": [
     {
       "id": "algorand",
+      "url": "https://specs.algorand.co/crypto/crypto-falcon",
       "status": "observed",
       "prefixSha256": "e0bbdceb30c7018fe4a0cc7bf02df51176df49d61d2de717f024fe5dc7cc4448",
       "bytes": 25221,
-      "observedAt": "2026-12-10T08:39:06.687Z"
+      "observedAt": "2026-12-10T08:45:10.360Z"
     },
     {
       "id": "qrl",
-      "status": "unchanged",
+      "url": "https://docs.theqrl.org/",
+      "status": "observed",
       "prefixSha256": "94668073a45a67341f01acb88c64198ab6be148fa1798c410beb5d35328752fb",
       "bytes": 30815,
-      "observedAt": "2026-12-10T08:39:06.701Z"
+      "observedAt": "2026-12-10T08:45:10.924Z"
     },
     {
       "id": "solana-pay",
-      "status": "unavailable",
-      "httpStatus": 503
+      "url": "https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/tools/solana-pay/index.mdx",
+      "status": "observed",
+      "prefixSha256": "481e82fcc305760cb75e611c8c9196bc81afe57e7773fa1a1e60b855e5d8d824",
+      "bytes": 4881,
+      "observedAt": "2026-12-10T08:45:11.257Z"
     },
     {
       "id": "chainlink",
-      "status": "unchanged",
+      "url": "https://docs.chain.link/ccip",
+      "status": "observed",
       "prefixSha256": "3309d289232d17f7ed1149cc51d0a63a66097db58aa999e49613115e839aac80",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:06.572Z"
+      "observedAt": "2026-12-10T08:45:10.474Z"
     },
     {
       "id": "zcash",
-      "status": "unchanged",
+      "url": "https://zips.z.cash/",
+      "status": "observed",
       "prefixSha256": "5b76ea603e0ac1cf486957b43e0ec41004838cd605931c7954503751350ffeb2",
       "bytes": 53243,
-      "observedAt": "2026-12-10T08:39:11.057Z"
+      "observedAt": "2026-12-10T08:45:14.238Z"
     },
     {
       "id": "jupiter",
-      "status": "unchanged",
+      "url": "https://developers.jup.ag/docs/swap",
+      "status": "observed",
       "prefixSha256": "7e58555e551a2144b72affe1445523f51d0e3dc57aeaea7bd4641d056ba3209f",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:10.004Z"
+      "observedAt": "2026-12-10T08:45:14.459Z"
     },
     {
       "id": "stripe",
-      "status": "changed",
-      "prefixSha256": "8c389198b7b1899395e8afc10c4f9422c49d4d475733fa452686f4dbc52b5255",
+      "url": "https://docs.stripe.com/payments/stablecoin-payments",
+      "status": "observed",
+      "prefixSha256": "c529eb47c9e8e7506ce964f2ff7f349212e1a8bce0763db90a729bec42fc917e",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:10.975Z"
+      "observedAt": "2026-12-10T08:45:15.044Z"
     },
     {
       "id": "ripple",
-      "status": "unchanged",
+      "url": "https://docs.ripple.com/products/payments-direct-2",
+      "status": "observed",
       "prefixSha256": "cb4d3ac85ee6058436f63b35372f4b6fab01bb167568f2a537494267a4624900",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:10.146Z"
+      "observedAt": "2026-12-10T08:45:14.313Z"
     },
     {
       "id": "stellar",
+      "url": "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md",
       "status": "observed",
-      "prefixSha256": "25d0a92c7d3eb80ae62cb4fa8fad8b9ac94188f96ed6e97bd69ab7549dc2d859",
+      "prefixSha256": "47af65c610a9b720275283d9a6d04c818373545278ee5ce52ee95943f741f95b",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:15.478Z"
+      "observedAt": "2026-12-10T08:45:19.374Z"
     },
     {
       "id": "quantstamp",
-      "status": "unchanged",
+      "url": "https://www.quantstamp.com/",
+      "status": "observed",
       "prefixSha256": "00a044e08f10c2e0199c5fb8b48a43456f54e3ab5f89d934653dafaccd4ad185",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:14.637Z"
+      "observedAt": "2026-12-10T08:45:18.981Z"
     },
     {
       "id": "fetch",
-      "status": "unchanged",
+      "url": "https://www.fetch.ai/docs",
+      "status": "observed",
       "prefixSha256": "80517e0bd8b63fb6e9d852b9fb55d9ccb5b97cafdecc4bdd68a3de064537fa22",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:18.533Z"
+      "observedAt": "2026-12-10T08:45:18.782Z"
     },
     {
       "id": "wormhole",
-      "status": "unchanged",
+      "url": "https://wormhole.com/docs/",
+      "status": "observed",
       "prefixSha256": "78fb381317098871f8d19a3004eb2e8d29a4775c3b7c734f0ab9c30229feb1f5",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:14.463Z"
+      "observedAt": "2026-12-10T08:45:18.886Z"
     },
     {
       "id": "layerzero",
-      "status": "unchanged",
+      "url": "https://docs.layerzero.network/v2/get-started/overview",
+      "status": "observed",
       "prefixSha256": "230eec9cfcb3d9a36f70beb7772b7b24290564dff80dae352db864b1670fba9e",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:23.123Z"
+      "observedAt": "2026-12-10T08:45:23.607Z"
     },
     {
       "id": "circle",
-      "status": "unchanged",
+      "url": "https://developers.circle.com/cctp",
+      "status": "observed",
       "prefixSha256": "c97db3a88c14270102a7964eb33d0f1c865101455ba30f6a1a4f74c8aa1c1e1c",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:22.239Z"
+      "observedAt": "2026-12-10T08:45:22.802Z"
     },
     {
       "id": "fireblocks",
-      "status": "unchanged",
+      "url": "https://developers.fireblocks.com/",
+      "status": "observed",
       "prefixSha256": "11877bb7f7687bf54a8428403410e7b8704dfc58ef1ca99cf23e681fa5181bb6",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:22.446Z"
+      "observedAt": "2026-12-10T08:45:24.554Z"
     },
     {
       "id": "openzeppelin",
-      "status": "changed",
-      "prefixSha256": "e383b905b7afd324a2841137a4644f6a4e64d8fa41b0c5308508f0abebf20c68",
+      "url": "https://docs.openzeppelin.com/contracts",
+      "status": "observed",
+      "prefixSha256": "e65db6dccd1b0ca266e2af79b6eb25c4ada51ef9017f374bd0689864d0c2d9d3",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:22.659Z"
+      "observedAt": "2026-12-10T08:45:23.454Z"
     },
     {
       "id": "oqs",
-      "status": "unchanged",
+      "url": "https://openquantumsafe.org/",
+      "status": "observed",
       "prefixSha256": "d695117873bd13cdb3aefd3a3d3f362ebffaf8a4a3e2f3722fb633dd6a249104",
       "bytes": 22298,
-      "observedAt": "2026-12-10T08:39:27.072Z"
+      "observedAt": "2026-12-10T08:45:28.101Z"
     },
     {
       "id": "near",
-      "status": "unchanged",
+      "url": "https://docs.near-intents.org/",
+      "status": "observed",
       "prefixSha256": "76cfc2ae94e90f16ba439514d9655e4caac8be64c087e8c24acbb6671d10564c",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:26.128Z"
+      "observedAt": "2026-12-10T08:45:28.386Z"
     },
     {
       "id": "starknet",
-      "status": "unchanged",
+      "url": "https://docs.starknet.io/",
+      "status": "observed",
       "prefixSha256": "a6bd67c5addf50155339370b74b6413698643a0036f41edd5ea841c8c7084039",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:26.423Z"
+      "observedAt": "2026-12-10T08:45:28.697Z"
     },
     {
       "id": "visa",
-      "status": "changed",
-      "prefixSha256": "238e022ab69dd9abda325696f9a7ee7b40a8206055134e43f63725d31ca634b6",
+      "url": "https://developer.visa.com/docs/visa_direct",
+      "status": "observed",
+      "prefixSha256": "24890a8fa088218a0dc2d6ba75e36ab7c85c1caa75112f5859a1b59717b440f1",
       "bytes": 65536,
-      "observedAt": "2026-12-10T08:39:27.174Z"
+      "observedAt": "2026-12-10T08:45:28.575Z"
     },
     {
       "id": "mastercard",
-      "status": "unchanged",
+      "url": "https://developer.mastercard.com/cross-border-services/documentation/",
+      "status": "observed",
       "prefixSha256": "cbc0092e94572ec07e0ab95662efe79b40350f4db440034817738034684e78f1",
       "bytes": 3554,
-      "observedAt": "2026-12-10T08:39:31.250Z"
+      "observedAt": "2026-12-10T08:45:31.674Z"
     },
     {
       "id": "paypal",
-      "status": "unavailable"
+      "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/payments_payouts_batch_v1.json",
+      "status": "observed",
+      "prefixSha256": "32303eccace69704abf7604e1a9fba4d6dbd66c5992f41886002a0dad8a28aab",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:45:31.646Z"
     },
     {
       "id": "arc",
-      "status": "unavailable"
+      "url": "https://docs.arc.io/arc/concepts/running-a-node",
+      "status": "observed",
+      "prefixSha256": "34486a169dfe3051b16f4c3fc56d60eeea063a426fcb44d619effb91841b2e23",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:45:31.446Z"
     },
     {
       "id": "tempo",
-      "status": "unavailable"
+      "url": "https://raw.githubusercontent.com/tempoxyz/tempo/main/README.md",
+      "status": "observed",
+      "prefixSha256": "6c16374846b9447157a4915847ecf76f44f33bda42f1acaccfeb7303bba482c5",
+      "bytes": 9812,
+      "observedAt": "2026-12-10T08:45:31.548Z"
+    },
+    {
+      "id": "miden",
+      "url": "https://raw.githubusercontent.com/0xMiden/docs/main/docs/builder/faq.md",
+      "status": "observed",
+      "prefixSha256": "d579e9808576a9b3611434fb843dfabb7ce78a0dc4ede54760b72d9345e974f3",
+      "bytes": 4097,
+      "observedAt": "2026-12-10T08:45:31.752Z"
     }
   ],
   "priorities": [
-    "Review changed source documents before updating capability claims",
-    "Recheck unavailable public sources",
     "Acquire comparable peer execution evidence before ranking performance"
   ],
   "superiorityClaims": []

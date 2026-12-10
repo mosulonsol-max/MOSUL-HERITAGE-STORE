@@ -28,3 +28,23 @@ are proposed engineering gates, not a published superiority claim.
 | Resource efficiency | NEAR Intents and Jupiter | Local routing elapsed samples | Benchmark p95 and peak memory in same capped environment |
 | Financial integrations | Visa, Mastercard, Ripple and Stellar | Bank rail pending | Provider sandbox acceptance and reconciliation across supported destinations |
 | Buyer and merchant protection | Stripe and PayPal | Devnet refund and local checkout | Zero duplicate fulfillment/refund effects in compound scenarios |
+
+## Live baseline, 2026-12-10
+
+The [read-only quote collector](scripts/observe-peer-quotes.mjs) issues three
+paired ExactIn SOL/USDC requests without creating or executing a transaction.
+The [receipt observer](scripts/observe-devnet-settlement.mjs) rechecks two
+existing Devnet signatures against finalized token balance deltas and fees.
+Use the [advantages register](QSTAMP-VERIFIED-ADVANTAGES.md) for the scope
+and limitations of those results.
+
+Run `node scripts/load-check.mjs COUNT` for a fresh loopback workload in a
+separate process. This measures sandbox issuance through HTTP and SQLite,
+including the final balance and supply assertions. Stages observed are
+[100](evidence/loopback-load-100.json), [1,000](evidence/loopback-load-1000.json),
+[10,000](evidence/loopback-load-10000.json) and
+[100,000](evidence/loopback-load-100000.json). Shared hosting, persistent-disk
+performance and network finality require distinct experiments.
+
+The monitor reads the committed source baseline when a fresh checkout has
+no previous output. A fingerprint is comparable only against the same URL.

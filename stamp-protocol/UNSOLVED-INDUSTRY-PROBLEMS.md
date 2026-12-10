@@ -14,3 +14,24 @@ a portion of each workflow under different assumptions.
 | GAP-06 | Retention and recovery expose payment records or lock out merchant | PQC libraries and custody vendors address different layers. [OQS](https://openquantumsafe.org/), [Fireblocks](https://developers.fireblocks.com/) | Test hybrid retention, restore, revocation and downgrade with production-equivalent keys. Verify disclosure and retention limits with counsel. |
 | GAP-07 | Published model accuracy fails on actual merchant or adversarial data | Agent frameworks support integration; deployment data and evaluation are use-case specific. [Fetch.ai](https://www.fetch.ai/docs) | Obtain permissioned time-split labels, measure false releases, false declines, drift and latency. Preserve transaction authority outside the model. |
 | GAP-08 | Exact coverage of rare compounded failures is unknown | Vendor documentation describes individual primitives. | Inject storage loss, ambiguous finality and stale quotes simultaneously. Publish replay seeds, missed scenarios and known bounds. |
+
+## Prioritized validation backlog
+
+Priority reflects potential customer loss, operational impact and usefulness
+of a paired test. These are candidate opportunities, with partial remedies in
+the cited source families.
+
+| Rank | Failure or inefficiency | Impact | Existing approach / evidence to collect |
+|---|---|---|---|
+| 1 | Duplicate fulfillment during retry and provider callback | Commercial, security | Stripe payment idempotency; concurrent delivery and restart replay |
+| 2 | Fiat payout returns after successful on-chain payment | Commercial | PayPal payout statuses; measure time to compensating action |
+| 3 | Quote reprices before confirmation | Commercial | Jupiter and Raydium quote limits; compare actual delivered minimums |
+| 4 | Provider or RPC outage coincides with ambiguous settlement | Security | Arc independent node verification; compare uncertain debit policies |
+| 5 | Fee accounted for but merchant receives below contract | Commercial | Devnet atomic split receipt; compare matched paid invoices |
+| 6 | Conflicting cross-chain finality evidence | Security | Circle CCTP and Chainlink CCIP; compare only matching chains and finality |
+| 7 | Screening blocks legitimate customers | Commercial, security | Measure held-out false positives against deterministic baseline |
+| 8 | Transaction metadata discloses counterparty links | Security | Zcash and Miden architecture; measure disclosure under common assumptions |
+| 9 | Crash after payment and before fulfillment acknowledgment | Technical | Inject faults against isolated durable deployments; compare recovery times |
+| 10 | Migration to PQ primitives silently weakens authentication | Security | Open Quantum Safe reference; test negotiated algorithms and refusal path |
+
+See [source registry](COMPETITIVE-SOURCES.json) and [measured baselines](QSTAMP-VERIFIED-ADVANTAGES.md).
