@@ -35,3 +35,8 @@ verification providers, full merchant integration and legal clearance remain ope
 |---|---|---|---|
 | OPS-CHECKOUT | PARTIALLY_VERIFIED | [Git and cached subtree recovery](DNS-RECOVERY-EVIDENCE.md) | Prove end-to-end API-only recovery, and repeat after actual scheduler transport loss |
 | OPS-SCHEDULE | BLOCKED | Scheduled environment recorded DNS failure and Node 22 | A recurring successful run in an approved compatible environment with retained receipts |
+
+AQIC recovery can be initiated via the central CLI. The compatible runtime
+check, pinned-cache route, and GitHub metadata and raw-content verification
+have dedicated acceptance evidence. The production-like recurring scheduler
+gate still requires three independently observed successful cycles.

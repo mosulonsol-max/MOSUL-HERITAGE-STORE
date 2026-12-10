@@ -1,9 +1,41 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { DatabaseSync } from 'node:sqlite';
+import { isAbsolute } from 'node:path';
 import { planFollowups } from '../src/aqic.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+if (process.argv[2] === '--recover') {
+  const args = process.argv.slice(3);
+  const nodeArg = args.find(value => value.startsWith('--node='));
+  const configuredNode = nodeArg?.slice(7);
+  if (nodeArg && !isAbsolute(configuredNode)) throw Error('Fallback Node binary must be an approved absolute path');
+  const compatible = version => /^24\.(?:1[5-9]|[2-9]\d|\d{3,})\.\d+$/.test(version);
+  const current = process.versions.node;
+  let runtime = process.execPath;
+  let runtimeVersion = current;
+  if (!compatible(current)) {
+    runtime = configuredNode;
+    const probe = runtime && spawnSync(runtime, ['-p', 'process.versions.node'], {
+      encoding: 'utf8', timeout: 4_000, env: { TZ: 'UTC' },
+    });
+    runtimeVersion = probe?.status === 0 ? probe.stdout.trim() : '';
+    if (!compatible(runtimeVersion)) {
+      console.error(JSON.stringify({ category: 'runtime-incompatible', observed: current, required: '>=24.15 <25' }));
+      process.exit(1);
+    }
+  }
+  const result = spawnSync(runtime, ['scripts/recover-lab-checkout.mjs', ...args.filter(value => value !== nodeArg)], {
+    cwd: root, encoding: 'utf8', timeout: 360_000, maxBuffer: 1024 * 1024,
+  });
+  if (result.status !== 0) {
+    process.stderr.write(result.stderr ?? 'AQIC checkout recovery failed\n');
+    process.exit(1);
+  }
+  console.log(JSON.stringify({ initiatedBy: 'AQIC', observedRuntime: current, selectedRuntime: runtimeVersion,
+    recovered: JSON.parse(result.stdout) }, null, 2));
+  process.exit(0);
+}
+
 const probes = [
   ['recovery', 'scripts/autonomous-recovery-check.mjs', []],
   ['crash', 'scripts/crash-recovery.mjs', []],
@@ -36,6 +68,7 @@ const report = { observedAt: new Date().toISOString(), scope: 'isolated diagnost
 const arg = process.argv[2];
 if (arg) {
   if (!arg.startsWith('--journal=') || !arg.slice(10) || process.argv.length !== 3) throw Error('Expected --journal=PATH');
+  const { DatabaseSync } = await import('node:sqlite');
   const db = new DatabaseSync(arg.slice(10));
   try {
     db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS aqic_runs (id INTEGER PRIMARY KEY, recorded_at TEXT NOT NULL, report TEXT NOT NULL) STRICT');

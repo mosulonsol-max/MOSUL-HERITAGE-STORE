@@ -2,17 +2,18 @@ import { spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { restoreFromGitHub } from '../src/aqic-github-checkout.mjs';
 import { parseArgs } from 'node:util';
 
 const repository = 'https://github.com/mosulonsol-max/MOSUL-HERITAGE-STORE';
 const { values, positionals } = parseArgs({ options: {
-  cache: { type: 'string' }, 'cache-only': { type: 'boolean' }, output: { type: 'string' },
+  cache: { type: 'string' }, 'cache-only': { type: 'boolean' }, 'api-only': { type: 'boolean' }, output: { type: 'string' },
 }, allowPositionals: true });
 const [commit, subtree] = positionals;
 const sha = /^[0-9a-f]{40}$/;
 if (positionals.length !== 2 || !sha.test(commit) || !sha.test(subtree) || !values.output ||
-    (values['cache-only'] && !values.cache)) {
-  throw Error('Usage: node scripts/recover-lab-checkout.mjs COMMIT SUBTREE --output FILE [--cache REPO] [--cache-only]');
+    (values['cache-only'] && (!values.cache || values['api-only']))) {
+  throw Error('Usage: node scripts/recover-lab-checkout.mjs COMMIT SUBTREE --output FILE [--cache REPO] [--cache-only | --api-only]');
 }
 
 const [major, minor] = process.versions.node.split('.').map(Number);
@@ -54,27 +55,34 @@ try {
   let source = objects;
   let sourceRef = commit;
   if (values['cache-only']) transport = 'explicit-offline-test';
+  else if (values['api-only']) transport = 'explicit-api-test';
   else {
     const remote = git(objects, ['fetch', '--quiet', '--depth=1', '--no-tags', repository, commit]);
     if (remote.status !== 0) transport = diagnose(remote);
   }
-  if (transport !== 'ok') {
-    if (!values.cache) throw Error('Direct Git unavailable (' + transport + ') and no trusted cache was supplied');
-    route = 'pinned-local-git-cache';
-    source = resolve(values.cache);
-    // The subtree must be independently pinned to the approved commit by the caller.
-    sourceRef = null;
+  let verifiedFiles;
+  const cachedTreeAvailable = transport !== 'ok' && values.cache &&
+    git(resolve(values.cache), ['cat-file', '-t', subtree]).stdout?.trim() === 'tree';
+  if (transport !== 'ok' && (values['api-only'] || (!values['cache-only'] && !cachedTreeAvailable))) {
+    route = 'github-api-and-raw';
+    verifiedFiles = await restoreFromGitHub({ commit, subtree, destination: restored });
+  } else {
+    if (transport !== 'ok') {
+      route = 'pinned-local-git-cache';
+      source = resolve(values.cache);
+      sourceRef = null;
+    }
+    if (sourceRef) checkTree(source, sourceRef + ':stamp-protocol');
+    const listing = requireOk(git(source, ['ls-tree', '-r', subtree]), 'Cannot list pinned subtree');
+    const entries = listing.split('\n');
+    if (entries.length > 10_000 || entries.some(entry =>
+        !/^100(?:644|755) blob [a-f0-9]{40}\t[-.\w/]+$/.test(entry))) throw Error('Unsupported subtree entries');
+    verifiedFiles = entries.length;
+    const indexEnv = { ...env, GIT_INDEX_FILE: join(workspace, 'checkout-index') };
+    requireOk(git(source, ['read-tree', subtree], { env: indexEnv }), 'Cannot index pinned subtree');
+    requireOk(git(source, ['checkout-index', '--all', '--prefix=' + restored + '/'], { env: indexEnv }),
+      'Cannot restore pinned files');
   }
-  if (sourceRef) checkTree(source, sourceRef + ':stamp-protocol');
-  const listing = requireOk(git(source, ['ls-tree', '-r', subtree]), 'Cannot list pinned subtree');
-  const entries = listing.split('\n');
-  if (!entries.length || entries.length > 10_000 || entries.some(entry =>
-    !/^100(?:644|755) blob [a-f0-9]{40}\t[-.\w/]+$/.test(entry))) throw Error('Unsupported subtree entries');
-
-  const indexEnv = { ...env, GIT_INDEX_FILE: join(workspace, 'checkout-index') };
-  requireOk(git(source, ['read-tree', subtree], { env: indexEnv }), 'Cannot index pinned subtree');
-  requireOk(git(source, ['checkout-index', '--all', '--prefix=' + restored + '/'], { env: indexEnv }),
-    'Cannot restore pinned files');
   requireOk(git(restored, ['init', '-q']), 'Cannot initialize validation index');
   requireOk(git(restored, ['-c', 'core.autocrlf=false', 'add', '--force', '.']), 'Cannot index restored files');
   checkTree(restored, requireOk(git(restored, ['write-tree']), 'Cannot hash restored files'));
@@ -100,7 +108,7 @@ try {
   finally { await rm(pending, { force: true }); }
   const statuses = Object.groupBy(report.sources, source => source.status);
   console.log(JSON.stringify({ startedAt, finishedAt: new Date().toISOString(), commit, subtree,
-    route, transport, verifiedFiles: entries.length, dependencyInstall: 'passed-offline',
+    route, transport, verifiedFiles, dependencyInstall: 'passed-offline',
     labGate: report.gate, tests: report.tests, baselineSourceCount: baseline.sources.length,
     sourceStatus: Object.fromEntries(Object.entries(statuses).map(([status, items]) => [status, items.length])) }, null, 2));
 } finally {

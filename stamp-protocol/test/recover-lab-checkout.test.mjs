@@ -18,3 +18,17 @@ test('checkout recovery rejects a missing Git subtree before publishing any lab 
   assert.match(rejected.stderr, /Cannot list pinned subtree/);
   await assert.rejects(access(output), { code: 'ENOENT' });
 });
+
+test('AQIC rejects an incompatible runtime before accessing checkout state', () => {
+  const entry = new URL('../scripts/aqic.mjs', import.meta.url);
+  const injected = `Object.defineProperty(process.versions,'node',{value:'22.16.0'});
+    process.argv = [process.execPath,'aqic.mjs','--recover'];
+    await import(${JSON.stringify(entry.href)});`;
+  const result = spawnSync(process.execPath, ['--input-type=module', '-e', injected], {
+    encoding: 'utf8', timeout: 5_000,
+  });
+  assert.equal(result.status, 1);
+  assert.deepEqual(JSON.parse(result.stderr), {
+    category: 'runtime-incompatible', observed: '22.16.0', required: '>=24.15 <25',
+  });
+});

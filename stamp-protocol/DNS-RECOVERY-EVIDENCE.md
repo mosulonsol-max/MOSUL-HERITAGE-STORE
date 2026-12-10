@@ -19,3 +19,14 @@ and repair of the scheduled environment's DNS and runtime remain open.
 
 [Direct Git lab](evidence/pinned-checkout-direct-lab.json) ·
 [Cache receipt](evidence/pinned-checkout-cache-recovery.json)
+
+## AQIC transport selection
+
+AQIC now invokes the recovery runner itself. The approved GitHub HTTPS path
+reads commit and tree metadata via REST and materializes commit-pinned raw
+files. Each blob is verified before placement. The runner reconstructs and
+checks the complete subtree using a local validation index before installing
+dependencies and evaluating the project. The HTTPS path does not use a local
+repository or fetch via Git. Git is used locally to validate the reconstructed
+tree. A truncated tree and a same-length modified blob are explicitly rejected
+in regression tests. See [AQIC operations evidence](AUTONOMOUS-OPERATIONS-EVIDENCE.md).
