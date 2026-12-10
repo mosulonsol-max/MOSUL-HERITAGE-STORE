@@ -173,3 +173,36 @@ test('advisory selection rejects ambiguous identifiers', async ()=>{
   assert.equal(result.mode,'classical');
   assert.equal(result.quote.input,'80');
 });
+
+test('delivery retry survives an open dispute and a restart without reusing the receipt on another order', async t => {
+  const { open, ledger } = setup(t);
+  const owner = 'merchant';
+  const first = open();
+  let original;
+  let second;
+  try {
+    first.checkout.merchant(owner, { type: 'set-stock', sku: 'file', available: 2 });
+    original = first.create(owner, { payer, amount: '100' });
+    second = first.create(owner, { payer, amount: '100' });
+    for (const [invoice, signature] of [[original, sig], [second, refundSig]]) {
+      first.checkout.merchant(owner, { type: 'reserve', reference: invoice.reference, sku: 'file', buyerKey });
+      ledger.set(signature, pay(invoice, signature));
+      await first.verify(owner, { reference: invoice.reference, signature });
+    }
+    first.checkout.merchant(owner, { type: 'record-delivery', reference: original.reference, deliveryReference: 'receipt-1' });
+    first.checkout.buyer({ type: 'dispute', reference: original.reference, buyerKey, reason: 'not-received' });
+  } finally {
+    first.close();
+  }
+  const reopened = open();
+  try {
+    const command = { type: 'record-delivery', deliveryReference: 'receipt-1' };
+    const replay = reopened.checkout.merchant(owner, { ...command, reference: original.reference });
+    assert.equal(replay.fulfillment, 'receipt-1');
+    assert.equal(replay.disputeResolved, false);
+    assert.throws(() => reopened.checkout.merchant(owner, { ...command, reference: second.reference }), /already assigned/);
+    assert.equal(reopened.checkout.merchant(owner, { type: 'inspect', reference: second.reference }).fulfillment, null);
+  } finally {
+    reopened.close();
+  }
+});

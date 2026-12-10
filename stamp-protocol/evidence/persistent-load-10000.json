@@ -1,0 +1,19 @@
+{
+  "node": "v24.22.3",
+  "mode": "loopback on-disk SQLite",
+  "requests": 10000,
+  "concurrency": 40,
+  "restart": {
+    "replayed": 40,
+    "duplicateEffects": 0,
+    "integrity": "ok",
+    "restartAndVerifyMs": 53
+  },
+  "startedAt": "2026-12-10T08:50:20.420Z",
+  "failed": 0,
+  "peakRssKiB": 262852,
+  "cpuMs": 6198,
+  "transactionsPerSecond": 2305,
+  "elapsedMs": 4339,
+  "p95Ms": 31
+}

@@ -19,6 +19,8 @@ export function openCheckoutOrders(db, clock) {
       canceled INTEGER NOT NULL DEFAULT 0, fulfillment TEXT, dispute TEXT,
       dispute_resolved INTEGER NOT NULL DEFAULT 0
     ) STRICT;
+    CREATE INDEX IF NOT EXISTS qstamp_delivery_by_owner
+      ON qstamp_checkout_orders(owner, fulfillment) WHERE fulfillment IS NOT NULL;
   `);
   const rowByReference = db.prepare(`SELECT o.*, i.payer,i.amount,i.mint,i.destination,i.created,i.expires,i.tx_signature
     FROM qstamp_checkout_orders o JOIN qstamp_devnet_invoices i USING(reference) WHERE o.reference=?`);
@@ -30,6 +32,8 @@ export function openCheckoutOrders(db, clock) {
   const insert = db.prepare('INSERT INTO qstamp_checkout_orders(reference,owner,sku,buyer_key) VALUES (?,?,?,?)');
   const cancel = db.prepare('UPDATE qstamp_checkout_orders SET canceled=1 WHERE reference=?');
   const delivered = db.prepare('UPDATE qstamp_checkout_orders SET fulfillment=? WHERE reference=?');
+  const otherDelivery = db.prepare(`SELECT 1 FROM qstamp_checkout_orders
+    WHERE owner=? AND fulfillment=? AND reference<>? LIMIT 1`);
   const dispute = db.prepare('UPDATE qstamp_checkout_orders SET dispute=?,dispute_resolved=0 WHERE reference=?');
   const resolve = db.prepare('UPDATE qstamp_checkout_orders SET dispute_resolved=1 WHERE reference=?');
   const refundExists = db.prepare('SELECT 1 FROM qstamp_devnet_refunds WHERE invoice=? LIMIT 1');
@@ -108,13 +112,13 @@ export function openCheckoutOrders(db, clock) {
             release.run(owner, row.sku);
           }
         } else if (type === 'record-delivery') {
-          if (row.canceled || !row.tx_signature || (row.dispute && !row.dispute_resolved)) fail('Order is not deliverable');
           if (typeof deliveryReference !== 'string' || !receiptPattern.test(deliveryReference)) fail('Invalid delivery reference');
-          if (row.fulfillment && row.fulfillment !== deliveryReference) fail('Delivery already recorded');
-          if (!row.fulfillment) {
-            if (refundExists.get(reference)) fail('Order with a refund requires manual fulfillment review');
-            delivered.run(deliveryReference, reference);
-          }
+          if (row.fulfillment === deliveryReference) return view(row);
+          if (row.fulfillment) fail('Delivery already recorded');
+          if (row.canceled || !row.tx_signature || (row.dispute && !row.dispute_resolved)) fail('Order is not deliverable');
+          if (refundExists.get(reference)) fail('Order with a refund requires manual fulfillment review');
+          if (otherDelivery.get(owner, deliveryReference, reference)) fail('Delivery reference already assigned');
+          delivered.run(deliveryReference, reference);
         } else if (type === 'resolve-dispute') {
           if (!row.dispute) fail('No open dispute');
           resolve.run(reference);

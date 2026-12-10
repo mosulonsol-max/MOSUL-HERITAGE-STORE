@@ -35,3 +35,24 @@ the cited source families.
 | 10 | Migration to PQ primitives silently weakens authentication | Security | Open Quantum Safe reference; test negotiated algorithms and refusal path |
 
 See [source registry](COMPETITIVE-SOURCES.json) and [measured baselines](QSTAMP-VERIFIED-ADVANTAGES.md).
+
+### Rank 1 implementation, 2026-12-10
+
+[Stripe's Checkout guide](https://docs.stripe.com/checkout/fulfillment.md?ui=full-page)
+documents concurrent retry and assigns once-per-payment fulfillment to the
+merchant integration. This documents the integration requirement. External
+delivery systems can implement their own durable deduplication.
+
+QSTAMP's checkout journal now prevents assignment of a merchant's delivery
+receipt to a second order in the same write transaction. An exact replay on
+the original order returns the recorded result even if a dispute opened after
+delivery. New deliveries still have to pass all eligibility checks. The index
+supports existing databases, including historical rows. A receipt conflict is
+rejected before a new association is written.
+
+The new disk-backed regression fails against the prior code after restart.
+On the fix it verifies one successful exact retry and zero duplicate receipt
+assignments across two paid orders. A competitor comparison would require
+matched payment callbacks, crash timing and external delivery confirmations.
+The result demonstrates the journal behavior. External fulfillment remains a
+separate integration contract.
