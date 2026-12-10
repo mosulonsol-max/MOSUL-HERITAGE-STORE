@@ -1,0 +1,7 @@
+{
+  "interface": "verify({asset,proof,expected})",
+  "scope": "test fixture patterns",
+  "simulationAdapters": ["utxo","account","bank","evm"],
+  "testnetAdaptersIntegratedWithUPSE": [],
+  "productionAdapters": []
+}

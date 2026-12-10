@@ -21,3 +21,10 @@ The integrated diagnostic gate, small-model exact/QAOA comparison and local
 journal reopen are verified. Provider and settlement automation, blind novel
 repairs, independent training and scheduling, protected historical learning
 and automated rollback remain open. See [AQIC evidence](AUTONOMY-BENCHMARKS.json).
+
+## UPSE
+
+Adapter separation, two-leg quote selection, distinct-asset settlement,
+cross-merchant scoping and recovery after a lost payout response passed in a
+controlled simulation. Live/testnet conversion, independent external
+verification providers, full merchant integration and legal clearance remain open.

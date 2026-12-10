@@ -1,0 +1,5 @@
+{
+  "simulationCovered": ["provider-offline","advisory-overpriced","expired-quote","wrong-network","partial-deposit","duplicate-proof","settlement-before-deposit","lost-settlement-acknowledgement","merchant-engine-restart","cross-merchant-read"],
+  "notYetVerified": ["reorg","wrong-asset live","overpayment handling","refund","fiat reversal","post-expiry receipt recovery","real liquidity outage","cross-chain partial fill"],
+  "evidence": "test/upse.test.mjs"
+}

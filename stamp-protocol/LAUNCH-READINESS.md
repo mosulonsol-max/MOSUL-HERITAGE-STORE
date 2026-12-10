@@ -58,3 +58,6 @@ See [master acceptance](MASTER-ACCEPTANCE-MATRIX.md) and the
 acceptance of its measured regression scope only. Current results do not
 establish leadership, real-merchant demand, independent audit, hardware
 quantum advantage, legal approval or Mainnet readiness.
+
+UPSE is enabled only as a simulation module with injectable verification
+adapters and a local merchant interface. Financial launch gates remain open.

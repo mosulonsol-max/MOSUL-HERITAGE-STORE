@@ -1,0 +1,11 @@
+{
+  "scope": "test fixture assets",
+  "settlementEnvironment": "simulation",
+  "assets": [
+    {"id":"btc:sim","network":"utxo","decimals":8,"status":"simulated-input"},
+    {"id":"sol:sim","network":"account","decimals":9,"status":"simulated-output"},
+    {"id":"usd:sim","network":"bank","decimals":2,"status":"simulated-route-intermediate"},
+    {"id":"eth:sim","network":"evm","decimals":18,"status":"simulated-quote-output"}
+  ],
+  "productionVerifiedAssets": []
+}

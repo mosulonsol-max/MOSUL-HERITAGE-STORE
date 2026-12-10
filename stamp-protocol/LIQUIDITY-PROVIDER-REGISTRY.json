@@ -1,0 +1,5 @@
+{
+  "interface": ["quote(terms, invoiceId, signal)", "settle({idempotencyKey,route,deposit})"],
+  "simulationProviders": ["cheap","expensive","offline"],
+  "liveProvidersIntegratedWithUPSE": []
+}
