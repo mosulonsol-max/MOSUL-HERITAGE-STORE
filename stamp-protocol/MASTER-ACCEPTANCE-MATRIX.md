@@ -28,3 +28,10 @@ Adapter separation, two-leg quote selection, distinct-asset settlement,
 cross-merchant scoping and recovery after a lost payout response passed in a
 controlled simulation. Live/testnet conversion, independent external
 verification providers, full merchant integration and legal clearance remain open.
+
+## Operations and checkout
+
+| Requirement | Status | Evidence | Remaining acceptance condition |
+|---|---|---|---|
+| OPS-CHECKOUT | PARTIALLY_VERIFIED | [Git and cached subtree recovery](DNS-RECOVERY-EVIDENCE.md) | Prove end-to-end API-only recovery, and repeat after actual scheduler transport loss |
+| OPS-SCHEDULE | BLOCKED | Scheduled environment recorded DNS failure and Node 22 | A recurring successful run in an approved compatible environment with retained receipts |

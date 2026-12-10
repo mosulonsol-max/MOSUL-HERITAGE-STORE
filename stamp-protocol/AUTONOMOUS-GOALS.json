@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "budgetUsd": 0,
+  "goals": [
+    {"id":"OPS-CHECKOUT","priority":1,"requires":[],"status":"PARTIALLY_VERIFIED","acceptance":"Recover a commit-pinned checkout and run the source-enabled laboratory after transport loss"},
+    {"id":"OPS-SCHEDULE","priority":2,"requires":["OPS-CHECKOUT"],"status":"BLOCKED","acceptance":"Observe recurring source-enabled acceptance with durable receipts outside Work"},
+    {"id":"UPSE-TESTNET","priority":3,"requires":[],"status":"PARTIALLY_VERIFIED","acceptance":"Verify a cross-asset settlement through external test networks"},
+    {"id":"MERCHANT-HERITAGE","priority":4,"requires":["UPSE-TESTNET"],"status":"PARTIALLY_VERIFIED","acceptance":"Complete testnet settlement and delivery with an isolated HERITAGE integration"}
+  ]
+}

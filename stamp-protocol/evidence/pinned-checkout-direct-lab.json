@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-10T13:50:25.102Z",
+  "baseCommit": null,
+  "runtime": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "gate": "pass",
+  "tests": {
+    "total": 143,
+    "pass": 143,
+    "fail": 0,
+    "outputSha256": "84fcc48b6197a164766e6652c630d5f3ebae104cd5becc33f06668ac3ad49cf2",
+    "error": null
+  },
+  "quantum": {
+    "scope": "classical simulation only",
+    "fixtureVerified": true
+  },
+  "autonomousRecovery": {
+    "passed": true
+  },
+  "aqic": {
+    "passed": true,
+    "outputSha256": "7a42f1410a4bfd822206bbe0c1167472e565a64db518ccd20d8298402fee010c",
+    "error": null,
+    "diagnostic": {
+      "observedAt": "2026-12-10T13:49:38.401Z",
+      "scope": "isolated diagnostic supervisor",
+      "monitored": [
+        {
+          "id": "recovery",
+          "passed": true,
+          "status": 0,
+          "error": null
+        },
+        {
+          "id": "crash",
+          "passed": true,
+          "status": 0,
+          "error": null
+        },
+        {
+          "id": "quantum-simulation",
+          "passed": true,
+          "status": 0,
+          "error": null
+        },
+        {
+          "id": "risk-lifecycle",
+          "passed": true,
+          "status": 0,
+          "error": null
+        },
+        {
+          "id": "arithmetic-repair",
+          "passed": true,
+          "status": 0,
+          "error": null
+        },
+        {
+          "id": "ising-scale",
+          "passed": true,
+          "status": 0,
+          "error": null
+        },
+        {
+          "id": "universal-payments",
+          "passed": true,
+          "status": 0,
+          "error": null
+        }
+      ],
+      "model": {
+        "gain": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "cost": [
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3
+        ],
+        "risks": [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "pick": 2,
+        "budget": 5
+      },
+      "selection": {
+        "decision": [
+          0,
+          2
+        ],
+        "exact": {
+          "selection": [
+            0,
+            2
+          ],
+          "utility": 6,
+          "feasible": true,
+          "energy": -0.2608695652173913
+        },
+        "simulated": {
+          "selection": [
+            0,
+            5
+          ],
+          "utility": 6,
+          "feasible": true,
+          "energy": -0.2608695652173913
+        },
+        "classicalMs": 1.4209569999998166,
+        "simulationMs": 17.49372600000015,
+        "optimalMass": 0.22883199839278545,
+        "candidateCount": 128,
+        "parameterPairs": 512
+      },
+      "followups": [
+        {
+          "id": "recovery",
+          "passed": true,
+          "status": 0,
+          "error": null
+        },
+        {
+          "id": "quantum-simulation",
+          "passed": true,
+          "status": 0,
+          "error": null
+        }
+      ],
+      "passed": true,
+      "productionPromotion": false
+    }
+  },
+  "routing": {
+    "scope": "local routing policy on synthetic data",
+    "observations": 350,
+    "p95Ms": 0.0286,
+    "checks": [
+      {
+        "name": "exact net and fee",
+        "passed": true
+      },
+      {
+        "name": "minimum output below invoice and fee",
+        "passed": true
+      },
+      {
+        "name": "wrong destination",
+        "passed": true
+      },
+      {
+        "name": "expired locked quote",
+        "passed": true
+      },
+      {
+        "name": "over approved spending cap",
+        "passed": true
+      },
+      {
+        "name": "advisory outage and invalid alternative",
+        "passed": true
+      },
+      {
+        "name": "invalid advisory selection and insufficient quote",
+        "passed": true
+      }
+    ]
+  },
+  "sourceMonitoringEnabled": true,
+  "sources": [
+    {
+      "id": "algorand",
+      "url": "https://specs.algorand.co/crypto/crypto-falcon",
+      "status": "unchanged",
+      "prefixSha256": "e0bbdceb30c7018fe4a0cc7bf02df51176df49d61d2de717f024fe5dc7cc4448",
+      "bytes": 25221,
+      "observedAt": "2026-12-10T13:49:45.037Z"
+    },
+    {
+      "id": "qrl",
+      "url": "https://docs.theqrl.org/",
+      "status": "unchanged",
+      "prefixSha256": "94668073a45a67341f01acb88c64198ab6be148fa1798c410beb5d35328752fb",
+      "bytes": 30815,
+      "observedAt": "2026-12-10T13:49:44.195Z"
+    },
+    {
+      "id": "solana-pay",
+      "url": "https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/tools/solana-pay/index.mdx",
+      "status": "unchanged",
+      "prefixSha256": "481e82fcc305760cb75e611c8c9196bc81afe57e7773fa1a1e60b855e5d8d824",
+      "bytes": 4881,
+      "observedAt": "2026-12-10T13:49:43.844Z"
+    },
+    {
+      "id": "chainlink",
+      "url": "https://docs.chain.link/ccip",
+      "status": "unchanged",
+      "prefixSha256": "3309d289232d17f7ed1149cc51d0a63a66097db58aa999e49613115e839aac80",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:49:44.006Z"
+    },
+    {
+      "id": "zcash",
+      "url": "https://zips.z.cash/",
+      "status": "unchanged",
+      "prefixSha256": "5b76ea603e0ac1cf486957b43e0ec41004838cd605931c7954503751350ffeb2",
+      "bytes": 53243,
+      "observedAt": "2026-12-10T13:49:53.251Z"
+    },
+    {
+      "id": "jupiter",
+      "url": "https://developers.jup.ag/docs/swap",
+      "status": "unchanged",
+      "prefixSha256": "7e58555e551a2144b72affe1445523f51d0e3dc57aeaea7bd4641d056ba3209f",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:49:52.582Z"
+    },
+    {
+      "id": "stripe",
+      "url": "https://docs.stripe.com/payments/stablecoin-payments",
+      "status": "changed",
+      "prefixSha256": "8dbe9a4f69babfbd25b35ac120d00666cbbcc27d46822b16e2fcb8baa85cd21a",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:49:52.895Z"
+    },
+    {
+      "id": "ripple",
+      "url": "https://docs.ripple.com/products/payments-direct-2",
+      "status": "unchanged",
+      "prefixSha256": "cb4d3ac85ee6058436f63b35372f4b6fab01bb167568f2a537494267a4624900",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:49:52.606Z"
+    },
+    {
+      "id": "stellar",
+      "url": "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md",
+      "status": "changed",
+      "prefixSha256": "dba0f6355abfbad7106a0a45f339b261615be23b039c19516ae79e3325a2231e",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:50:00.163Z"
+    },
+    {
+      "id": "quantstamp",
+      "url": "https://www.quantstamp.com/",
+      "status": "unchanged",
+      "prefixSha256": "00a044e08f10c2e0199c5fb8b48a43456f54e3ab5f89d934653dafaccd4ad185",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:49:59.618Z"
+    },
+    {
+      "id": "fetch",
+      "url": "https://www.fetch.ai/docs",
+      "status": "changed",
+      "prefixSha256": "0c2b1ceda3bc31d4b00db3913046e9a3a3115cf14f1a1ac4c9a14c8fcd313bc1",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:49:59.647Z"
+    },
+    {
+      "id": "wormhole",
+      "url": "https://wormhole.com/docs/",
+      "status": "unchanged",
+      "prefixSha256": "78fb381317098871f8d19a3004eb2e8d29a4775c3b7c734f0ab9c30229feb1f5",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:49:59.653Z"
+    },
+    {
+      "id": "layerzero",
+      "url": "https://docs.layerzero.network/v2/get-started/overview",
+      "status": "unchanged",
+      "prefixSha256": "230eec9cfcb3d9a36f70beb7772b7b24290564dff80dae352db864b1670fba9e",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:50:05.791Z"
+    },
+    {
+      "id": "circle",
+      "url": "https://developers.circle.com/cctp",
+      "status": "unchanged",
+      "prefixSha256": "c97db3a88c14270102a7964eb33d0f1c865101455ba30f6a1a4f74c8aa1c1e1c",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:50:05.897Z"
+    },
+    {
+      "id": "fireblocks",
+      "url": "https://developers.fireblocks.com/",
+      "status": "unchanged",
+      "prefixSha256": "11877bb7f7687bf54a8428403410e7b8704dfc58ef1ca99cf23e681fa5181bb6",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:50:05.946Z"
+    },
+    {
+      "id": "openzeppelin",
+      "url": "https://docs.openzeppelin.com/contracts",
+      "status": "changed",
+      "prefixSha256": "1400c5bd2ff21dfd75a35bec8c76d3e1aec0d7f976b68c74b9ea92b22e6a3dfe",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:50:05.992Z"
+    },
+    {
+      "id": "oqs",
+      "status": "unavailable",
+      "url": "https://openquantumsafe.org/"
+    },
+    {
+      "id": "near",
+      "url": "https://docs.near-intents.org/",
+      "status": "unchanged",
+      "prefixSha256": "76cfc2ae94e90f16ba439514d9655e4caac8be64c087e8c24acbb6671d10564c",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:50:12.620Z"
+    },
+    {
+      "id": "starknet",
+      "url": "https://docs.starknet.io/",
+      "status": "unchanged",
+      "prefixSha256": "a6bd67c5addf50155339370b74b6413698643a0036f41edd5ea841c8c7084039",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:50:12.696Z"
+    },
+    {
+      "id": "visa",
+      "url": "https://developer.visa.com/docs/visa_direct",
+      "status": "changed",
+      "prefixSha256": "10fc87ca4c85ea13af215df395398d80f97d5e2a5e86e675a996526434f78044",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T13:50:13.441Z"
+    },
+    {
+      "id": "mastercard",
+      "status": "unavailable",
+      "url": "https://developer.mastercard.com/cross-border-services/documentation/"
+    },
+    {
+      "id": "paypal",
+      "status": "unavailable",
+      "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/payments_payouts_batch_v1.json"
+    },
+    {
+      "id": "arc",
+      "status": "unavailable",
+      "url": "https://docs.arc.io/arc/concepts/running-a-node"
+    },
+    {
+      "id": "tempo",
+      "status": "unavailable",
+      "url": "https://raw.githubusercontent.com/tempoxyz/tempo/main/README.md"
+    },
+    {
+      "id": "miden",
+      "url": "https://raw.githubusercontent.com/0xMiden/docs/main/docs/builder/faq.md",
+      "status": "unchanged",
+      "prefixSha256": "d579e9808576a9b3611434fb843dfabb7ce78a0dc4ede54760b72d9345e974f3",
+      "bytes": 4097,
+      "observedAt": "2026-12-10T13:50:25.089Z"
+    }
+  ],
+  "priorities": [
+    "Review changed source documents before updating capability claims",
+    "Recheck unavailable public sources",
+    "Acquire comparable peer execution evidence before ranking performance"
+  ],
+  "superiorityClaims": []
+}

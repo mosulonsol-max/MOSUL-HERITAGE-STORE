@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-10T13:50:58.459Z",
+  "finishedAt": "2026-12-10T13:51:48.228Z",
+  "commit": "ca083f2da67a502870de95a68a4878e776dc0a9f",
+  "subtree": "96379c218ca85c44bd1754ed2cdf632783862e41",
+  "route": "pinned-local-git-cache",
+  "transport": "explicit-offline-test",
+  "verifiedFiles": 158,
+  "dependencyInstall": "passed-offline",
+  "labGate": "pass",
+  "tests": {
+    "total": 143,
+    "pass": 143,
+    "fail": 0,
+    "outputSha256": "9dd93f7e35038c36359152e15278c3159f980030e5e8d909337bd60bba7afe34",
+    "error": null
+  },
+  "baselineSourceCount": 25,
+  "sourceStatus": {
+    "unchanged": 20,
+    "changed": 5
+  }
+}
