@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "start": "node src/server.mjs"
+    "start": "node src/server.mjs",
+    "bench:competitive": "node scripts/competitive-lab.mjs"
   },
   "engines": {
     "node": ">=24.15.0 <25"

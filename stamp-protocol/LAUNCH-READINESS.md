@@ -50,3 +50,11 @@ The Devnet mint, trial transfers, and local tests do not unlock Mainnet
 issuance. Keep Mainnet keys outside application hosting and the Devnet
 toolchain. A target starting price is separate from service revenue and market
 price. Publication and investment terms require a separate approved release.
+
+## Competitive lab gate
+
+See [master acceptance](MASTER-ACCEPTANCE-MATRIX.md) and the
+[lab snapshot](COMPETITIVE-BENCHMARKS.json). A passing local gate authorizes
+acceptance of its measured regression scope only. Current results do not
+establish leadership, real-merchant demand, independent audit, hardware
+quantum advantage, legal approval or Mainnet readiness.

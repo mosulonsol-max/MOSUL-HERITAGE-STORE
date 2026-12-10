@@ -1,0 +1,785 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:eb377f39-3875-40e3-9a18-d160b29baf90",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-10T08:38:35.524Z",
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "tools": [
+      {
+        "vendor": "npm",
+        "name": "cli",
+        "version": "11.21.3"
+      }
+    ],
+    "component": {
+      "bom-ref": "qstamp-devnet-issuance@1.0.0",
+      "type": "library",
+      "name": "devnet-issuance",
+      "version": "1.0.0",
+      "scope": "required",
+      "purl": "pkg:npm/qstamp-devnet-issuance@1.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ],
+      "externalReferences": []
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "@solana/buffer-layout-utils@0.3.0",
+      "type": "library",
+      "name": "@solana/buffer-layout-utils",
+      "version": "0.3.0",
+      "scope": "required",
+      "author": "Solana Maintainers <maintainers@solana.foundation>",
+      "purl": "pkg:npm/%40solana/buffer-layout-utils@0.3.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/buffer-layout-utils/-/buffer-layout-utils-0.3.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "32e40e082d63d27a75c47f7202fd195967f0bebec1b7b4b3e0b21dd755a2e300dd02627e9686c4faf1e0fe666619c8a117404892a5413711a696ff101390ebb4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/codecs@2.0.0-rc.1",
+      "type": "library",
+      "name": "@solana/codecs",
+      "version": "2.0.0-rc.1",
+      "scope": "required",
+      "author": "Solana Labs Maintainers <maintainers@solanalabs.com>",
+      "description": "A library for encoding and decoding any data structure",
+      "purl": "pkg:npm/%40solana/codecs@2.0.0-rc.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/codecs/-/codecs-2.0.0-rc.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/solana-labs/solana-web3.js"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "http://github.com/solana-labs/solana-web3.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ab1a11ed5c9b3498b1579d4bd06d510f66e86537319b05169ca09a249131439a8d2b06e94b20dd59f1497cce49846c8a7bd0e73d539907e2475979e96d906aad"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/codecs-core@2.0.0-rc.1",
+      "type": "library",
+      "name": "@solana/codecs-core",
+      "version": "2.0.0-rc.1",
+      "scope": "required",
+      "author": "Solana Labs Maintainers <maintainers@solanalabs.com>",
+      "description": "Core types and helpers for encoding and decoding byte arrays on Solana",
+      "purl": "pkg:npm/%40solana/codecs-core@2.0.0-rc.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/codecs-core/-/codecs-core-2.0.0-rc.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/solana-labs/solana-web3.js"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "http://github.com/solana-labs/solana-web3.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6dabb1a8c7d2b3c1070f424a11268d98db8dbe4bc74ae3776db58017946339f0eed8fba0c47aef45e6e661abaf4ae999ddc4df4381c9257e8f1b9acdf39daac9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/codecs-data-structures@2.0.0-rc.1",
+      "type": "library",
+      "name": "@solana/codecs-data-structures",
+      "version": "2.0.0-rc.1",
+      "scope": "required",
+      "author": "Solana Labs Maintainers <maintainers@solanalabs.com>",
+      "description": "Codecs for various data structures",
+      "purl": "pkg:npm/%40solana/codecs-data-structures@2.0.0-rc.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/codecs-data-structures/-/codecs-data-structures-2.0.0-rc.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/solana-labs/solana-web3.js"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "http://github.com/solana-labs/solana-web3.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ae29c2bf446b01527dac4feb99a89b5894313300b995268e45266ec23a2949413a4f49dbfcc560e99d6c88d097861fc71533a0d25f1b36f64780170dff2bd7a2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/codecs-numbers@2.0.0-rc.1",
+      "type": "library",
+      "name": "@solana/codecs-numbers",
+      "version": "2.0.0-rc.1",
+      "scope": "required",
+      "author": "Solana Labs Maintainers <maintainers@solanalabs.com>",
+      "description": "Codecs for numbers of different sizes and endianness",
+      "purl": "pkg:npm/%40solana/codecs-numbers@2.0.0-rc.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/codecs-numbers/-/codecs-numbers-2.0.0-rc.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/solana-labs/solana-web3.js"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "http://github.com/solana-labs/solana-web3.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2798b998e92fba45e7f04dd9eec1883f1b138510a049d8135890d0799bee710f4f4fa6371e2557274a5c5a2396028437457f1efdfe08dc80bec04ea96622730d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/codecs-strings@2.0.0-rc.1",
+      "type": "library",
+      "name": "@solana/codecs-strings",
+      "version": "2.0.0-rc.1",
+      "scope": "required",
+      "author": "Solana Labs Maintainers <maintainers@solanalabs.com>",
+      "description": "Codecs for strings of different sizes and encodings",
+      "purl": "pkg:npm/%40solana/codecs-strings@2.0.0-rc.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/codecs-strings/-/codecs-strings-2.0.0-rc.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/solana-labs/solana-web3.js"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "http://github.com/solana-labs/solana-web3.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f7fc0f870f136c6453b7a9870b8673d51a8e9ee3d3aaad4d6f8132bafa59dfd196e8edadd90ed0d17c62077f81768123c00d9780fc3a7b68917ef620aadcb8e2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/errors@2.0.0-rc.1",
+      "type": "library",
+      "name": "@solana/errors",
+      "version": "2.0.0-rc.1",
+      "scope": "required",
+      "author": "Solana Labs Maintainers <maintainers@solanalabs.com>",
+      "description": "Throw, identify, and decode Solana JavaScript errors",
+      "purl": "pkg:npm/%40solana/errors@2.0.0-rc.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/errors/-/errors-2.0.0-rc.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/solana-labs/solana-web3.js"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "http://github.com/solana-labs/solana-web3.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7a336f436a09efe6dc1406168f6db99724641e78b1b8079bed14028b19bee661f89f5200e10c9affd0667f2e510001d0cf12b8ddc96ede46662f9785f551ad61"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/options@2.0.0-rc.1",
+      "type": "library",
+      "name": "@solana/options",
+      "version": "2.0.0-rc.1",
+      "scope": "required",
+      "author": "Solana Labs Maintainers <maintainers@solanalabs.com>",
+      "description": "Managing and serializing Rust-like Option types in JavaScript",
+      "purl": "pkg:npm/%40solana/options@2.0.0-rc.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/options/-/options-2.0.0-rc.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/solana-labs/solana-web3.js"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "http://github.com/solana-labs/solana-web3.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "98b51c47d999dea7c796632744474814f7fd76931cfc197aead2d238e5b1c389a5e71313da88459fb586aa829cbbf507913f42ac2ebe6a611da8236f52a23b00"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/spl-token@0.4.15",
+      "type": "library",
+      "name": "@solana/spl-token",
+      "version": "0.4.15",
+      "scope": "required",
+      "description": "SPL Token Program JS API",
+      "purl": "pkg:npm/%40solana/spl-token@0.4.15",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/spl-token/-/spl-token-0.4.15.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/solana-program/token-2022.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/solana-program/token-2022#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/solana-program/token-2022/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "dcba1fde6368bfc3554373da94859bd4982bfd367a95833efec7b1bf64cba9d84d155b61d8e7d6987ddded0b9c80c8d26e89248cd88d951afa23c15ddbaf6e6b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/spl-token-group@0.0.7",
+      "type": "library",
+      "name": "@solana/spl-token-group",
+      "version": "0.0.7",
+      "scope": "required",
+      "author": "Solana Labs Maintainers <maintainers@solanalabs.com>",
+      "description": "SPL Token Group Interface JS API",
+      "purl": "pkg:npm/%40solana/spl-token-group@0.0.7",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/spl-token-group/-/spl-token-group-0.0.7.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "57537f897ec2afb1f4b9acd6513dae936ed332a96a79da571d1aaa01b54eda0be62724f4134ba698c100550797674e59850ff1177f432d2741a7dd1779b584ba"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/spl-token-metadata@0.1.6",
+      "type": "library",
+      "name": "@solana/spl-token-metadata",
+      "version": "0.1.6",
+      "scope": "required",
+      "author": "Solana Labs Maintainers <maintainers@solanalabs.com>",
+      "description": "SPL Token Metadata Interface JS API",
+      "purl": "pkg:npm/%40solana/spl-token-metadata@0.1.6",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/spl-token-metadata/-/spl-token-metadata-0.1.6.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "eec32dd6bb26ff340e41c516965417f660f63ba2a1480b58d61151da17c5c20a9f156cd263d13d183bc554d61423517489029c9ba1e678f53d41b2915d310188"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bigint-buffer@1.1.5",
+      "type": "library",
+      "name": "bigint-buffer",
+      "version": "1.1.5",
+      "scope": "required",
+      "description": "bigint to buffer conversion with native support",
+      "purl": "pkg:npm/bigint-buffer@1.1.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bigint-buffer/-/bigint-buffer-1.1.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/no2chem/bigint-buffer.git"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/no2chem/bigint-buffer/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b6b7d8728e80a19fab2a12a7c40d21817d0701b54ffecf34f3f12e0d27b6243cd49c2a7fc40b258b7e4eaef93aed4ad311cc2ec59a9864399f036457260c55bc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bignumber.js@9.3.1",
+      "type": "library",
+      "name": "bignumber.js",
+      "version": "9.3.1",
+      "scope": "required",
+      "author": "Michael Mclaughlin",
+      "description": "A library for arbitrary-precision decimal and non-decimal arithmetic",
+      "purl": "pkg:npm/bignumber.js@9.3.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bignumber.js/-/bignumber.js-9.3.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/MikeMcl/bignumber.js.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2a8d2e5f5e682144bbc09dd16f7d05b3a4a455b2e63c100a7659bbabdf9a93d6db21e15fd0cc2e06c415eb3efe5fbebcfdc1ec7e0f96972b03589726b618ec8d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bindings@1.5.0",
+      "type": "library",
+      "name": "bindings",
+      "version": "1.5.0",
+      "scope": "required",
+      "author": "Nathan Rajlich <nathan@tootallnate.net> (http://tootallnate.net)",
+      "description": "Helper module for loading your native module's .node file",
+      "purl": "pkg:npm/bindings@1.5.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/TooTallNate/node-bindings.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/TooTallNate/node-bindings"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/TooTallNate/node-bindings/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a76abfb7f9a1bee3a3fd478b955eb9eba183fe0ba8c25af4847c42948d16f66ecc59890bd45d212e8fb401ec6cf4748f0ad4754974344c3dcc30aad765a8db89"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "commander@12.1.0",
+      "type": "library",
+      "name": "commander",
+      "version": "12.1.0",
+      "scope": "required",
+      "author": "TJ Holowaychuk <tj@vision-media.ca>",
+      "description": "the complete solution for node.js command-line programs",
+      "purl": "pkg:npm/commander@12.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/commander/-/commander-12.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/tj/commander.js.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "570f2a1caddb64cf72fcfd74bb75626fca3f0dd92f0363ad3ed66f0fcef540a8f2ef85a3d5648a1482cc3d13d27544b1e5114ad5aae527312d0383e41609dbb8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "fastestsmallesttextencoderdecoder@1.0.22",
+      "type": "library",
+      "name": "fastestsmallesttextencoderdecoder",
+      "version": "1.0.22",
+      "scope": "required",
+      "author": "Jack Giffin",
+      "description": "The fastest smallest Javascript polyfill for the encode of TextEncoder and decode of TextDecoder for UTF-8 only. Made by AnonyCo with ❤️ from 🐕s.",
+      "purl": "pkg:npm/fastestsmallesttextencoderdecoder@1.0.22",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fastestsmallesttextencoderdecoder/-/fastestsmallesttextencoderdecoder-1.0.22.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/anonyco/FastestSmallestTextEncoderDecoder.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/anonyco/FastestSmallestTextEncoderDecoder#quick-start"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/anonyco/FastestSmallestTextEncoderDecoder/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3dbf1de3c7bea08b98e0c68ceb809dece5b582de27c421eceff75d3cf67f21cdec83cc9518cecef700ef67bbace9271a52ea7333ea5f068970b5884dd48c4123"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "file-uri-to-path@1.0.0",
+      "type": "library",
+      "name": "file-uri-to-path",
+      "version": "1.0.0",
+      "scope": "required",
+      "author": "Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)",
+      "description": "Convert a file: URI to a file path",
+      "purl": "pkg:npm/file-uri-to-path@1.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/TooTallNate/file-uri-to-path.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/TooTallNate/file-uri-to-path"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/TooTallNate/file-uri-to-path/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d19b7eb372fb55fd5b8b0599dbd6804625582f1ee23069c4525f71df77db07f8f78d1f35bbf3b62dba8af819b508348d0ca56d27f623c18ed351de5291e2d02f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "qstamp-devnet-issuance@1.0.0",
+      "dependsOn": [
+        "@solana/spl-token@0.4.15"
+      ]
+    },
+    {
+      "ref": "@solana/buffer-layout-utils@0.3.0",
+      "dependsOn": [
+        "bigint-buffer@1.1.5",
+        "bignumber.js@9.3.1"
+      ]
+    },
+    {
+      "ref": "@solana/codecs@2.0.0-rc.1",
+      "dependsOn": [
+        "@solana/codecs-data-structures@2.0.0-rc.1",
+        "@solana/codecs-numbers@2.0.0-rc.1",
+        "@solana/codecs-core@2.0.0-rc.1",
+        "@solana/options@2.0.0-rc.1",
+        "@solana/codecs-strings@2.0.0-rc.1"
+      ]
+    },
+    {
+      "ref": "@solana/codecs-core@2.0.0-rc.1",
+      "dependsOn": [
+        "@solana/errors@2.0.0-rc.1"
+      ]
+    },
+    {
+      "ref": "@solana/codecs-data-structures@2.0.0-rc.1",
+      "dependsOn": [
+        "@solana/codecs-numbers@2.0.0-rc.1",
+        "@solana/errors@2.0.0-rc.1",
+        "@solana/codecs-core@2.0.0-rc.1"
+      ]
+    },
+    {
+      "ref": "@solana/codecs-numbers@2.0.0-rc.1",
+      "dependsOn": [
+        "@solana/codecs-core@2.0.0-rc.1",
+        "@solana/errors@2.0.0-rc.1"
+      ]
+    },
+    {
+      "ref": "@solana/codecs-strings@2.0.0-rc.1",
+      "dependsOn": [
+        "fastestsmallesttextencoderdecoder@1.0.22",
+        "@solana/codecs-core@2.0.0-rc.1",
+        "@solana/codecs-numbers@2.0.0-rc.1",
+        "@solana/errors@2.0.0-rc.1"
+      ]
+    },
+    {
+      "ref": "@solana/errors@2.0.0-rc.1",
+      "dependsOn": [
+        "commander@12.1.0"
+      ]
+    },
+    {
+      "ref": "@solana/options@2.0.0-rc.1",
+      "dependsOn": [
+        "@solana/codecs-core@2.0.0-rc.1",
+        "@solana/codecs-data-structures@2.0.0-rc.1",
+        "@solana/codecs-numbers@2.0.0-rc.1",
+        "@solana/errors@2.0.0-rc.1",
+        "@solana/codecs-strings@2.0.0-rc.1"
+      ]
+    },
+    {
+      "ref": "@solana/spl-token@0.4.15",
+      "dependsOn": [
+        "@solana/buffer-layout-utils@0.3.0",
+        "@solana/spl-token-group@0.0.7",
+        "@solana/spl-token-metadata@0.1.6"
+      ]
+    },
+    {
+      "ref": "@solana/spl-token-group@0.0.7",
+      "dependsOn": [
+        "@solana/codecs@2.0.0-rc.1"
+      ]
+    },
+    {
+      "ref": "@solana/spl-token-metadata@0.1.6",
+      "dependsOn": [
+        "@solana/codecs@2.0.0-rc.1"
+      ]
+    },
+    {
+      "ref": "bigint-buffer@1.1.5",
+      "dependsOn": [
+        "bindings@1.5.0"
+      ]
+    },
+    {
+      "ref": "bignumber.js@9.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "bindings@1.5.0",
+      "dependsOn": [
+        "file-uri-to-path@1.0.0"
+      ]
+    },
+    {
+      "ref": "commander@12.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "fastestsmallesttextencoderdecoder@1.0.22",
+      "dependsOn": []
+    },
+    {
+      "ref": "file-uri-to-path@1.0.0",
+      "dependsOn": []
+    }
+  ]
+}

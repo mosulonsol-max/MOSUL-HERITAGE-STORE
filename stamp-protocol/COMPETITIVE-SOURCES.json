@@ -1,0 +1,146 @@
+[
+  {
+    "id": "algorand",
+    "name": "Algorand",
+    "url": "https://specs.algorand.co/crypto/crypto-falcon",
+    "focus": "FALCON application integration, confirm source path if unavailable"
+  },
+  {
+    "id": "qrl",
+    "name": "QRL",
+    "url": "https://docs.theqrl.org/",
+    "focus": "Chain-level post-quantum signing reference"
+  },
+  {
+    "id": "solana-pay",
+    "name": "Solana Pay",
+    "url": "https://docs.solanapay.com/spec",
+    "focus": "Payment request links and reference validation"
+  },
+  {
+    "id": "chainlink",
+    "name": "Chainlink CCIP",
+    "url": "https://docs.chain.link/ccip",
+    "focus": "Cross-chain messaging and token transfer"
+  },
+  {
+    "id": "zcash",
+    "name": "Zcash",
+    "url": "https://zips.z.cash/",
+    "focus": "Shielded protocol specification and disclosure tradeoffs"
+  },
+  {
+    "id": "jupiter",
+    "name": "Jupiter",
+    "url": "https://developers.jup.ag/docs/swap",
+    "focus": "Swap quotes, routes and transaction building"
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "url": "https://docs.stripe.com/payments/stablecoin-payments",
+    "focus": "Stablecoin checkout and merchant settlement eligibility"
+  },
+  {
+    "id": "ripple",
+    "name": "Ripple",
+    "url": "https://docs.ripple.com/products/payments-direct-2",
+    "focus": "Enterprise cross-border payments integration"
+  },
+  {
+    "id": "stellar",
+    "name": "Stellar",
+    "url": "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md",
+    "focus": "Anchor interoperability and fiat interfaces, source validation pending if unavailable"
+  },
+  {
+    "id": "quantstamp",
+    "name": "Quantstamp",
+    "url": "https://www.quantstamp.com/",
+    "focus": "Independent security assurance services"
+  },
+  {
+    "id": "fetch",
+    "name": "Fetch.ai",
+    "url": "https://www.fetch.ai/docs",
+    "focus": "Agent tooling and runtime integration"
+  },
+  {
+    "id": "wormhole",
+    "name": "Wormhole",
+    "url": "https://wormhole.com/docs/",
+    "focus": "Cross-network messaging and verification"
+  },
+  {
+    "id": "layerzero",
+    "name": "LayerZero",
+    "url": "https://docs.layerzero.network/v2/get-started/overview",
+    "focus": "Cross-network messaging and verification configuration"
+  },
+  {
+    "id": "circle",
+    "name": "Circle CCTP",
+    "url": "https://developers.circle.com/cctp",
+    "focus": "Stablecoin transfer across supported chains"
+  },
+  {
+    "id": "fireblocks",
+    "name": "Fireblocks",
+    "url": "https://developers.fireblocks.com/",
+    "focus": "Custody and transaction orchestration interfaces"
+  },
+  {
+    "id": "openzeppelin",
+    "name": "OpenZeppelin",
+    "url": "https://docs.openzeppelin.com/contracts",
+    "focus": "Standard contract libraries and reviewed primitives"
+  },
+  {
+    "id": "oqs",
+    "name": "Open Quantum Safe",
+    "url": "https://openquantumsafe.org/",
+    "focus": "PQC implementation interoperability research"
+  },
+  {
+    "id": "near",
+    "name": "NEAR Intents",
+    "url": "https://docs.near-intents.org/",
+    "focus": "Intent-based solver selection and settlement"
+  },
+  {
+    "id": "starknet",
+    "name": "Starknet",
+    "url": "https://docs.starknet.io/",
+    "focus": "Validity proofs and on-chain account design"
+  },
+  {
+    "id": "visa",
+    "name": "Visa Direct",
+    "url": "https://developer.visa.com/docs/visa_direct",
+    "focus": "Payment and payout network"
+  },
+  {
+    "id": "mastercard",
+    "name": "Mastercard Cross-Border",
+    "url": "https://developer.mastercard.com/cross-border-services/documentation/",
+    "focus": "Cross-border payouts integration"
+  },
+  {
+    "id": "paypal",
+    "name": "PayPal Payouts",
+    "url": "https://developer.paypal.com/docs/payouts/standard/",
+    "focus": "Bulk payout initiation and tracking"
+  },
+  {
+    "id": "arc",
+    "name": "Circle Arc",
+    "url": "https://docs.arc.network/",
+    "focus": "Emerging stablecoin settlement infrastructure; deployment maturity requires separate evidence"
+  },
+  {
+    "id": "tempo",
+    "name": "Tempo",
+    "url": "https://docs.tempo.xyz/",
+    "focus": "Emerging payments infrastructure; deployment maturity requires separate evidence"
+  }
+]

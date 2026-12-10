@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-10T08:39:31.266Z",
+  "baseCommit": "35cb21727ace81465e73e8a547887a067ef38504",
+  "runtime": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "gate": "pass",
+  "tests": {
+    "total": 137,
+    "pass": 137,
+    "fail": 0,
+    "outputSha256": "808a87127523988d1377a399f234d94ea63da5e63a0b1b2cc82af1173a85e075",
+    "error": null
+  },
+  "quantum": {
+    "scope": "classical simulation only",
+    "fixtureVerified": true,
+    "outputSha256": "eaad664734e067be02451872a713535b22375fabd6ac94dd2ab7e44194cb293e"
+  },
+  "routing": {
+    "scope": "local routing policy on synthetic data",
+    "observations": 350,
+    "p95Ms": 0.0608,
+    "checks": [
+      {
+        "name": "exact net and fee",
+        "passed": true
+      },
+      {
+        "name": "minimum output below invoice and fee",
+        "passed": true
+      },
+      {
+        "name": "wrong destination",
+        "passed": true
+      },
+      {
+        "name": "expired locked quote",
+        "passed": true
+      },
+      {
+        "name": "over approved spending cap",
+        "passed": true
+      },
+      {
+        "name": "advisory outage and invalid alternative",
+        "passed": true
+      },
+      {
+        "name": "invalid advisory selection and insufficient quote",
+        "passed": true
+      }
+    ]
+  },
+  "sourceMonitoringEnabled": true,
+  "sources": [
+    {
+      "id": "algorand",
+      "status": "observed",
+      "prefixSha256": "e0bbdceb30c7018fe4a0cc7bf02df51176df49d61d2de717f024fe5dc7cc4448",
+      "bytes": 25221,
+      "observedAt": "2026-12-10T08:39:06.687Z"
+    },
+    {
+      "id": "qrl",
+      "status": "unchanged",
+      "prefixSha256": "94668073a45a67341f01acb88c64198ab6be148fa1798c410beb5d35328752fb",
+      "bytes": 30815,
+      "observedAt": "2026-12-10T08:39:06.701Z"
+    },
+    {
+      "id": "solana-pay",
+      "status": "unavailable",
+      "httpStatus": 503
+    },
+    {
+      "id": "chainlink",
+      "status": "unchanged",
+      "prefixSha256": "3309d289232d17f7ed1149cc51d0a63a66097db58aa999e49613115e839aac80",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:06.572Z"
+    },
+    {
+      "id": "zcash",
+      "status": "unchanged",
+      "prefixSha256": "5b76ea603e0ac1cf486957b43e0ec41004838cd605931c7954503751350ffeb2",
+      "bytes": 53243,
+      "observedAt": "2026-12-10T08:39:11.057Z"
+    },
+    {
+      "id": "jupiter",
+      "status": "unchanged",
+      "prefixSha256": "7e58555e551a2144b72affe1445523f51d0e3dc57aeaea7bd4641d056ba3209f",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:10.004Z"
+    },
+    {
+      "id": "stripe",
+      "status": "changed",
+      "prefixSha256": "8c389198b7b1899395e8afc10c4f9422c49d4d475733fa452686f4dbc52b5255",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:10.975Z"
+    },
+    {
+      "id": "ripple",
+      "status": "unchanged",
+      "prefixSha256": "cb4d3ac85ee6058436f63b35372f4b6fab01bb167568f2a537494267a4624900",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:10.146Z"
+    },
+    {
+      "id": "stellar",
+      "status": "observed",
+      "prefixSha256": "25d0a92c7d3eb80ae62cb4fa8fad8b9ac94188f96ed6e97bd69ab7549dc2d859",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:15.478Z"
+    },
+    {
+      "id": "quantstamp",
+      "status": "unchanged",
+      "prefixSha256": "00a044e08f10c2e0199c5fb8b48a43456f54e3ab5f89d934653dafaccd4ad185",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:14.637Z"
+    },
+    {
+      "id": "fetch",
+      "status": "unchanged",
+      "prefixSha256": "80517e0bd8b63fb6e9d852b9fb55d9ccb5b97cafdecc4bdd68a3de064537fa22",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:18.533Z"
+    },
+    {
+      "id": "wormhole",
+      "status": "unchanged",
+      "prefixSha256": "78fb381317098871f8d19a3004eb2e8d29a4775c3b7c734f0ab9c30229feb1f5",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:14.463Z"
+    },
+    {
+      "id": "layerzero",
+      "status": "unchanged",
+      "prefixSha256": "230eec9cfcb3d9a36f70beb7772b7b24290564dff80dae352db864b1670fba9e",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:23.123Z"
+    },
+    {
+      "id": "circle",
+      "status": "unchanged",
+      "prefixSha256": "c97db3a88c14270102a7964eb33d0f1c865101455ba30f6a1a4f74c8aa1c1e1c",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:22.239Z"
+    },
+    {
+      "id": "fireblocks",
+      "status": "unchanged",
+      "prefixSha256": "11877bb7f7687bf54a8428403410e7b8704dfc58ef1ca99cf23e681fa5181bb6",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:22.446Z"
+    },
+    {
+      "id": "openzeppelin",
+      "status": "changed",
+      "prefixSha256": "e383b905b7afd324a2841137a4644f6a4e64d8fa41b0c5308508f0abebf20c68",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:22.659Z"
+    },
+    {
+      "id": "oqs",
+      "status": "unchanged",
+      "prefixSha256": "d695117873bd13cdb3aefd3a3d3f362ebffaf8a4a3e2f3722fb633dd6a249104",
+      "bytes": 22298,
+      "observedAt": "2026-12-10T08:39:27.072Z"
+    },
+    {
+      "id": "near",
+      "status": "unchanged",
+      "prefixSha256": "76cfc2ae94e90f16ba439514d9655e4caac8be64c087e8c24acbb6671d10564c",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:26.128Z"
+    },
+    {
+      "id": "starknet",
+      "status": "unchanged",
+      "prefixSha256": "a6bd67c5addf50155339370b74b6413698643a0036f41edd5ea841c8c7084039",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:26.423Z"
+    },
+    {
+      "id": "visa",
+      "status": "changed",
+      "prefixSha256": "238e022ab69dd9abda325696f9a7ee7b40a8206055134e43f63725d31ca634b6",
+      "bytes": 65536,
+      "observedAt": "2026-12-10T08:39:27.174Z"
+    },
+    {
+      "id": "mastercard",
+      "status": "unchanged",
+      "prefixSha256": "cbc0092e94572ec07e0ab95662efe79b40350f4db440034817738034684e78f1",
+      "bytes": 3554,
+      "observedAt": "2026-12-10T08:39:31.250Z"
+    },
+    {
+      "id": "paypal",
+      "status": "unavailable"
+    },
+    {
+      "id": "arc",
+      "status": "unavailable"
+    },
+    {
+      "id": "tempo",
+      "status": "unavailable"
+    }
+  ],
+  "priorities": [
+    "Review changed source documents before updating capability claims",
+    "Recheck unavailable public sources",
+    "Acquire comparable peer execution evidence before ranking performance"
+  ],
+  "superiorityClaims": []
+}

@@ -7,13 +7,13 @@ export async function choosePaymentRoute({ invoice, quotes, suggest, clock = Dat
   if (![invoice.net, invoice.fee, invoice.maxInput].every(validAmount) ||
       BigInt(invoice.net) === 0n || BigInt(invoice.maxInput) === 0n ||
       typeof invoice.destination !== 'string' || typeof invoice.outputMint !== 'string') throw Error('Invalid invoice terms');
-  const candidates = quotes.filter(quote=> [quote.input,quote.minOutput,quote.net,quote.fee].every(validAmount) &&
+  const candidates = quotes.filter(quote=> quote && [quote.input,quote.minOutput,quote.net,quote.fee].every(validAmount) &&
     BigInt(quote.input) > 0n && BigInt(quote.input) <= BigInt(invoice.maxInput) &&
     BigInt(quote.minOutput) >= BigInt(invoice.net)+BigInt(invoice.fee) &&
     quote.net === invoice.net && quote.fee === invoice.fee &&
     quote.outputMint === invoice.outputMint && quote.destination === invoice.destination &&
-    typeof quote.id === 'string' && Number.isSafeInteger(quote.expires) && quote.expires > clock());
-  let selected;
+    typeof quote.id === 'string' && Number.isSafeInteger(quote.expires) && quote.expires > clock()).map(quote=>({ ...quote }));
+  let selectedId;
   if (suggest && candidates.length > 0) {
     const controller=new AbortController();
     let timer;
@@ -24,15 +24,19 @@ export async function choosePaymentRoute({ invoice, quotes, suggest, clock = Dat
       const selection = await Promise.race([
         deadline, Promise.resolve().then(()=>suggest(candidates.map(({id,input})=>({id,input})),controller.signal)),
       ]);
-      selected=candidates.find(q=>q.id===selection && q.expires>clock());
+      selectedId = selection;
     } catch {
       // An advisory provider cannot block the classical routing decision.
     } finally {
       clearTimeout(timer);
     }
   }
-  if (selected) return { mode:'advisory', quote:selected };
-  const valid=candidates.filter(quote=>quote.expires>clock());
+  const now = clock();
+  const valid=candidates.filter(quote=>quote.expires>now);
   valid.sort((left,right)=>BigInt(left.input)<BigInt(right.input)?-1:BigInt(left.input)>BigInt(right.input)?1:0);
-  return valid[0]?{mode:'classical',quote:valid[0]}:{mode:'unavailable'};
+  const best = valid[0];
+  if (!best) return { mode:'unavailable' };
+  const matches = typeof selectedId === 'string' ? valid.filter(quote=>quote.id===selectedId) : [];
+  if (matches.length === 1 && matches[0].input === best.input) return { mode:'advisory', quote:matches[0] };
+  return { mode:'classical',quote:best };
 }

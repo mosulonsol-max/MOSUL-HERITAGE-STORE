@@ -1,0 +1,16 @@
+# Master acceptance matrix
+
+| Gate | Evidence | Status |
+|---|---|---|
+| Scope and isolation | Branch stamp-protocol-development; changes under stamp-protocol | Verified for this change |
+| Competitive coverage | 22 named comparators + two emerging infrastructure leads in primary-source registry | Initial reconnaissance; no fair peer execution comparison |
+| Competitive lab | Executable monitor, fail-closed tests, route workload, optional supervised watch | Single-run evaluated; no always-on deployment claimed |
+| Payment | Finalized same-token transfers, refund, checkout; deterministic route gate | Sandbox only; cross-asset, cross-chain payout and banking open |
+| Quantum | Selected ACVP vectors, hybrid local tests and classical-only optimization benchmark | Hardware, side-channel and production key review open |
+| AI | Synthetic advisory evaluation and rollback | Real-data measurement and autonomous operation open |
+| Vault, Factory, Market, Identity, Shield, API, Governance | Existing sandbox regression suite | Production interoperability and independent assurance open |
+| Privacy and Bridge | Privacy pending; bridge supports evidence only | ZK/privacy and actual cross-network settlement open |
+| Supply chain | Root and separate tooling inventories | Isolated legacy tooling advisories open |
+| Existing security cases | Versioned registry and test links | Complete historical 100-case mapping unavailable in checked-out register |
+| Commercial, IP and regulatory | Pilot and Mainnet review documents | Demand, trademark clearance, legal review and independent audit open |
+| Mainnet | No production keys or funds | Owner gate and prerequisite evidence open |

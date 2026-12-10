@@ -1,0 +1,16 @@
+# Open industry and integration questions
+
+These are testable gaps for QSTAMP's target merchant workflow, with no claim
+that every competitor lacks a solution. An existing vendor feature may solve
+a portion of each workflow under different assumptions.
+
+| ID | Problem and impact | Current approaches and scope limit | QSTAMP hypothesis and falsification |
+|---|---|---|---|
+| GAP-01 | Payment finalized just before cancel, inventory reallocation or outage; buyer funds and fulfillment disagree | Payment references and transaction evidence identify the transfer; merchant systems own delivery and cancellations. [Solana Pay](https://solana.com/developers/docs/payments) | Durable intent, inventory release, explicit late-payment review. Replay finality, cancel, restart and fulfillment permutations; reject duplicate effects. |
+| GAP-02 | Volatile quote and fee leave the merchant short | Swap engines return route and bounds. [Jupiter](https://developers.jup.ag/docs/swap) | Bind expected net, fee, input cap and destination; require live evidence of all legs in an approved swap. Same-token atomic transfers already demonstrated, two-asset flow open. |
+| GAP-03 | Duplicate cross-chain proof or destination expiry after origin finality | Bridge and stablecoin protocols have their own finality and retry models. [CCIP](https://docs.chain.link/ccip), [CCTP](https://developers.circle.com/cctp) | Prove compensation, conservation and exactly-once posting in joint failure tests; chain evidence alone cannot credit a balance. |
+| GAP-04 | Merchant payout rejected after buyer is debited | Providers offer distinct settlement, eligibility and reversal flows. [Stripe](https://docs.stripe.com/payments/stablecoin-payments), [PayPal](https://developer.paypal.com/docs/payouts/overview) | Preserve separate currency ledgers and provider IDs; require contracted sandbox retries, delays and reversal evidence. |
+| GAP-05 | Advisory route increases customer cost or is unavailable mid-quote | Routing providers and classical policy offer different tradeoffs. [Jupiter](https://developers.jup.ag/docs/swap), [NEAR Intents](https://docs.near-intents.org/) | Accept advisory output only when valid and no more expensive than the current classical candidate. Run a paired benchmark and measure fallbacks. |
+| GAP-06 | Retention and recovery expose payment records or lock out merchant | PQC libraries and custody vendors address different layers. [OQS](https://openquantumsafe.org/), [Fireblocks](https://developers.fireblocks.com/) | Test hybrid retention, restore, revocation and downgrade with production-equivalent keys. Verify disclosure and retention limits with counsel. |
+| GAP-07 | Published model accuracy fails on actual merchant or adversarial data | Agent frameworks support integration; deployment data and evaluation are use-case specific. [Fetch.ai](https://www.fetch.ai/docs) | Obtain permissioned time-split labels, measure false releases, false declines, drift and latency. Preserve transaction authority outside the model. |
+| GAP-08 | Exact coverage of rare compounded failures is unknown | Vendor documentation describes individual primitives. | Inject storage loss, ambiguous finality and stale quotes simultaneously. Publish replay seeds, missed scenarios and known bounds. |

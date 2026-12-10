@@ -20,3 +20,12 @@ swaps, hardware execution, or merchant demand.
 | Bank payout denied or returned | None in this release | Provider sandbox with payout initiation, late webhook, bank rejection, reversal, and fee reconciliation |
 | Quantum result invalid, late or missing | Hybrid crypto boundary and simulation suites exist | Integrated router with fault injection and fallback; real quantum processor and identical classical benchmark |
 | Merchant adoption and willingness to pay | Pilot criteria documented | Actual independent merchants and approved contact |
+
+### Advisory routing regression
+
+On identical net, fee and destination terms, the quote selector uses the
+cheapest still-valid classical input as its cost ceiling for advice. It
+rejects ambiguous provider IDs and snapshots approved fields before
+requesting advice. Verified in test/checkout-release.test.mjs and the
+competitive lab. This selection policy does not submit swaps or produce
+a bank payout.

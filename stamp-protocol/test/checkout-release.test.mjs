@@ -153,3 +153,23 @@ test('a refund request blocks first fulfillment but preserves an existing receip
     }
   } finally { j.close(); }
 });
+
+test('routing advice cannot select a more expensive route or mutate the approved quote', async ()=>{
+  const invoice={net:'50',fee:'2',maxInput:'100',outputMint:'mint',destination:'merchant'};
+  const cheaper={id:'cheap',net:'50',fee:'2',input:'80',minOutput:'52',outputMint:'mint',destination:'merchant',expires:200};
+  const costly={...cheaper,id:'costly',input:'90'};
+  const result=await choosePaymentRoute({ invoice, quotes:[cheaper,costly,null],clock:()=>100,
+    suggest:()=>{ cheaper.destination='changed'; return 'costly'; }});
+  assert.equal(result.mode,'classical');
+  assert.equal(result.quote.input,'80');
+  assert.equal(result.quote.destination,'merchant');
+});
+
+test('advisory selection rejects ambiguous identifiers', async ()=>{
+  const invoice={net:'50',fee:'2',maxInput:'100',outputMint:'mint',destination:'merchant'};
+  const quote={id:'duplicate',net:'50',fee:'2',input:'80',minOutput:'52',outputMint:'mint',destination:'merchant',expires:200};
+  const result=await choosePaymentRoute({invoice,quotes:[quote,{...quote,input:'90'}],clock:()=>100,
+    suggest:()=> 'duplicate'});
+  assert.equal(result.mode,'classical');
+  assert.equal(result.quote.input,'80');
+});
