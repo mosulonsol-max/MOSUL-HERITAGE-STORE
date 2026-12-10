@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { supplyCapRaw } from './supply.mjs';
+import { openDevnetRefunds } from './devnet-refunds.mjs';
+import { openCheckoutOrders } from './checkout-orders.mjs';
 import { CommandError } from './finance.mjs';
 
 const slotGenesis = 'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG';
@@ -51,7 +53,16 @@ export function openDevnetInvoices({ path, mint, destination, rpc, clock = Date.
     WHERE reference = ? AND owner = ? AND tx_signature IS NULL RETURNING *`);
   const view = ({ owner, tx_signature, ...row }) => ({ ...row, signature: tx_signature,
     state: tx_signature ? 'settled' : Math.floor(clock() / 1000) > row.expires ? 'expired' : 'awaiting-transfer' });
+  async function readFinalized(txSignature) {
+    if (await rpc('getGenesisHash') !== slotGenesis) throw Error('Unexpected invoice network');
+    const tx = await rpc('getTransaction', [txSignature, {
+      encoding: 'jsonParsed', commitment: 'finalized', maxSupportedTransactionVersion: 1,
+    }]);
+    return tx?.transaction?.signatures?.[0] === txSignature ? tx : null;
+  }
   return {
+    refunds: openDevnetRefunds(db, clock, readFinalized, verifyInvoicePayment),
+    checkout: openCheckoutOrders(db, clock),
     create(owner, { payer, amount } = {}) {
       if (typeof payer !== 'string' || !address.test(payer) || typeof amount !== 'string' ||
           !/^[1-9]\d{0,12}$/.test(amount) || BigInt(amount) > supplyCapRaw(6)) {
@@ -70,11 +81,8 @@ export function openDevnetInvoices({ path, mint, destination, rpc, clock = Date.
       if (!invoice) throw new CommandError('Invoice not found');
       if (invoice.tx_signature === txSignature) return view(invoice);
       if (invoice.tx_signature) throw new CommandError('Invoice already settled');
-      if (await rpc('getGenesisHash') !== slotGenesis) throw Error('Unexpected invoice network');
-      const tx = await rpc('getTransaction', [txSignature, {
-        encoding: 'jsonParsed', commitment: 'finalized', maxSupportedTransactionVersion: 1,
-      }]);
-      if (tx?.transaction?.signatures?.[0] !== txSignature || !verifyInvoicePayment(invoice, tx)) {
+      const tx = await readFinalized(txSignature);
+      if (!verifyInvoicePayment(invoice, tx)) {
         throw new CommandError('No matching finalized Devnet payment');
       }
       const changed = settle.get(txSignature, reference, owner);

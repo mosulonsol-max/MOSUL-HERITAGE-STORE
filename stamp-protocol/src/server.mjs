@@ -152,6 +152,12 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
       if (req.method === 'GET' && route === '/api/mint') {
         return respond(res, 200, await readMint());
       }
+      if (req.method === 'POST' && route === '/api/devnet-checkout/resume') {
+        if (!devnetInvoices) return respond(res, 503, { error: 'Devnet invoices are not configured' });
+        const checkoutCommand = await readCommand(req);
+        if (checkoutCommand.type === 'dispute' && shield.held()) return respond(res, 503, { error: 'Sandbox commands paused' });
+        return respond(res, 200, devnetInvoices.checkout.buyer(checkoutCommand));
+      }
       const isSnapshot = req.method === 'GET' && route === '/api/ledger';
       const isCommand = req.method === 'POST' && route === '/api/commands';
       const isFactory = route === '/api/factory' && ['GET', 'POST'].includes(req.method);
@@ -160,7 +166,8 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
       const isBridge = route === '/api/bridge' && ['GET', 'POST'].includes(req.method);
       const isRisk = route === '/api/risk' && ['GET', 'POST'].includes(req.method);
       const isDevnetInvoice = route === '/api/devnet-invoices' && ['GET','POST'].includes(req.method);
-      if (!isDevnetInvoice && !isSnapshot && !isCommand && !isFactory && !isGovernance && !isShield && !isBridge && !isRisk) {
+      const isCheckout = route === '/api/devnet-checkout' && ['GET', 'POST'].includes(req.method);
+      if (!isCheckout && !isDevnetInvoice && !isSnapshot && !isCommand && !isFactory && !isGovernance && !isShield && !isBridge && !isRisk) {
         return respond(res, 404, { error: 'Route not found' });
       }
       const bearer = /^Bearer ([a-zA-Z0-9_-]{32,128})$/.exec(req.headers.authorization ?? '');
@@ -195,12 +202,20 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
       if (command && shield.held()) {
         return respond(res, 503, { error: 'Sandbox commands paused by incident hold' });
       }
+      if (isCheckout) {
+        if (!devnetInvoices) return respond(res, 503, { error: 'Devnet invoices are not configured' });
+        if (identity.role !== 'issuer') return respond(res, 403, { error: 'Issuer access required' });
+        return respond(res, 200, devnetInvoices.checkout.merchant(identity.id, command));
+      }
       if (isDevnetInvoice) {
         if (!devnetInvoices) return respond(res, 503, { error: 'Devnet invoices are not configured' });
         if (identity.role !== 'issuer') return respond(res, 403, { error: 'Issuer access required' });
         if (!command) return respond(res, 200, { invoices: devnetInvoices.list(identity.id) });
         if (command.type === 'create') return respond(res, 201, devnetInvoices.create(identity.id, command));
         if (command.type === 'verify') return respond(res, 200, await devnetInvoices.verify(identity.id, command));
+        if (['request-refund', 'verify-refund', 'list-refunds'].includes(command.type)) {
+          return respond(res, 200, await devnetInvoices.refunds(identity.id, command));
+        }
         throw new CommandError('Unknown Devnet invoice command');
       }
       if (isBridge) {

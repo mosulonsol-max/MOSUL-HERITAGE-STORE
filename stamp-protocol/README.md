@@ -219,3 +219,40 @@ instruction. Submit `{"type":"verify","reference":"REFERENCE","signature":"SIGNA
 to verify and record a finalized payment. The matching GET lists the
 issuer's latest invoices. Supply `QSTAMP_DB` for restart durability.
 See [release and pilot criteria](LAUNCH-READINESS.md).
+
+### Devnet checkout, fulfillment and refunds
+
+The issuer can set available stock and reserve one unit against an existing
+unpaid invoice at `POST /api/devnet-checkout`. Reservation takes
+`{type:"reserve",reference,sku,buyerKey}`. Generate the optional buyer
+handoff out of band using 32 random bytes encoded as base64url. The relay
+uses the supplied secret as a capability and stores only its digest.
+A second device can call `POST /api/devnet-checkout/resume` with
+`{type:"resume",reference,buyerKey}` to recover the payment state without
+a merchant bearer token. Keep the capability out of URLs and public logs.
+
+An issuer can cancel an unpaid reservation, inspect an order, record a
+fulfillment reference, or resolve a dispute. Fulfillment recording
+requires a verified payment and returns the original result on repeat.
+If verified payment follows cancellation, review the funds as a separate
+case. A buyer holding the capability can open a dispute after payment.
+The ledger records fulfillment references and does not send products.
+
+Use `request-refund` on the Devnet invoice API with invoice reference,
+unique requestId, raw amount and buyer token-account destination. The
+merchant signs a separate refund transfer using the returned reference
+as the memo. Use `verify-refund` with the refund reference and signature
+to confirm a finalized return from the original merchant token account
+to a token account owned by the original payer. The summed requested
+refunds cannot exceed the invoice, and each proof is single-use.
+The hosted service never signs a refund on a merchant's behalf.
+
+Restore verification on a copy of the last verified SQLite backup:
+submit the original transaction signatures again and reconcile
+outstanding delivery and refund actions separately. Free Render hosting
+is ephemeral. Production persistence and an authenticated payment event
+feed are separate deployment dependencies.
+
+`src/payment-route-policy.mjs` is an isolated acceptance component for
+quote bounds and advisory selection fallback. It does not execute a
+swap, sign a payment, obtain a bank quote, or call a quantum processor.

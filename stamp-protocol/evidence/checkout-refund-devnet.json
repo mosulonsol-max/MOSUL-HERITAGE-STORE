@@ -1,0 +1,12 @@
+{
+  "network": "devnet",
+  "paymentSignature": "458hDXAE2QWoep7Y6RYeuJ6pif8UTTDgvBZLdfzDfmf2m8HRtwVPSAiigaQCwCWv54KKzVo2tPhNeWidLXWQuU7t",
+  "refundSignature": "nWcVt455cqqbAfeaxzsxxoPpEMzVP89Hq1ezfHiZXudVJZBfTtvxRrSaSMjtAMwwA8Yyib2uJDfPmR2y3v76egr",
+  "paymentRaw": "1000000",
+  "refundRaw": "250000",
+  "checkoutResumed": true,
+  "merchantDeliveryRecord": true,
+  "disputeRecorded": true,
+  "reopened": true,
+  "checkedAt": "2026-12-10T08:12:31.532Z"
+}
