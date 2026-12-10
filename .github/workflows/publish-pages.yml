@@ -8,6 +8,7 @@ on:
       - 'collections.json'
       - 'provenance.html'
       - 'checkout.html'
+      - 'sitemap.xml'
       - 'heritage-direct-checkout.js'
       - 'wallet-proof.html'
       - 'heritage-wallet-proof.html'
@@ -40,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/docs _site/generated _site/auction-product
-          cp index.html catalog.html collections.json provenance.html checkout.html heritage-direct-checkout.js wallet-proof.html wallet-proof.js wallet-proof.css heritage-wallet-proof.html heritage-wallet-proof.js heritage-seller-direct.html heritage-seller-direct.js _site/
+          cp sitemap.xml index.html catalog.html collections.json provenance.html checkout.html heritage-direct-checkout.js wallet-proof.html wallet-proof.js wallet-proof.css heritage-wallet-proof.html heritage-wallet-proof.js heritage-seller-direct.html heritage-seller-direct.js _site/
           cp docs/WHITEPAPER.md docs/TOKEN-VERIFICATION.md docs/SALE-TERMS.md _site/docs/
           if git ls-remote --exit-code origin refs/heads/artwork-data >/dev/null 2>&1; then
             git fetch --depth=1 origin artwork-data
