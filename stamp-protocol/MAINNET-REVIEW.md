@@ -67,3 +67,18 @@ Sources:
 
 Issuance and opening a liquidity pool are separate actions. A starting price
 target is neither a guaranteed price nor a source of liquidity.
+
+### Name-search finding
+
+Quantova publicly uses the exact name **Qstamp** for post-quantum integrity
+software and claims trademark rights in its legal notice. That notice is
+an ownership claim, not proof of registration or a determination about
+the intended markets. The Canadian Intellectual Property Office register
+also shows **QUANTSTAMP**, registration No. 1869572, for related blockchain
+audit and security services. Send both findings to the trademark reviewer
+before authorizing public token metadata, paid promotion, or an offering
+under the name. Consider alternate branding only after the owner reviews
+the clearance findings.
+
+- [Quantova Qstamp legal notice](https://qstamp.org/legal)
+- [Canadian trademark file 1869572](https://ised-isde.canada.ca/cipo/trademark-search/1869572)
