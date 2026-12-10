@@ -44,3 +44,8 @@ gate still requires three independently observed successful cycles.
 `OPS-CHECKOUT` remains PARTIALLY_VERIFIED. AQIC verified and ran the
 archive-restored checkout with no local Git cache and an empty npm cache.
 Per-file API availability and scheduled production-like recovery remain distinct gates.
+
+The competitive monitor reports source coverage separately from software
+acceptance. Bounded transport fallback and URL-scoped marker comparison
+are under regression tests. Historical content reconstruction and complete
+coverage every cycle remain open.

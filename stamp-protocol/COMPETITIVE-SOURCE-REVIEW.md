@@ -8,3 +8,18 @@ unclassified. No new capability, issue or development target is inferred
 from the five hashes.
 
 [Observed source evidence](evidence/pinned-checkout-direct-lab.json)
+
+## Source availability and comparison
+
+The source monitor tries two permitted HTTPS transports and then configured
+official alternatives. It rejects redirects, common challenge pages and
+non-document responses. All transfers have bounded size and time. An alternative
+is tracked under its own URL. A retrieval timestamp is separate from the
+optional upstream Last-Modified header and does not establish publication time.
+
+Each report has a software gate and a separate coverage result. Source text
+is treated as inert data. For selected topics, reports retain the presence of
+configured terms and same-URL differences for triage, together with the
+digest and retrieval metadata. Keyword or hash changes are review signals;
+a technical claim still needs supporting text and independent confirmation.
+This implementation does not retain complete third-party documents.

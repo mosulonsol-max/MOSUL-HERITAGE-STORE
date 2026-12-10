@@ -4,6 +4,7 @@ import { readFile, writeFile, readdir, rename } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
+import { observeSource, sourceCoverage } from '../src/competitive-source-monitor.mjs';
 import { choosePaymentRoute } from '../src/payment-route-policy.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -46,31 +47,6 @@ async function exerciseRouting() {
     p95Ms: Number(samples[Math.ceil(0.95 * samples.length) - 1].toFixed(4)), checks };
 }
 
-async function observe(source, previous) {
-  try {
-    const response = await fetch(source.url, { signal: AbortSignal.timeout(8500), redirect: 'error',
-      headers: { accept: 'text/html,application/json;q=0.9,*/*;q=0.1' } });
-    if (!response.ok || !response.body) return { id: source.id, status: 'unavailable', url: source.url, httpStatus: response.status };
-    const reader = response.body.getReader();
-    const chunks = [];
-    let remaining = 65_536;
-    try {
-      while (remaining > 0) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        const piece = value.subarray(0, remaining);
-        chunks.push(piece);
-        remaining -= piece.length;
-      }
-    } finally { await reader.cancel().catch(() => {}); }
-    const prefixSha256 = digest(Buffer.concat(chunks));
-    return { id: source.id, url: source.url, status: previous ? (previous === prefixSha256 ? 'unchanged' : 'changed') : 'observed',
-      prefixSha256, bytes: 65_536 - remaining, observedAt: new Date().toISOString() };
-  } catch {
-    return { id: source.id, status: 'unavailable', url: source.url };
-  }
-}
-
 async function cycle({ sources, output }) {
   const testFiles = (await readdir(new URL('../test/', import.meta.url))).filter(name => name.endsWith('.test.mjs')).sort();
   const tests = run(['--test', ...testFiles.map(name => 'test/' + name)]);
@@ -89,11 +65,11 @@ async function cycle({ sources, output }) {
   }
   const previous = new Map([...published.sources, ...(prior.sources ?? [])]
     .filter(source => source.prefixSha256 && source.url)
-    .map(source => [source.url, source.prefixSha256]));
+    .map(source => [source.url, source]));
   const observations = [];
   if (sources) {
-    for (let i=0;i<config.length;i+=4) {
-      observations.push(...await Promise.all(config.slice(i,i+4).map(item=>observe(item,previous.get(item.url)))));
+    for (let i = 0; i < config.length; i += 8) {
+      observations.push(...await Promise.all(config.slice(i, i + 8).map(item => observeSource(item, previous))));
     }
   }
   const readCounter = key => Number(tests.output.match(new RegExp('^ℹ '+key+' (\\d+)$','m'))?.[1] ?? 0);
@@ -113,7 +89,7 @@ async function cycle({ sources, output }) {
     quantum: {scope:'classical simulation only', fixtureVerified:probePassed('quantum-simulation')},
     autonomousRecovery: { passed: probePassed('recovery') },
     aqic: { passed: aqic.passed, outputSha256: digest(aqic.output), error: aqic.error, diagnostic },
-    routing, sourceMonitoringEnabled:sources, sources:observations, priorities, superiorityClaims:[] };
+    routing, sourceMonitoringEnabled:sources, sourceCoverage: sourceCoverage(sources, observations), sources:observations, priorities, superiorityClaims:[] };
   if (output) {
     const temporary = output+'.'+process.pid+'.tmp';
     await writeFile(temporary, JSON.stringify(result,null,2)+'\n', {mode:0o600,flag:'wx'});

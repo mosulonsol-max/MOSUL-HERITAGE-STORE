@@ -15,7 +15,10 @@
     "id": "solana-pay",
     "name": "Solana Pay",
     "url": "https://raw.githubusercontent.com/solana-foundation/solana-com/main/apps/docs/content/docs/en/tools/solana-pay/index.mdx",
-    "focus": "Payment request links and reference validation"
+    "focus": "Payment request links and reference validation",
+    "alternatives": [
+      "https://solana.com/developers/docs/tools/solana-pay"
+    ]
   },
   {
     "id": "chainlink",
@@ -39,7 +42,15 @@
     "id": "stripe",
     "name": "Stripe",
     "url": "https://docs.stripe.com/payments/stablecoin-payments",
-    "focus": "Stablecoin checkout and merchant settlement eligibility"
+    "focus": "Stablecoin checkout and merchant settlement eligibility",
+    "alternatives": [
+      "https://docs.stripe.com/payments/stablecoin-payments.md"
+    ],
+    "markers": [
+      "stablecoin",
+      "settlement",
+      "refund"
+    ]
   },
   {
     "id": "ripple",
@@ -51,7 +62,15 @@
     "id": "stellar",
     "name": "Stellar",
     "url": "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md",
-    "focus": "Anchor interoperability and fiat interfaces, source validation pending if unavailable"
+    "focus": "Anchor interoperability and fiat interfaces, source validation pending if unavailable",
+    "alternatives": [
+      "https://raw.githubusercontent.com/stellar/stellar-protocol/master/ecosystem/sep-0024.md"
+    ],
+    "markers": [
+      "interactive",
+      "kyc",
+      "withdraw"
+    ]
   },
   {
     "id": "quantstamp",
@@ -63,7 +82,14 @@
     "id": "fetch",
     "name": "Fetch.ai",
     "url": "https://www.fetch.ai/docs",
-    "focus": "Agent tooling and runtime integration"
+    "focus": "Agent tooling and runtime integration",
+    "alternatives": [
+      "https://raw.githubusercontent.com/fetchai/uAgents/main/README.md"
+    ],
+    "markers": [
+      "uAgents",
+      "agentverse"
+    ]
   },
   {
     "id": "wormhole",
@@ -81,7 +107,10 @@
     "id": "circle",
     "name": "Circle CCTP",
     "url": "https://developers.circle.com/cctp",
-    "focus": "Stablecoin transfer across supported chains"
+    "focus": "Stablecoin transfer across supported chains",
+    "alternatives": [
+      "https://developers.circle.com/cctp/index.md"
+    ]
   },
   {
     "id": "fireblocks",
@@ -93,7 +122,15 @@
     "id": "openzeppelin",
     "name": "OpenZeppelin",
     "url": "https://docs.openzeppelin.com/contracts",
-    "focus": "Standard contract libraries and reviewed primitives"
+    "focus": "Standard contract libraries and reviewed primitives",
+    "alternatives": [
+      "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/master/README.md"
+    ],
+    "markers": [
+      "access control",
+      "upgrade",
+      "security"
+    ]
   },
   {
     "id": "oqs",
@@ -117,7 +154,15 @@
     "id": "visa",
     "name": "Visa Direct",
     "url": "https://developer.visa.com/docs/visa_direct",
-    "focus": "Payment and payout network"
+    "focus": "Payment and payout network",
+    "alternatives": [
+      "https://developer.visa.com/capabilities/visa_direct"
+    ],
+    "markers": [
+      "visa direct",
+      "payout",
+      "sandbox"
+    ]
   },
   {
     "id": "mastercard",
