@@ -9,6 +9,8 @@ const probes = [
   ['crash', 'scripts/crash-recovery.mjs', []],
   ['quantum-simulation', 'scripts/quantum-benchmark.mjs', ['--verify']],
   ['risk-lifecycle', '--test', ['test/risk.test.mjs']],
+  ['arithmetic-repair', 'scripts/aqic-repair-check.mjs', []],
+  ['ising-scale', 'scripts/aqic-ising-scale.mjs', []],
 ];
 
 function runProbe(index) {
@@ -23,7 +25,7 @@ function runProbe(index) {
 const monitored = probes.map((_, index) => runProbe(index));
 const countFailed = monitored.filter(result => !result.passed).length;
 // Cost and utility use declared ordinal units, not latency, dollars or probabilities.
-const model = { gain: monitored.map(result => result.passed ? 3 : 9), cost: [2, 2, 3, 3],
+const model = { gain: monitored.map(result => result.passed ? 3 : 9), cost: [2, 2, 3, 3, 3, 2],
   risks: [[0, 1, 1]], pick: 2, budget: 5 };
 const selection = planFollowups(model);
 const followups = selection.decision?.map(runProbe) ?? [];

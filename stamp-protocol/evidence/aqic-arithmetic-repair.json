@@ -1,0 +1,198 @@
+{
+  "observedAt": "2026-12-10T09:59:07.473Z",
+  "node": "v24.22.3",
+  "scope": "isolated arithmetic synthesis, no production promotion",
+  "training": {
+    "name": "initial headroom arithmetic",
+    "original": "export function metric(a, b) { return (1 * a) + (1 * b); }\n",
+    "observed": [
+      [
+        4,
+        4,
+        0
+      ]
+    ],
+    "holdoutCount": 3,
+    "status": "accepted-in-sandbox",
+    "mismatches": 1,
+    "originalSha256": "8511411b2ef7e322bf5093e97356a09842c05c99c7bcd3e67adfdce93fafac66",
+    "attempts": [
+      {
+        "coefficients": [
+          -1,
+          1
+        ],
+        "candidateSha256": "3529377aa6b376c462046fa9001f9a1f730b327854b614f6b68e659205c19a89",
+        "accepted": false,
+        "simulation": {
+          "exact": 0,
+          "simulated": 2,
+          "optimalMass": 0.27484797008163575
+        }
+      },
+      {
+        "coefficients": [
+          0,
+          0
+        ],
+        "candidateSha256": "8493cebdca14e0719321c7afe2cb5d8b11a6cdbf97a7818c7976250b8d60ab4d",
+        "accepted": false,
+        "simulation": {
+          "exact": 0,
+          "simulated": 0,
+          "optimalMass": 0.499496541483953
+        }
+      },
+      {
+        "coefficients": [
+          1,
+          -1
+        ],
+        "candidateSha256": "0beeb96d332c2b20bb92436b56eb01b343bde7d705efccbf125dca65534f267e",
+        "accepted": true,
+        "simulation": null
+      }
+    ],
+    "learned": "1,-1",
+    "rendered": "export function metric(a, b) { return (1 * a) + (-1 * b); }\n"
+  },
+  "baseline": {
+    "name": "separate headroom fault and held-out inputs",
+    "original": "export function metric(a, b) { return (1 * a) + (0 * b); }\n",
+    "observed": [
+      [
+        6,
+        6,
+        0
+      ]
+    ],
+    "holdoutCount": 3,
+    "status": "accepted-in-sandbox",
+    "mismatches": 1,
+    "originalSha256": "54188f002a9b71152b797601288449910ea84982012d03eb32a25214345fdba6",
+    "attempts": [
+      {
+        "coefficients": [
+          -1,
+          1
+        ],
+        "candidateSha256": "3529377aa6b376c462046fa9001f9a1f730b327854b614f6b68e659205c19a89",
+        "accepted": false,
+        "simulation": {
+          "exact": 0,
+          "simulated": 2,
+          "optimalMass": 0.27484797008163575
+        }
+      },
+      {
+        "coefficients": [
+          0,
+          0
+        ],
+        "candidateSha256": "8493cebdca14e0719321c7afe2cb5d8b11a6cdbf97a7818c7976250b8d60ab4d",
+        "accepted": false,
+        "simulation": {
+          "exact": 0,
+          "simulated": 0,
+          "optimalMass": 0.499496541483953
+        }
+      },
+      {
+        "coefficients": [
+          1,
+          -1
+        ],
+        "candidateSha256": "0beeb96d332c2b20bb92436b56eb01b343bde7d705efccbf125dca65534f267e",
+        "accepted": true,
+        "simulation": null
+      }
+    ],
+    "learned": "1,-1",
+    "rendered": "export function metric(a, b) { return (1 * a) + (-1 * b); }\n"
+  },
+  "learned": {
+    "name": "separate headroom fault and held-out inputs",
+    "original": "export function metric(a, b) { return (1 * a) + (0 * b); }\n",
+    "observed": [
+      [
+        6,
+        6,
+        0
+      ]
+    ],
+    "holdoutCount": 3,
+    "status": "accepted-in-sandbox",
+    "mismatches": 1,
+    "originalSha256": "54188f002a9b71152b797601288449910ea84982012d03eb32a25214345fdba6",
+    "attempts": [
+      {
+        "coefficients": [
+          1,
+          -1
+        ],
+        "candidateSha256": "0beeb96d332c2b20bb92436b56eb01b343bde7d705efccbf125dca65534f267e",
+        "accepted": true,
+        "simulation": {
+          "exact": 2,
+          "simulated": 2,
+          "optimalMass": 0.7502543061757196
+        }
+      }
+    ],
+    "learned": "1,-1",
+    "rendered": "export function metric(a, b) { return (1 * a) + (-1 * b); }\n"
+  },
+  "rejected": {
+    "name": "formula outside the supported grammar",
+    "original": "export function metric(a, b) { return (1 * a) + (1 * b); }\n",
+    "observed": [
+      [
+        2,
+        2,
+        0
+      ]
+    ],
+    "holdoutCount": 1,
+    "status": "rejected",
+    "mismatches": 1,
+    "originalSha256": "8511411b2ef7e322bf5093e97356a09842c05c99c7bcd3e67adfdce93fafac66",
+    "attempts": [
+      {
+        "coefficients": [
+          -1,
+          1
+        ],
+        "candidateSha256": "3529377aa6b376c462046fa9001f9a1f730b327854b614f6b68e659205c19a89",
+        "accepted": false,
+        "simulation": {
+          "exact": 0,
+          "simulated": 2,
+          "optimalMass": 0.27484797008163575
+        }
+      },
+      {
+        "coefficients": [
+          0,
+          0
+        ],
+        "candidateSha256": "8493cebdca14e0719321c7afe2cb5d8b11a6cdbf97a7818c7976250b8d60ab4d",
+        "accepted": false,
+        "simulation": {
+          "exact": 0,
+          "simulated": 0,
+          "optimalMass": 0.499496541483953
+        }
+      },
+      {
+        "coefficients": [
+          1,
+          -1
+        ],
+        "candidateSha256": "0beeb96d332c2b20bb92436b56eb01b343bde7d705efccbf125dca65534f267e",
+        "accepted": false,
+        "simulation": null
+      }
+    ],
+    "rendered": "export function metric(a, b) { return (1 * a) + (1 * b); }\n"
+  }
+}

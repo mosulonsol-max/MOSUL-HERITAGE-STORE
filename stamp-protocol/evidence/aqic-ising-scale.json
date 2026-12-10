@@ -1,0 +1,160 @@
+{
+  "observedAt": "2026-12-10T09:59:30.478Z",
+  "scope": "structured synthetic Ising chains",
+  "exact": "linear-time dynamic programming",
+  "heuristic": "classical simulated annealing, three fixed seeds",
+  "node": "v24.22.3",
+  "peakRssKiBSharedProcess": 45244,
+  "instances": [
+    {
+      "variables": 4,
+      "searchSpace": "16",
+      "classical": {
+        "score": 14,
+        "elapsedMs": 0.0508
+      },
+      "annealing": [
+        {
+          "score": 14,
+          "elapsedMs": 1.0757,
+          "optimumGap": 0
+        },
+        {
+          "score": 14,
+          "elapsedMs": 0.536,
+          "optimumGap": 0
+        },
+        {
+          "score": 14,
+          "elapsedMs": 0.9978,
+          "optimumGap": 0
+        }
+      ]
+    },
+    {
+      "variables": 8,
+      "searchSpace": "256",
+      "classical": {
+        "score": 41,
+        "elapsedMs": 0.0657
+      },
+      "annealing": [
+        {
+          "score": 41,
+          "elapsedMs": 1.7779,
+          "optimumGap": 0
+        },
+        {
+          "score": 41,
+          "elapsedMs": 0.3135,
+          "optimumGap": 0
+        },
+        {
+          "score": 41,
+          "elapsedMs": 0.9418,
+          "optimumGap": 0
+        }
+      ]
+    },
+    {
+      "variables": 12,
+      "searchSpace": "4096",
+      "classical": {
+        "score": 70,
+        "elapsedMs": 0.011
+      },
+      "annealing": [
+        {
+          "score": 70,
+          "elapsedMs": 0.6886,
+          "optimumGap": 0
+        },
+        {
+          "score": 70,
+          "elapsedMs": 0.4588,
+          "optimumGap": 0
+        },
+        {
+          "score": 70,
+          "elapsedMs": 0.5021,
+          "optimumGap": 0
+        }
+      ]
+    },
+    {
+      "variables": 16,
+      "searchSpace": "65536",
+      "classical": {
+        "score": 77,
+        "elapsedMs": 0.0208
+      },
+      "annealing": [
+        {
+          "score": 77,
+          "elapsedMs": 1.2432,
+          "optimumGap": 0
+        },
+        {
+          "score": 75,
+          "elapsedMs": 0.1519,
+          "optimumGap": 2
+        },
+        {
+          "score": 77,
+          "elapsedMs": 0.1547,
+          "optimumGap": 0
+        }
+      ]
+    },
+    {
+      "variables": 20,
+      "searchSpace": "1048576",
+      "classical": {
+        "score": 83,
+        "elapsedMs": 0.0073
+      },
+      "annealing": [
+        {
+          "score": 83,
+          "elapsedMs": 0.3733,
+          "optimumGap": 0
+        },
+        {
+          "score": 81,
+          "elapsedMs": 0.5756,
+          "optimumGap": 2
+        },
+        {
+          "score": 79,
+          "elapsedMs": 0.8636,
+          "optimumGap": 4
+        }
+      ]
+    },
+    {
+      "variables": 32,
+      "searchSpace": "4294967296",
+      "classical": {
+        "score": 177,
+        "elapsedMs": 0.0372
+      },
+      "annealing": [
+        {
+          "score": 177,
+          "elapsedMs": 1.1835,
+          "optimumGap": 0
+        },
+        {
+          "score": 177,
+          "elapsedMs": 1.3923,
+          "optimumGap": 0
+        },
+        {
+          "score": 177,
+          "elapsedMs": 1.5294,
+          "optimumGap": 0
+        }
+      ]
+    }
+  ]
+}
