@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-12-10T09:05:06.703Z",
+  "node": "v24.22.3",
+  "scope": "local SQLite WAL, abrupt process termination after commit acknowledgement",
+  "signal": "SIGKILL",
+  "replayed": 1,
+  "duplicateEffects": 0,
+  "supplyRaw": "42",
+  "balanceRaw": "42",
+  "events": 1,
+  "reopenAndVerifyMs": 5.625
+}
