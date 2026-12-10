@@ -13,3 +13,24 @@ export function createRpc(endpoint,{timeoutMs=10000,fetcher=fetch}={}) {
   return data.result;
  };
 }
+
+/** Require unanimous JSON-RPC evidence; no fallback to a single provider. */
+export function createConsensusRpc(endpoints, options = {}) {
+ const urls = endpoints.map(endpoint => new URL(endpoint));
+ if(urls.length < 2 || new Set(urls.map(url => url.hostname)).size !== urls.length)
+  throw Error('Independent RPC hosts required');
+ const providers = urls.map(url => createRpc(url, options));
+ const canonical = value => {
+  if(Array.isArray(value)) return value.map(canonical);
+  if(value !== null && typeof value === 'object')
+   return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
+  return value;
+ };
+ return async (method, params = []) => {
+  const results = await Promise.all(providers.map(rpc => rpc(method, params)));
+  const expected = JSON.stringify(canonical(results[0]));
+  if(results.some(result => JSON.stringify(canonical(result)) !== expected))
+   throw Error('Independent RPC evidence disagrees');
+  return results[0];
+ };
+}
