@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2026-12-10T03:29:14.967075+00:00",
+  "timestamp_utc": "2026-12-10T23:20:23.640088+00:00",
   "mint": "6Asbjq8icEZi4XdKKsoT7vA23NaLECyGfWQYuF57pump",
   "creator_wallet": "EpFkymuvH8XGq1CWfRtGE1XJUFAjAwUZy5oby5v8Qhxu",
   "sources": {
     "token_supply": {
       "context": {
         "apiVersion": "4.5.0-rc.1",
-        "slot": 479648577
+        "slot": 479981942
       },
       "value": {
         "amount": "1000000000000000",
@@ -58,7 +58,7 @@
     },
     "creator_wallet_token_accounts": {
       "context": {
-        "slot": 479648606,
+        "slot": 479981977,
         "apiVersion": "4.4.2"
       },
       "value": [
@@ -190,7 +190,7 @@
             "21_40": null,
             "rest": "0.0"
           },
-          "last_updated": "2026-12-09T11:53:11Z"
+          "last_updated": "2026-12-10T03:29:36Z"
         },
         "mint_authority": "no",
         "freeze_authority": "no",
@@ -254,13 +254,13 @@
           "token_reserve_raw": 793100000000000,
           "quote_reserve_raw": 22,
           "quote_reserve_mint": "So11111111111111111111111111111111111111112",
-          "quote_reserve_usd": 1.344080024997865e-06,
+          "quote_reserve_usd": 1.275941822270149e-06,
           "reported_lp_locked_pct": 100,
           "lp_mint": "11111111111111111111111111111111"
         }
       ],
-      "reported_total_market_liquidity_usd": 3208.2379238912977,
-      "reported_total_stable_liquidity_usd": 1.344080024997865e-06,
+      "reported_total_market_liquidity_usd": 3208.2379238231597,
+      "reported_total_stable_liquidity_usd": 1.275941822270149e-06,
       "reported_price_usd": 4.045187142286241e-06,
       "rugcheck_detected_at": "2026-10-10T21:32:52.865472382Z",
       "limitation": "Indexer output; token accounts are not beneficial owners. Cross-check balances against finalized Solana RPC; pool reserve value is not executable sell depth."
