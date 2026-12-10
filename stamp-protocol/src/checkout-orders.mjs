@@ -32,6 +32,7 @@ export function openCheckoutOrders(db, clock) {
   const delivered = db.prepare('UPDATE qstamp_checkout_orders SET fulfillment=? WHERE reference=?');
   const dispute = db.prepare('UPDATE qstamp_checkout_orders SET dispute=?,dispute_resolved=0 WHERE reference=?');
   const resolve = db.prepare('UPDATE qstamp_checkout_orders SET dispute_resolved=1 WHERE reference=?');
+  const refundExists = db.prepare('SELECT 1 FROM qstamp_devnet_refunds WHERE invoice=? LIMIT 1');
   const inventory = db.prepare('SELECT sku,available FROM qstamp_stock WHERE owner=? ORDER BY sku LIMIT 100');
 
   function atomic(operation) {
@@ -110,7 +111,10 @@ export function openCheckoutOrders(db, clock) {
           if (row.canceled || !row.tx_signature || (row.dispute && !row.dispute_resolved)) fail('Order is not deliverable');
           if (typeof deliveryReference !== 'string' || !receiptPattern.test(deliveryReference)) fail('Invalid delivery reference');
           if (row.fulfillment && row.fulfillment !== deliveryReference) fail('Delivery already recorded');
-          if (!row.fulfillment) delivered.run(deliveryReference, reference);
+          if (!row.fulfillment) {
+            if (refundExists.get(reference)) fail('Order with a refund requires manual fulfillment review');
+            delivered.run(deliveryReference, reference);
+          }
         } else if (type === 'resolve-dispute') {
           if (!row.dispute) fail('No open dispute');
           resolve.run(reference);

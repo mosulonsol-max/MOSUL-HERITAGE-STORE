@@ -133,3 +133,23 @@ test('a snapshot older than payment recovers the receipt by verifying the chain 
     } finally { recovered.close(); }
   } finally {active.close();}
 });
+
+test('a refund request blocks first fulfillment but preserves an existing receipt',async t=>{
+  const {open,ledger}=setup(t);
+  const j=open();
+  try {
+    j.checkout.merchant('merchant',{type:'set-stock',sku:'file',available:2});
+    for(const [index,txSignature] of [sig,refundSig].entries()){
+      const row=j.create('merchant',{payer,amount:'100'});
+      const {reference}=row;
+      j.checkout.merchant('merchant',{type:'reserve',reference,sku:'file',buyerKey});
+      ledger.set(txSignature,pay(row,txSignature));
+      await j.verify('merchant',{reference,signature:txSignature});
+      const delivery={type:'record-delivery',reference,deliveryReference:'delivery-'+index};
+      if(index===1)j.checkout.merchant('merchant',delivery);
+      await j.refunds('merchant',{type:'request-refund',reference,requestId:'test',amount:'100',destination:recipient});
+      if(index===0) assert.throws(()=>j.checkout.merchant('merchant',delivery),/refund requires/);
+      else assert.equal(j.checkout.merchant('merchant',delivery).fulfillment,'delivery-1');
+    }
+  } finally { j.close(); }
+});

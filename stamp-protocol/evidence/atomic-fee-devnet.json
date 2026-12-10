@@ -1,0 +1,14 @@
+{
+  "network": "devnet",
+  "mode": "same-mint atomic payout and fee",
+  "mint": "EkEcogP8Z6NTFp3RtesscKPgrCdCshosZyG3CokHDdxp",
+  "finalizedSuccess": "2pX8QhRwNkCGHc2EgZe1wP1p2HgeSnzCDdHW5K17mwPFmKJZNM4CgXeVvrBtVbGk7Whnmxvy5VjQyKv9c2SYKnen",
+  "finalizedFailed": "fQrGWKC9sbeczbzwSJYwU9W7m1ZQ8VbjZKWVTJjn8WKmAnbudMsvFEVAre2NNFXw5SBhJVcuAc5DANACyAz8jwS",
+  "rollbackVerified": true,
+  "deltas": [
+    "-1005000",
+    "1000000",
+    "5000"
+  ],
+  "checkedAt": "2026-12-10T08:30:07.247Z"
+}
