@@ -75,6 +75,7 @@ async function cycle({ sources, output }) {
   const testFiles = (await readdir(new URL('../test/', import.meta.url))).filter(name => name.endsWith('.test.mjs')).sort();
   const tests = run(['--test', ...testFiles.map(name => 'test/' + name)]);
   const quantum = run(['scripts/quantum-benchmark.mjs', '--verify']);
+  const recovery = run(['scripts/autonomous-recovery-check.mjs']);
   const routing = await exerciseRouting();
   const config = JSON.parse(await readFile(new URL('../COMPETITIVE-SOURCES.json', import.meta.url), 'utf8'));
   const published = JSON.parse(await readFile(new URL('../COMPETITIVE-BENCHMARKS.json', import.meta.url), 'utf8'));
@@ -95,7 +96,7 @@ async function cycle({ sources, output }) {
   const readCounter = key => Number(tests.output.match(new RegExp('^ℹ '+key+' (\\d+)$','m'))?.[1] ?? 0);
   const testCounts = { total: readCounter('tests'), pass: readCounter('pass'), fail: readCounter('fail') };
   const git = spawnSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',timeout:2000});
-  const passed = tests.passed && testCounts.total > 0 && testCounts.pass === testCounts.total && testCounts.fail === 0 && quantum.passed &&
+  const passed = tests.passed && testCounts.total > 0 && testCounts.pass === testCounts.total && testCounts.fail === 0 && quantum.passed && recovery.passed &&
     routing.checks.every(item=>item.passed);
   const priorities = [
     ...(!passed ? ['Investigate regression before accepting changes'] : []),
@@ -107,6 +108,7 @@ async function cycle({ sources, output }) {
     runtime: {node:process.version,platform:process.platform,arch:process.arch},
     gate: passed?'pass':'fail', tests: { ...testCounts, outputSha256: digest(tests.output), error:tests.error },
     quantum: {scope:'classical simulation only', fixtureVerified:quantum.passed, outputSha256:digest(quantum.output)},
+    autonomousRecovery: { passed: recovery.passed, outputSha256: digest(recovery.output), error: recovery.error },
     routing, sourceMonitoringEnabled:sources, sources:observations, priorities, superiorityClaims:[] };
   if (output) {
     const temporary = output+'.'+process.pid+'.tmp';

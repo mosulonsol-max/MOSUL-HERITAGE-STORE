@@ -1,0 +1,181 @@
+{
+  "observedAt": "2026-12-10T09:08:15.654Z",
+  "node": "v24.22.3",
+  "cases": [
+    {
+      "name": "primary and backup absent, journal available",
+      "engine": {
+        "scope": "isolated sandbox issuance ledger",
+        "primaryState": "missing",
+        "selected": "event-replay",
+        "attempts": [
+          {
+            "strategy": "primary-copy",
+            "accepted": false,
+            "reason": "Source missing",
+            "elapsedMs": 0.601
+          },
+          {
+            "strategy": "snapshot-copy",
+            "accepted": false,
+            "reason": "Source missing",
+            "elapsedMs": 0.447
+          },
+          {
+            "strategy": "event-replay",
+            "accepted": true,
+            "elapsedMs": 3.588
+          }
+        ],
+        "committedToProduction": false
+      },
+      "fixed": {
+        "scope": "isolated sandbox issuance ledger",
+        "primaryState": "missing",
+        "selected": null,
+        "attempts": [
+          {
+            "strategy": "snapshot-copy",
+            "accepted": false,
+            "reason": "Source missing",
+            "elapsedMs": 0.495
+          }
+        ],
+        "committedToProduction": false
+      }
+    },
+    {
+      "name": "corrupt primary, verified snapshot available",
+      "engine": {
+        "scope": "isolated sandbox issuance ledger",
+        "primaryState": "unreadable",
+        "selected": "snapshot-copy",
+        "attempts": [
+          {
+            "strategy": "primary-copy",
+            "accepted": false,
+            "reason": "Source unreadable",
+            "elapsedMs": 1.989
+          },
+          {
+            "strategy": "snapshot-copy",
+            "accepted": true,
+            "elapsedMs": 4.037
+          },
+          {
+            "strategy": "event-replay",
+            "accepted": true,
+            "elapsedMs": 2.583
+          }
+        ],
+        "committedToProduction": false
+      },
+      "fixed": {
+        "scope": "isolated sandbox issuance ledger",
+        "primaryState": "unreadable",
+        "selected": "snapshot-copy",
+        "attempts": [
+          {
+            "strategy": "snapshot-copy",
+            "accepted": true,
+            "elapsedMs": 3.774
+          }
+        ],
+        "committedToProduction": false
+      }
+    },
+    {
+      "name": "corrupt primary plus stale but intact snapshot",
+      "engine": {
+        "scope": "isolated sandbox issuance ledger",
+        "primaryState": "unreadable",
+        "selected": "event-replay",
+        "attempts": [
+          {
+            "strategy": "primary-copy",
+            "accepted": false,
+            "reason": "Source unreadable",
+            "elapsedMs": 0.304
+          },
+          {
+            "strategy": "snapshot-copy",
+            "accepted": false,
+            "reason": "Ledger checkpoint mismatch",
+            "elapsedMs": 1.988
+          },
+          {
+            "strategy": "event-replay",
+            "accepted": true,
+            "elapsedMs": 2.236
+          }
+        ],
+        "committedToProduction": false
+      },
+      "fixed": {
+        "scope": "isolated sandbox issuance ledger",
+        "primaryState": "unreadable",
+        "selected": null,
+        "attempts": [
+          {
+            "strategy": "snapshot-copy",
+            "accepted": false,
+            "reason": "Ledger checkpoint mismatch",
+            "elapsedMs": 3.638
+          }
+        ],
+        "committedToProduction": false
+      }
+    },
+    {
+      "name": "corrupt primary, stale snapshot and modified event history",
+      "engine": {
+        "scope": "isolated sandbox issuance ledger",
+        "primaryState": "unreadable",
+        "selected": null,
+        "attempts": [
+          {
+            "strategy": "primary-copy",
+            "accepted": false,
+            "reason": "Source unreadable",
+            "elapsedMs": 0.363
+          },
+          {
+            "strategy": "snapshot-copy",
+            "accepted": false,
+            "reason": "Ledger checkpoint mismatch",
+            "elapsedMs": 3.658
+          },
+          {
+            "strategy": "event-replay",
+            "accepted": false,
+            "reason": "Ledger checkpoint mismatch",
+            "elapsedMs": 2.441
+          }
+        ],
+        "committedToProduction": false
+      },
+      "fixed": {
+        "scope": "isolated sandbox issuance ledger",
+        "primaryState": "unreadable",
+        "selected": null,
+        "attempts": [
+          {
+            "strategy": "snapshot-copy",
+            "accepted": false,
+            "reason": "Ledger checkpoint mismatch",
+            "elapsedMs": 2.265
+          }
+        ],
+        "committedToProduction": false
+      }
+    }
+  ],
+  "recovered": {
+    "engine": 3,
+    "fixedSnapshotOnly": 1
+  },
+  "falseAccepts": {
+    "engine": 0,
+    "fixedSnapshotOnly": 0
+  }
+}
