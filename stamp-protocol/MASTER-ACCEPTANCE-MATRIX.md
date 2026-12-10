@@ -49,3 +49,8 @@ The competitive monitor reports source coverage separately from software
 acceptance. Bounded transport fallback and URL-scoped marker comparison
 are under regression tests. Historical content reconstruction and complete
 coverage every cycle remain open.
+
+AQIC's [real-module optimizer repair probe](AUTONOMOUS-REPAIR-EVIDENCE.md)
+is partially verified: two injected arithmetic regressions are repaired
+in isolation and an unsupported defect is rejected. Broader blind defects,
+learning across modules and autonomous promotion remain open.
