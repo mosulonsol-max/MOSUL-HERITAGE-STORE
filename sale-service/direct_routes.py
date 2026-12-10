@@ -13,7 +13,7 @@ from heritage_quotes import exchange_rate, now_utc
 from native_payment_receipts import MAINNET, PaymentIntent, Unverified
 from native_rpc import BitcoinEsplora, NativeReadRPC, NodeUnavailable
 
-ID = re.compile(r"/direct/orders/([a-zA-Z0-9_-]{24})/(observe|confirm|download)")
+ID = re.compile(r"/direct/orders/([a-zA-Z0-9_-]{24})/(observe|confirm|download|receipt)")
 TERMS_PATH = "/direct/terms"
 ORIGIN = "https://mosulonsol-max.github.io"
 ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
@@ -132,6 +132,8 @@ def handle(handler, method, path, runtime, readiness):
         if not re.fullmatch(r"Bearer [a-zA-Z0-9_-]{43}",auth):
             raise PermissionError
         token=auth[7:]
+        if method=="GET" and step=="receipt":
+            return binary(handler,json.dumps(runtime.book.paid_receipt(order_id,token),separators=(",",":")).encode(), "application/json")
         if method=="GET" and step=="download":
             return binary(handler,runtime.book.deliver(order_id,token),"application/zip")
         if method!="POST" or step not in ("observe","confirm"):

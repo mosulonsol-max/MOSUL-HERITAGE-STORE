@@ -97,3 +97,18 @@ class DirectOrderTests(unittest.TestCase):
                 return False
         with ThreadPoolExecutor(max_workers=6) as pool:
             self.assertEqual(sum(pool.map(attempt,range(8))),1)
+
+    def test_expired_reservation_stays_locked_until_reconciliation_exists(self):
+        """Safety invariant, not proof that the commerce recovery gap is closed."""
+        from datetime import timedelta
+        original=self.issue()
+        later=NOW+timedelta(days=1)
+        with self.assertRaisesRegex(NotAvailable,"reserved"):
+            self.orderbook.issue("ETH",buyer_id="next_buyer_01234567",accepted_terms_sha256=TERMS,
+                rate=Rate("ETH",Decimal("2500"),later,"fixture"),now=later)
+        with patch("direct_genesis.inspect_chain",return_value="eth:mainnet:"+TX):
+            with self.assertRaisesRegex(NotAvailable,"closed before"):
+                self.orderbook.observe(original["order_id"],original["access"],txid=TX,rpc=None,
+                                        clock=lambda:later)
+        with self.assertRaises(PermissionError):
+            self.orderbook.paid_receipt(original["order_id"],original["access"])

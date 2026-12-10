@@ -5,7 +5,7 @@ const vm=require('node:vm');
 const {join}=require('node:path');
 const source=readFileSync(join(__dirname,'../../heritage-direct-checkout.js'),'utf8');
 
-async function setup(asset,provider,open=true){
+async function setup(asset,provider,open=true,receipt=null){
   const fields=new Map(), calls=[];
   const field=id=>{
     if(!fields.has(id))fields.set(id,{dataset:{},events:{},value:'',hidden:true,
@@ -23,12 +23,17 @@ async function setup(asset,provider,open=true){
   vm.runInNewContext(source,{
     document:{getElementById:field,documentElement:{lang:'en'}},window:provider,
     URLSearchParams,sessionStorage:{getItem:()=>null,setItem:()=>{}},
-    fetch:async url=>({ok:true,json:async()=>url.endsWith('readiness')?
+    fetch:async (url,opts)=>{
+      if(url.endsWith('/receipt')){
+        calls.push({url,auth:opts.headers.Authorization});
+        return {ok:!!receipt,json:async()=>receipt};
+      }
+      return {ok:true,json:async()=>url.endsWith('readiness')?
       {orders_enabled:open,payment_enabled:open,delivery_probe:'verified',product_id:'MOSUL-GENESIS-000001',
-       price_usd:'100.00',terms_sha256:'d'.repeat(64)}:emailLessOrder}),
+       price_usd:'100.00',terms_sha256:'d'.repeat(64)}:emailLessOrder};},
   });
   await new Promise(resolve=>setImmediate(resolve));
-  await field('direct-create').events.submit({preventDefault(){}});
+  if(!receipt)await field('direct-create').events.submit({preventDefault(){}});
   return {field,calls,order:emailLessOrder};
 }
 test('SOL URI contains the exact memo and quote',async()=>{
@@ -79,4 +84,19 @@ test('parked site does not show a payment control',async()=>{
   const {field}=await setup('BTC',{},false);
   assert.equal(field('direct-order').hidden,true);
   assert.equal(field('direct-wallet-pay').hidden,true);
+});
+
+test('restores paid order using header not a URL credential',async()=>{
+  const receipt={status:'verified',order_id:'q'.repeat(24),product:'MOSUL-GENESIS-000001',
+    reference_usd:'100.00',amount:'0.1',asset:'ETH',settled_at:'2026-12-08T15:00:00Z'};
+  const {field,calls}=await setup('ETH',{},true,receipt);
+  field('direct-recovery-code').value='q'.repeat(24)+'.'+'g'.repeat(43);
+  await field('direct-recover').events.submit({preventDefault(){}});
+  assert.equal(field('direct-recovery-code').value,'');
+  assert.equal(field('direct-download').hidden,false);
+  assert.equal(field('direct-wallet-pay').hidden,true);
+  assert.match(field('direct-paid-receipt').textContent,/100.00 USD/);
+  assert.equal(calls.length,1);
+  assert.match(calls[0].url,/\/direct\/orders\/q{24}\/receipt$/);
+  assert.equal(calls[0].auth,'Bearer '+'g'.repeat(43));
 });

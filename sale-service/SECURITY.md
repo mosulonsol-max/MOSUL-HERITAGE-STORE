@@ -32,3 +32,22 @@
 The service does not automate refunds. A real refund requires the seller to
 review the request and approve a wallet transaction under the published terms.
 This avoids placing a spending key on the web server.
+
+### Genesis direct checkout acceptance before release
+
+- Run isolated inventory cases for native SOL, BTC and ETH. Consume a valid
+  quote, simulate a funding transfer and verify the original package digest
+  after download. Reopen the same order book and recover the file on a new
+  browser using only the order code in an Authorization header.
+- Verify that an abandoned invoice does not permanently block a second
+  customer. Release is not safe on elapsed time alone: reconcile relevant
+  chain activity, including pending, late and conflicting payments, before
+  making the one-of-one available again. The order book currently stays
+  locked rather than treating an expired invoice as proof of no payment.
+  Include scenarios where the observer is unavailable and where the original
+  transfer settles after a release decision; record how funds are recovered
+  without handing out two copies. Do not use live customer money for fixtures.
+- Confirm public provenance shows only consented display fields, never a
+  checkout recovery code, wallet-derived identity or private buyer identifier.
+- Keep public SOL, BTC and ETH launch coordinated. None of these test fixtures
+  is an approval to activate real orders.

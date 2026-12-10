@@ -5,7 +5,7 @@
  const $=id=>document.getElementById(id);
  const root=$('direct-order'), note=$('direct-note');
  if(!root||!note)return;
- let ready=null, invoice=null;
+ let ready=null, invoice=null, recovery=null;
  const validAddress={
   SOL:x=>/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(x),
   BTC:x=>/^bc1p[023456789acdefghjklmnpqrstuvwxyz]{58}$/.test(x),
@@ -24,7 +24,8 @@
   Number.isFinite(Date.parse(x.expires_at_utc))&&/^[A-Za-z0-9_-]{24}$/.test(x.order_id)&&/^[A-Za-z0-9_-]{43}$/.test(x.access)&&/^[a-f0-9]{64}$/.test(x.invoice_marker);
  const choose=(en,ar)=>document.documentElement.lang==='ar'?ar:en;
  const status=(en,ar)=>{note.textContent=choose(en,ar);};
- const auth=()=>({Authorization:'Bearer '+invoice.access});
+ const auth=order=>({Authorization:'Bearer '+(order??invoice).access});
+ const pack=order=>order.order_id+'.'+order.access;
  const request=async(path,body,headers={})=>{
    const opts={cache:'no-store',credentials:'omit',redirect:'error',headers};
    if(body!==undefined){opts.method='POST';opts.headers={...headers,'Content-Type':'application/json'};opts.body=JSON.stringify(body);}
@@ -32,7 +33,7 @@
    if(!r.ok)throw new Error(String(r.status));
    return r;
  };
- const pending=()=>invoice&&Date.now()<Date.parse(invoice.expires_at_utc)&&!$('direct-txid').value;
+ const pending=()=>!recovery&&invoice&&Date.now()<Date.parse(invoice.expires_at_utc)&&!$('direct-txid').value;
  const showInvoice=()=>{
    $('direct-invoice').hidden=false;
    $('direct-details').textContent=[
@@ -42,6 +43,7 @@
     choose('Reference: ','المصدر: ')+invoice.source+' · '+invoice.rate_time_utc,
    ].join('\n');
    $('direct-create').hidden=true;
+   $('direct-save-code').value=pack(invoice);
    const sol=$('direct-sol-pay'), wallet=$('direct-wallet-pay');
    sol.hidden=invoice.asset!=='SOL'||!pending();
    wallet.hidden=invoice.asset==='SOL'||!pending();
@@ -116,6 +118,33 @@
   }catch{invoice=null;status('No invoice was issued. Do not send funds.','لم تصدر فاتورة. لا ترسل أي مبلغ.');}
   finally{$('direct-submit').disabled=false;}
  });
+ $('direct-recover').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!ready)return;
+  const field=$('direct-recovery-code');
+  const input=field.value.trim();
+  if(!/^[A-Za-z0-9_-]{24}\.[A-Za-z0-9_-]{43}$/.test(input)){
+   status('Check your private order code.','تحقق من رمز الطلب الخاص.');return;
+  }
+  const [order_id,access]=input.split('.');
+  const order={order_id,access};
+  try {
+   const r=await(await request('/direct/orders/'+order_id+'/receipt',undefined,auth(order))).json();
+   if(r.status!=='verified'||r.order_id!==order_id||r.product!=='MOSUL-GENESIS-000001')throw new Error();
+   recovery=order;field.value='';
+   $('direct-create').hidden=true;$('direct-recover').hidden=true;$('direct-invoice').hidden=false;
+   $('direct-details').hidden=true;$('direct-check').hidden=true;
+   $('direct-sol-pay').hidden=true;$('direct-wallet-pay').hidden=true;
+   $('direct-save-code').value=pack(order);
+   const receipt=$('direct-paid-receipt');
+   receipt.textContent=r.product+' · '+r.reference_usd+' USD · '+r.amount+' '+r.asset+' · '+r.settled_at;
+   receipt.hidden=false;$('direct-download').hidden=false;
+   status('Paid order restored. Your download is ready.','تم استرجاع الطلب المدفوع والملف جاهز للتنزيل.');
+  } catch {
+   status('No paid order was found for this code. If you sent payment, do not pay again.',
+          'لم نجد طلبًا مدفوعًا لهذا الرمز. إذا أرسلت دفعة، لا تدفع مرة ثانية.');
+  }
+ });
  $('direct-check').addEventListener('submit',async event=>{
   event.preventDefault();
   if(!invoice)return;
@@ -130,9 +159,10 @@
   finally{$('direct-verify').disabled=false;}
  });
  $('direct-download').addEventListener('click',async()=>{
-  if(!invoice)return;
+  const order=recovery??invoice;
+  if(!order)return;
   try{
-   const data=await(await request('/direct/orders/'+invoice.order_id+'/download',undefined,auth())).blob();
+   const data=await(await request('/direct/orders/'+order.order_id+'/download',undefined,auth(order))).blob();
    const href=URL.createObjectURL(data), a=document.createElement('a');
    a.href=href;a.download='Genesis-000001.zip';a.click();
    window.setTimeout(()=>URL.revokeObjectURL(href),1000);
