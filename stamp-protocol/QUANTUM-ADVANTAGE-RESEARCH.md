@@ -20,3 +20,7 @@ Application ML-KEM, ML-DSA and SLH-DSA tests cover selected
 runtime is partially experimental. Production key migration, HNDL
 classification, distribution compatibility and independent side-channel
 assessment remain open.
+
+AQIC now reuses the portfolio circuit simulator for bounded diagnostic
+allocation. The [recorded comparison](AUTONOMY-BENCHMARKS.json) preserves
+both candidate utilities and timings. The exact baseline drives execution.

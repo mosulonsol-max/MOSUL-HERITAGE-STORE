@@ -14,3 +14,10 @@
 | Existing security cases | Versioned registry and test links | Complete historical 100-case mapping unavailable in checked-out register |
 | Commercial, IP and regulatory | Pilot and Mainnet review documents | Demand, trademark clearance, legal review and independent audit open |
 | Mainnet | No production keys or funds | Owner gate and prerequisite evidence open |
+
+## AQIC
+
+The integrated diagnostic gate, small-model exact/QAOA comparison and local
+journal reopen are verified. Provider and settlement automation, blind novel
+repairs, independent training and scheduling, protected historical learning
+and automated rollback remain open. See [AQIC evidence](AUTONOMY-BENCHMARKS.json).

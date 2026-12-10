@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "workflows": [
+    {"id":"sqlite-ledger","mode":"isolated recovery and independent verification","evidence":"evidence/autonomous-recovery.json"},
+    {"id":"aqic-followups","mode":"diagnostic planning and rerun, without promotion","evidence":"AUTONOMY-BENCHMARKS.json"},
+    {"id":"aqic-simulator-failure","mode":"rejected and repaired externally","evidence":"evidence/aqic-rejected-simulator-regression.json"}
+  ]
+}

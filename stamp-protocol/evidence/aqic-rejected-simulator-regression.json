@@ -1,0 +1,98 @@
+{
+  "observedAt": "2026-12-10T09:29:19.546Z",
+  "scope": "isolated diagnostic supervisor",
+  "monitored": [
+    {
+      "id": "recovery",
+      "passed": true,
+      "status": 0,
+      "error": null
+    },
+    {
+      "id": "crash",
+      "passed": true,
+      "status": 0,
+      "error": null
+    },
+    {
+      "id": "quantum-simulation",
+      "passed": false,
+      "status": 1,
+      "error": null
+    },
+    {
+      "id": "risk-lifecycle",
+      "passed": true,
+      "status": 0,
+      "error": null
+    }
+  ],
+  "model": {
+    "gain": [
+      3,
+      3,
+      9,
+      3
+    ],
+    "cost": [
+      2,
+      2,
+      3,
+      3
+    ],
+    "risks": [
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "pick": 2,
+    "budget": 5
+  },
+  "selection": {
+    "decision": [
+      0,
+      2
+    ],
+    "exact": {
+      "selection": [
+        0,
+        2
+      ],
+      "utility": 12,
+      "feasible": true,
+      "energy": -0.6
+    },
+    "simulated": {
+      "selection": [
+        0,
+        3
+      ],
+      "utility": 6,
+      "feasible": true,
+      "energy": -0.3
+    },
+    "classicalMs": 0.36814700000002176,
+    "simulationMs": 5.653714000000036,
+    "optimalMass": 0.1665201583271606,
+    "candidateCount": 16,
+    "parameterPairs": 512
+  },
+  "followups": [
+    {
+      "id": "recovery",
+      "passed": true,
+      "status": 0,
+      "error": null
+    },
+    {
+      "id": "quantum-simulation",
+      "passed": false,
+      "status": 1,
+      "error": null
+    }
+  ],
+  "passed": false,
+  "productionPromotion": false
+}
