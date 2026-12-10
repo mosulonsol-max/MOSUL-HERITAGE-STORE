@@ -80,6 +80,13 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
       const row = find(merchant, id);
       if (row.state !== from) reject('Invoice state changed');
       mark.run(evidence.network, evidence.id, id);
+      if (field === 'direct') {
+        const payload = JSON.stringify(evidence);
+        db.prepare('UPDATE upse_invoice SET state=?,deposit=?,settlement=? WHERE id=?')
+          .run(to, payload, payload, id);
+        db.exec('COMMIT');
+        return;
+      }
       const update = field === 'deposit'
         ? "UPDATE upse_invoice SET state=?,deposit=? WHERE id=?"
         : "UPDATE upse_invoice SET state=?,settlement=? WHERE id=?";
@@ -98,8 +105,11 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
       for (const id of [terms.inputAsset, terms.outputAsset]) {
         if (!networks.has(registry.get(id)?.network)) reject('Asset has no verification adapter');
       }
+      if (terms.mode !== undefined && (terms.mode !== 'direct' ||
+          terms.inputAsset !== terms.outputAsset || BigInt(terms.net) > BigInt(terms.maxInput))) reject('Invalid direct invoice');
       const normalized = JSON.stringify({ inputAsset: terms.inputAsset, outputAsset: terms.outputAsset,
-        destination: terms.destination, net: terms.net, maxInput: terms.maxInput });
+        destination: terms.destination, net: terms.net, maxInput: terms.maxInput,
+        ...(terms.mode === 'direct' ? { mode: 'direct' } : {}) });
       db.prepare("INSERT INTO upse_invoice(id,merchant,request,terms,state) VALUES(?,?,?,?,'created') ON CONFLICT(merchant,request) DO NOTHING")
         .run(randomUUID(), merchant, request, normalized);
       const row = db.prepare('SELECT * FROM upse_invoice WHERE merchant=? AND request=?').get(merchant, request);
@@ -121,6 +131,9 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
             !isAmount(q.input) || !Array.isArray(q.fees) || q.fees.length > 8 ||
             q.fees.some(fee => !['network','provider','qstamp'].includes(fee?.kind) ||
               fee.asset !== terms.inputAsset || !isAmount(fee.amount))) reject('Invalid route');
+        if (terms.mode === 'direct' && (q.depositDestination !== terms.destination ||
+            q.input !== terms.net || q.minOutput !== terms.net || q.fees.length !== 0 ||
+            q.legs.length !== 1)) reject('Direct route must pay the merchant wallet without intermediary fees');
         const feeTotal = q.fees.reduce((sum, fee) => sum + BigInt(fee.amount), 0n);
         if (feeTotal >= BigInt(q.input)) reject('Invalid route fee');
         return { id: provider, input: q.input, minOutput: q.minOutput, net: terms.net,
@@ -141,7 +154,11 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
         reference: id, destination: row.route.depositDestination, amount: row.route.input,
       });
       if (row.route.expires <= clock()) reject('Quote expired during verification');
-      transition(merchant, id, 'quoted', 'paid', 'deposit', evidence);
+      if (row.terms.mode === 'direct') {
+        transition(merchant, id, 'quoted', 'settled', 'direct', evidence);
+      } else {
+        transition(merchant, id, 'quoted', 'paid', 'deposit', evidence);
+      }
       return view(find(merchant, id));
     },
     async settle(merchant, id) {

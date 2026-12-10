@@ -112,3 +112,62 @@ test('UPSE blocks expired quotes and proof reuse across invoices', async () => {
     assert.equal(engine.inspect('shop', second.id).state, 'quoted');
   } finally { engine.close(); }
 });
+
+test('direct SOL, BTC and ETH invoices settle to the approved merchant wallet, without a second transfer', async t => {
+  const f = fixture();
+  const dir = await mkdtemp(join(tmpdir(), 'qstamp-direct-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  let sweepAttempts = 0;
+  const direct = { id: 'direct', environment: 'simulation',
+    quote: invoice => ({ inputAsset: invoice.inputAsset, outputAsset: invoice.outputAsset,
+      depositDestination: invoice.destination, input: invoice.net, minOutput: invoice.net, expires: 200,
+      fees: [], legs: [{ from: invoice.inputAsset, to: invoice.outputAsset }] }),
+    settle: () => { sweepAttempts++; throw Error('A direct payment must never sweep funds'); },
+  };
+  const options = { ...f.options, path: join(dir, 'orders.sqlite'), providers: [
+    { ...direct, id: 'wrong-address', quote: invoice => ({
+      ...direct.quote(invoice), depositDestination: 'intermediary-wallet',
+    }) },
+    { ...direct, id: 'fee', quote: invoice => ({
+      ...direct.quote(invoice), fees: [{ kind: 'provider', asset: invoice.inputAsset, amount: '1' }],
+    }) },
+    direct,
+  ] };
+  const invoices = [];
+  let engine = openUpse(options);
+  try {
+    assert.throws(() => engine.create('heritage', 'invalid', { ...terms, mode: 'direct' }), /Invalid direct invoice/);
+    for (const asset of [A, B, D]) {
+      const id = engine.create('heritage', asset, {
+        ...terms, inputAsset: asset, outputAsset: asset, destination: asset + ':wallet', mode: 'direct',
+      }).id;
+      await assert.rejects(engine.settle('heritage', id), /not paid/);
+      const { route } = await engine.quote('heritage', id);
+      assert.equal(route.id, 'direct');
+      const network = options.assets.find(item => item.id === asset).network;
+      const proof = asset + ':proof';
+      const evidence = { id: proof, asset, network, amount: '700', finalized: true,
+        destination: route.depositDestination, reference: id };
+      f.ledger.set(proof, { ...evidence, destination: 'other-wallet' });
+      await assert.rejects(engine.confirmDeposit('heritage', id, proof), /mismatch/);
+      f.ledger.set(proof, { ...evidence, finalized: false });
+      await assert.rejects(engine.confirmDeposit('heritage', id, proof), /mismatch/);
+      f.ledger.set(proof, evidence);
+      const settled = await engine.confirmDeposit('heritage', id, proof);
+      assert.equal(settled.state, 'settled');
+      assert.deepEqual(settled.settlement, settled.deposit);
+      const duplicate = await engine.quote('heritage', engine.create('heritage', asset + ':second', {
+        ...terms, inputAsset: asset, outputAsset: asset, destination: asset + ':wallet', mode: 'direct',
+      }).id);
+      f.ledger.set(proof, { ...evidence, reference: duplicate.id });
+      await assert.rejects(engine.confirmDeposit('heritage', duplicate.id, proof), /UNIQUE/);
+      assert.equal(engine.inspect('heritage', duplicate.id).state, 'quoted');
+      invoices.push(settled);
+    }
+  } finally { engine.close(); }
+  engine = openUpse(options);
+  try {
+    for (const invoice of invoices) assert.deepEqual(await engine.settle('heritage', invoice.id), invoice);
+    assert.equal(sweepAttempts, 0);
+  } finally { engine.close(); }
+});

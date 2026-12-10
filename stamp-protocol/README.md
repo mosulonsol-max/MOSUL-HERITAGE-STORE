@@ -256,3 +256,19 @@ feed are separate deployment dependencies.
 `src/payment-route-policy.mjs` is an isolated acceptance component for
 quote bounds and advisory selection fallback. It does not execute a
 swap, sign a payment, obtain a bank quote, or call a quantum processor.
+
+### Heritage direct-to-wallet checkout (simulation)
+
+The UPSE simulation supports opt-in `mode: 'direct'` when the input and output
+assets are identical. A direct quote must route the entire invoice amount in
+one leg to the merchant destination with no intermediary fee or second payout.
+A wallet's network fee is separate. One independently verified transfer is
+recorded as both deposit and settlement in a single committed ledger update.
+The same proof cannot be used for a different invoice. Conversion remains a
+distinct flow.
+
+This is not a public payment endpoint. Before enabling checkout, bind each
+invoice to the seller-approved destination on the correct native network, plug
+in durable live-verification adapters, and independently verify the original
+download after verified settlement. Expired invoices and late payments still
+require reconciliation before one-of-one inventory can be released.
