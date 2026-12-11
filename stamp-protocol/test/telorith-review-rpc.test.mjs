@@ -11,6 +11,13 @@ test('review RPC excludes submission and rejects signed simulation packets', () 
   packet[1]=1;
   assert.equal(validateReviewRequest('simulateTransaction', [packet.toString('base64'),request]),null);
   assert.equal(validateReviewRequest('sendTransaction', [packet.toString('base64')]),null);
+
+  const versionOne = Buffer.alloc(145);
+  versionOne[0] = 0x81;
+  versionOne[1] = 2;
+  assert.ok(validateReviewRequest('simulateTransaction', [versionOne.toString('base64'),request]));
+  versionOne[versionOne.length - 128] = 1;
+  assert.equal(validateReviewRequest('simulateTransaction', [versionOne.toString('base64'),request]),null);
 });
 
 test('review RPC fails over to a verified Mainnet provider', async () => {

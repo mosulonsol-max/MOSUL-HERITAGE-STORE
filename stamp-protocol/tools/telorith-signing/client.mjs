@@ -1,13 +1,15 @@
 import { address, appendTransactionMessageInstructions, compileTransaction, createNoopSigner,
   createTransactionMessage, generateKeyPairSigner, getAddressEncoder, getProgramDerivedAddress,
-  getBase58Decoder, getTransactionEncoder, partiallySignTransactionWithSigners,
-  setTransactionMessageFeePayerSigner, setTransactionMessageLifetimeUsingBlockhash } from '@solana/kit';
+  getBase58Decoder, getPublicKeyFromAddress, getTransactionDecoder, getTransactionEncoder, partiallySignTransactionWithSigners,
+  setTransactionMessageFeePayerSigner, setTransactionMessageLifetimeUsingBlockhash,
+  setTransactionMessageComputeUnitLimit, setTransactionMessageLoadedAccountsDataSizeLimit, verifySignature } from '@solana/kit';
 import { getCreateAccountInstruction } from '@solana-program/system';
 import { AuthorityType, getCreateAssociatedTokenInstructionAsync, getInitializeMint2Instruction,
   getMintToCheckedInstruction, getSetAuthorityInstruction, TOKEN_PROGRAM_ADDRESS } from '@solana-program/token';
 import { getWallets } from '@wallet-standard/app';
 
 const endpoint = '/api/telorith/issuance-review';
+const submissionEndpoint = 'https://solana-rpc.publicnode.com';
 const metadataProgram = address('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
 const system = address('11111111111111111111111111111111');
 const sysvar = address('Sysvar1nstructions1111111111111111111111111');
@@ -20,8 +22,8 @@ const metaAfterCreator = 'AWQAAQIAAAAAAQYA';
 const asBytes = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
 const base64 = value => btoa(String.fromCharCode(...value));
 
-async function rpc(method, params = []) {
-  const response = await fetch(endpoint, { method:'POST', headers:{'content-type':'application/json'},
+async function rpc(method, params = [], url = endpoint) {
+  const response = await fetch(url, { method:'POST', headers:{'content-type':'application/json'},
     body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}), signal:AbortSignal.timeout(12000),redirect:'error' });
   if (!response.ok) throw Error('Solana RPC unavailable. Try again.');
   const json = await response.json();
@@ -29,7 +31,7 @@ async function rpc(method, params = []) {
   return json.result;
 }
 
-export async function prepare(founder, treasury) {
+export async function prepare(founder, treasury, version = 0) {
   const [genesis,mintRent,ataRent,before] = await Promise.all([
     rpc('getGenesisHash'),rpc('getMinimumBalanceForRentExemption',[82,options]),
     rpc('getMinimumBalanceForRentExemption',[165,options]),rpc('getBalance',[treasury,options]),
@@ -54,7 +56,11 @@ export async function prepare(founder, treasury) {
     getSetAuthorityInstruction({owned:mint.address,owner:payer,authorityType:AuthorityType.MintTokens,newAuthority:null}),
   ];
   const block = (await rpc('getLatestBlockhash',[options])).value;
-  let message = createTransactionMessage({version:'legacy'});
+  let message = createTransactionMessage({version});
+  if (version === 1) {
+    message = setTransactionMessageComputeUnitLimit(300_000, message);
+    message = setTransactionMessageLoadedAccountsDataSizeLimit(16 * 1024 * 1024, message);
+  }
   message = setTransactionMessageFeePayerSigner(payer,message);
   message = setTransactionMessageLifetimeUsingBlockhash({blockhash:block.blockhash,lastValidBlockHeight:BigInt(block.lastValidBlockHeight)},message);
   message = appendTransactionMessageInstructions(instructions,message);
@@ -98,9 +104,21 @@ export async function prepare(founder, treasury) {
       readText()!=='https://raw.githubusercontent.com/mosulonsol-max/MOSUL-HERITAGE-STORE/b36ea2da1c75412f87b03a843b86a233697e34bd/stamp-protocol/telorith-token-metadata.json') {
     throw Error('Preview metadata identity mismatch.');
   }
-  const transaction = await partiallySignTransactionWithSigners([mint],unsigned);
-  return { transaction, wire:getTransactionEncoder().encode(transaction), mint:mint.address, cost,
+  return { transaction:unsigned, wire:getTransactionEncoder().encode(unsigned), mint:mint.address, mintSigner:mint, cost,
     lastValidBlockHeight:block.lastValidBlockHeight };
+}
+
+export async function completeWalletSignature(pending, signedTransaction, treasury) {
+  const signed = getTransactionDecoder().decode(signedTransaction);
+  if (base64(signed.messageBytes) !== base64(pending.transaction.messageBytes)) {
+    throw Error('Phantom returned a different message. Nothing was submitted.');
+  }
+  const signature = signed.signatures[treasury];
+  if (!signature || !await verifySignature(await getPublicKeyFromAddress(treasury), signature, signed.messageBytes)) {
+    throw Error('Missing or invalid treasury signature. Nothing was submitted.');
+  }
+  const complete = await partiallySignTransactionWithSigners([pending.mintSigner], signed);
+  return { txid:getBase58Decoder().decode(signature), wire:getTransactionEncoder().encode(complete) };
 }
 
 export async function checkPreviousAttempt(proof, request = rpc) {
@@ -175,14 +193,17 @@ if (typeof document !== 'undefined') {
       prepareButton.disabled = true;
       try {
         const wallet = wallets.get().find(wallet=>wallet.name==='Phantom' &&
-          wallet.features['standard:connect'] && wallet.features['solana:signAndSendTransaction']);
+          wallet.features['standard:connect'] && wallet.features['solana:signTransaction']);
         if (!wallet) throw Error('Open this page inside a Phantom browser with Solana Wallet Standard signing.');
         const connected = await wallet.features['standard:connect'].connect();
         const account = connected.accounts.find(account=>account.address===treasury && account.chains.includes(chain));
         if (!account) throw Error('Switch Phantom to the authorized treasury wallet.');
         chosen = { wallet,account };
         status.textContent = 'Checking the exact message on Solana Mainnet.';
-        pending = await prepare(founder,treasury);
+        const versions = wallet.features['solana:signTransaction'].supportedTransactionVersions;
+        const version = versions?.includes(1) ? 1 : 0;
+        if (!versions?.includes(version)) throw Error('This wallet does not advertise a supported Solana transaction version.');
+        pending = await prepare(founder,treasury,version);
         output.textContent = [
           'TELORITH / TLRTH · Solana Mainnet','Proposed mint: '+pending.mint,
           '100,000 TLRTH → '+founder,'900,000 TLRTH → '+treasury,
@@ -190,7 +211,7 @@ if (typeof document !== 'undefined') {
           'No freeze authority. Mint authority permanently revoked on execution.',
           'Metadata stays editable by the treasury.',
         ].join('\n');
-        status.textContent = 'Review the exact transaction. The Issue button asks Phantom to sign and send it to Mainnet.';
+        status.textContent = 'Review the exact transaction. The Issue button requests Phantom approval, then submits to Mainnet if approved.';
         signButton.disabled = false;
       } catch(error) {
         status.textContent = error.message;
@@ -204,16 +225,18 @@ if (typeof document !== 'undefined') {
         if (height+10>=pending.lastValidBlockHeight) throw Error('Blockhash is expiring. Prepare a fresh review.');
         if (localStorage.getItem(attemptKey)) throw Error('An issuance attempt is already recorded.');
         localStorage.setItem(attemptKey,JSON.stringify({mint:pending.mint,lastValidBlockHeight:pending.lastValidBlockHeight}));
-        const [{ signature }] = await chosen.wallet.features['solana:signAndSendTransaction'].signAndSendTransaction({
+        const [{ signedTransaction }] = await chosen.wallet.features['solana:signTransaction'].signTransaction({
           account:chosen.account,chain,transaction:pending.wire,
-          options:{skipPreflight:false,preflightCommitment:'confirmed',maxRetries:0},
         });
-        if (!(signature instanceof Uint8Array) || signature.length!==64) throw Error('Phantom did not return a transaction signature.');
-        const txid=getBase58Decoder().decode(signature);
+        const { txid, wire } = await completeWalletSignature(pending,signedTransaction,treasury);
         localStorage.setItem(attemptKey,JSON.stringify({mint:pending.mint,signature:txid}));
         receipt.href='https://explorer.solana.com/tx/'+txid;
         receipt.hidden=false;
         output.textContent += '\nTransaction: '+txid;
+        const submitted = await rpc('sendTransaction', [base64(wire), {
+          encoding:'base64',skipPreflight:false,preflightCommitment:'confirmed',maxRetries:0,
+        }], submissionEndpoint);
+        if (submitted !== txid) throw Error('RPC returned an unexpected transaction signature.');
         status.textContent = 'Submitted to Mainnet. Confirm finalization in the explorer.';
       } catch(error) {
         status.textContent = error.message;

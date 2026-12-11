@@ -142,9 +142,10 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
     res.setHeader('cache-control', 'no-store');
     res.setHeader('x-content-type-options', 'nosniff');
     res.setHeader('referrer-policy', 'no-referrer');
-    res.setHeader('content-security-policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+    const [route] = req.url.split('?');
+    const connectPolicy = route === '/telorith/issuance-review' ? "; connect-src 'self' https://solana-rpc.publicnode.com" : '';
+    res.setHeader('content-security-policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" + connectPolicy);
     try {
-      const [route] = req.url.split('?');
       const asset = assets.get(route);
       if (req.method === 'GET' && asset) {
         const [file, mime] = asset;

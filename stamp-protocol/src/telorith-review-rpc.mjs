@@ -12,7 +12,12 @@ function wire(value, unsigned = false) {
   if (typeof value !== 'string' || value.length > 1660 || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) return false;
   const bytes = Buffer.from(value,'base64');
   if (!bytes.length || bytes.toString('base64') !== value) return false;
-  return !unsigned || (bytes[0] === 2 && bytes.length > 129 && bytes.subarray(1,129).every(byte=>byte===0));
+  if (!unsigned) return true;
+  // V1 places its two signatures after the message. Legacy and V0 put them first.
+  if (bytes[0] === 0x81) {
+    return bytes[1] === 2 && bytes.length > 130 && bytes.subarray(-128).every(byte => byte === 0);
+  }
+  return bytes[0] === 2 && bytes.length > 129 && bytes.subarray(1,129).every(byte => byte === 0);
 }
 
 export function validateReviewRequest(method, params) {
