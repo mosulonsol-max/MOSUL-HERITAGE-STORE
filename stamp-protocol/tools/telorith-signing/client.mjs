@@ -103,6 +103,23 @@ export async function prepare(founder, treasury) {
     lastValidBlockHeight:block.lastValidBlockHeight };
 }
 
+export async function checkPreviousAttempt(proof, request = rpc) {
+  if (proof?.signature) return 'signature-recorded';
+  if (!Number.isSafeInteger(proof?.lastValidBlockHeight) || proof.lastValidBlockHeight < 0) {
+    throw Error('Missing previous transaction expiry.');
+  }
+  const mint = address(proof.mint);
+  const finalized = await request('getEpochInfo');
+  if (!Number.isSafeInteger(finalized?.blockHeight) || !Number.isSafeInteger(finalized?.absoluteSlot)) {
+    throw Error('Invalid finalized Mainnet response.');
+  }
+  if (finalized.blockHeight <= proof.lastValidBlockHeight) return 'still-live';
+  const account = await request('getAccountInfo',[mint,{minContextSlot:finalized.absoluteSlot}]);
+  if (!Number.isSafeInteger(account?.context?.slot) || account.context.slot < finalized.absoluteSlot ||
+      !Object.hasOwn(account,'value')) throw Error('Stale finalized account check.');
+  return account.value === null ? 'safe-to-prepare' : 'mint-exists';
+}
+
 if (typeof document !== 'undefined') {
   const wallets = getWallets();
   const status = document.getElementById('status');
@@ -110,6 +127,7 @@ if (typeof document !== 'undefined') {
   const signButton = document.getElementById('sign');
   const output = document.getElementById('review');
   const receipt = document.getElementById('receipt');
+  const recover = document.getElementById('check-previous');
   const attemptKey = 'telorith-mainnet-issuance-v1';
   const params = new URLSearchParams(location.hash.slice(1));
   let pending;
@@ -128,6 +146,31 @@ if (typeof document !== 'undefined') {
       }
     }
     prepareButton.disabled = Boolean(previous);
+    recover.hidden = !previous || Boolean(previous.signature);
+    recover.onclick = async () => {
+      recover.disabled = true;
+      try {
+        const saved = localStorage.getItem(attemptKey);
+        const result = await checkPreviousAttempt(JSON.parse(saved ?? 'null'));
+        if (result === 'safe-to-prepare') {
+          if (localStorage.getItem(attemptKey) !== saved) throw Error('Attempt changed. Reload this page.');
+          localStorage.removeItem(attemptKey);
+          pending = undefined;
+          signButton.disabled = true;
+          prepareButton.disabled = false;
+          recover.hidden = true;
+          status.textContent = 'The previous transaction expired and its mint does not exist. You may prepare a new review.';
+        } else if (result === 'still-live') {
+          status.textContent = 'The previous transaction can still land. Check again after expiration.';
+        } else {
+          status.textContent = 'A mint or transaction was found. Verify it before doing anything else.';
+        }
+      } catch(error) {
+        status.textContent = error.message;
+      } finally {
+        recover.disabled = false;
+      }
+    };
     prepareButton.onclick = async () => {
       prepareButton.disabled = true;
       try {
@@ -176,6 +219,7 @@ if (typeof document !== 'undefined') {
         status.textContent = error.message;
         if (localStorage.getItem(attemptKey)) {
           status.textContent += ' Check the saved mint before any retry.';
+            recover.hidden = false;
         } else {
           prepareButton.disabled=false;
         }

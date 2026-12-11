@@ -24,6 +24,11 @@ export function validateReviewRequest(method, params) {
       return method==='getGenesisHash' ? [] : [options];
     case 'getMinimumBalanceForRentExemption':
       return [82,165].includes(params[0]) ? [params[0],options] : null;
+    case 'getEpochInfo':
+      return [{commitment:'finalized'}];
+    case 'getAccountInfo':
+      return pubkey(params[0]) && Number.isSafeInteger(params[1]?.minContextSlot) && params[1].minContextSlot >= 0
+        ? [params[0],{commitment:'finalized',encoding:'base64',minContextSlot:params[1].minContextSlot}] : null;
     case 'getBalance': {
       const minimum=params[1]?.minContextSlot;
       return pubkey(params[0]) && (minimum===undefined || Number.isSafeInteger(minimum) && minimum>=0)
