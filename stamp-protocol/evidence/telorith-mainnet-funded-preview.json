@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-12-11T17:21:35.507Z",
+  "network": "solana-mainnet-beta",
+  "scope": "unsigned disposable mint and allocation preview; excludes metadata",
+  "feeLamports": 10000,
+  "feeSlot": 480284238,
+  "accountRentLamports": 2049700,
+  "totalLamports": 2059700,
+  "treasuryBalanceSlot": 480284187,
+  "passed": true,
+  "simulationSlot": 480284239,
+  "simulationError": null,
+  "unitsConsumed": 36680,
+  "accountChecks": {
+    "supplyRaw": "1000000000000",
+    "decimals": 6,
+    "founderRaw": "100000000000",
+    "treasuryRaw": "900000000000",
+    "mintAuthorityRevoked": true,
+    "freezeAuthorityAbsent": true
+  },
+  "signed": false,
+  "submitted": false,
+  "messageSha256": "5ea78d81ad7ee7ace0c39914741e4b16c84888ab8dc2806dd130a1e17d323a8b"
+}
