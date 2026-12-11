@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">TELORITH mark</title>
+  <rect width="256" height="256" rx="48" fill="#101a27"/>
+  <path d="M46 66h164l-18 30h-48v96l-32 18V96H64z" fill="#e8f4f1"/>
+  <path d="M61 137h27v37l-27-16zm107 0h27v21l-27 16z" fill="#4cd7ab"/>
+</svg>

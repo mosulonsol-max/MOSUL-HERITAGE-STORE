@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-12-11T13:58:24.763Z",
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "genesisVerified": true,
+  "walletObservationSlot": 480227502,
+  "wallets": [
+    {"role":"founder","validBase58Length":true,"onChainAccountExists":false,"controlVerified":false},
+    {"role":"treasury","validBase58Length":true,"onChainAccountExists":true,"systemAccount":true,"controlVerified":false}
+  ],
+  "minimumRentLamports": {"mint82Bytes":540750,"tokenAccount165Bytes":754475},
+  "submissions": 0
+}

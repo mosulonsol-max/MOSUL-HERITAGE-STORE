@@ -13,3 +13,19 @@ Use reviewed current tooling, verify network genesis and program IDs, check reci
 
 ## Status
 Preparation document only. No actual unsigned transaction, simulation, issuance, funding or deployment performed. No change outside stamp-protocol. Existing application identifiers remain unchanged. No public launch authorization inferred from approval to prepare.
+
+## Evidence implementation — 2026-12-11
+
+The owner has specified the 90% allocation to the project treasury. Internal
+treasury distribution is still unapproved. Keep the real recipient addresses
+and any signature receipts out of the repository. The new wallet-proof CLI
+creates an expiring sign-message challenge requiring no transaction signature.
+Its successful verification is evidence of control of the challenged key,
+not approval to move funds. For multisig or program custody, independently
+verify the governing signers, threshold and authority instead.
+
+The release-check module validates exact finalized allocation and authorities
+on normalized receipt data. It has no RPC write path. An independent chain
+review must still verify token program, associated accounts, metadata and
+actual signatures. This is an issuance preflight, not an unsigned transaction.
+[Whitepaper draft](TELORITH-WHITEPAPER.md) · [Cost screen](TELORITH-LIQUIDITY-REVIEW.md)
