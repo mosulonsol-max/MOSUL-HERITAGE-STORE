@@ -15,3 +15,7 @@ Owner approved TELORITH / TLRTH and instructed immediate launch preparation, con
 5. Owner approves exact transaction and fees, signs locally; verify finalized mint and authorities independently before publishing address. Liquidity and public trading require separate approval and compliance.
 
 Scope: stamp-protocol only on stamp-protocol-development. No main or HERITAGE changes. Development budget remains zero; owner-funded launch budget pending. This document is a decision record, not evidence of tests, legal clearance, deployment or issuance.
+
+## Owner allocation — 2026-12-11
+
+Owner explicitly reserves 100,000 TLRTH (10% of the fixed maximum supply) as personal property, separate from project treasury, liquidity and operating funds. At six decimals this is 100000000000 raw units. The remaining 900,000 TLRTH (900000000000 raw units) are unallocated pending an approved distribution plan. No additional issuance may fund this allocation. Disclose the founder allocation and any transfer restrictions before public sale. No vesting or lock is assumed without owner approval. Verify the owner's public receiving address and allocation on Devnet before mainnet; never request private keys. This records an allocation decision, not an actual transfer or issuance.
