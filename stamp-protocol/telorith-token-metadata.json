@@ -1,5 +1,7 @@
 {
   "name": "TELORITH",
   "symbol": "TLRTH",
-  "description": "TELORITH is a token intended for a financial infrastructure project under development. Proposed services include asset verification, payments and application-level cryptographic agility. No guarantee of returns, service availability or network-level post-quantum security."
+  "description": "TELORITH is the proposed token of a financial infrastructure project under development. Token ownership is not required to use the payment engine. No guaranteed returns, redemption or price.",
+  "image": "https://raw.githubusercontent.com/mosulonsol-max/MOSUL-HERITAGE-STORE/d2e9c66e9fea518820ce74d92c2c5aaeb19f11ed/stamp-protocol/public/telorith/mark.png",
+  "external_url": "https://qstamp-sandbox.onrender.com/telorith"
 }
