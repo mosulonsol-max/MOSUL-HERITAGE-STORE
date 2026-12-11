@@ -14,3 +14,7 @@ section { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #36515a; borde
 dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1rem; }
 dt { color: #b8cdce; font-size: .9rem; }
 dd { margin: .3rem 0 0; font-weight: 700; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #c0d4d4; }
+textarea { display: block; width: 100%; font: inherit; }
+button { padding: .65rem 1rem; font: inherit; cursor: pointer; }
+button:disabled { cursor: default; }

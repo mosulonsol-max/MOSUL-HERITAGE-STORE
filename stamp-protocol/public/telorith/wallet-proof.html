@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TELORITH · Wallet control</title>
+  <link rel="stylesheet" href="/telorith/site.css">
+</head>
+<body>
+  <main>
+    <h1>Wallet control</h1>
+    <p>Sign a message to prove control of the specified Solana address. The signature does not authorize any transaction or move funds.</p>
+    <section>
+      <p id="status" role="status" aria-live="polite"></p>
+      <pre id="message"></pre>
+      <button id="sign" type="button" disabled>Sign proof message</button>
+      <p><label for="proof">Copy the resulting proof and return it in the original conversation.</label></p>
+      <textarea id="proof" readonly rows="4"></textarea>
+    </section>
+  </main>
+  <script type="module" src="/telorith/wallet-proof.mjs"></script>
+</body>
+</html>

@@ -23,6 +23,8 @@ const assets = new Map([
   ['/telorith/site.css', ['telorith/site.css', 'text/css; charset=utf-8']],
   ['/telorith/mark.svg', ['telorith/mark.svg', 'image/svg+xml']],
   ['/telorith/mark.png', ['telorith/mark.png', 'image/png']],
+  ['/telorith/wallet-proof', ['telorith/wallet-proof.html', 'text/html; charset=utf-8']],
+  ['/telorith/wallet-proof.mjs', ['telorith/wallet-proof.mjs', 'text/javascript; charset=utf-8']],
 ]);
 const hash = value => createHash('sha256').update(value).digest();
 
