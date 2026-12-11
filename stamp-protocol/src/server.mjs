@@ -25,6 +25,8 @@ const assets = new Map([
   ['/telorith/mark.png', ['telorith/mark.png', 'image/png']],
   ['/telorith/wallet-proof', ['telorith/wallet-proof.html', 'text/html; charset=utf-8']],
   ['/telorith/wallet-proof.mjs', ['telorith/wallet-proof.mjs', 'text/javascript; charset=utf-8']],
+  ['/telorith/issuance-review', ['telorith/issuance-review.html', 'text/html; charset=utf-8']],
+  ['/telorith/issuance-review.mjs', ['telorith/issuance-review.mjs', 'text/javascript; charset=utf-8']],
 ]);
 const hash = value => createHash('sha256').update(value).digest();
 
@@ -139,7 +141,9 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
     res.setHeader('cache-control', 'no-store');
     res.setHeader('x-content-type-options', 'nosniff');
     res.setHeader('referrer-policy', 'no-referrer');
-    res.setHeader('content-security-policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+    const issuanceReview = req.url === '/telorith/issuance-review';
+    const connectPolicy = issuanceReview ? "; connect-src 'self' https://api.mainnet-beta.solana.com" : '';
+    res.setHeader('content-security-policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" + connectPolicy);
     try {
       const [route] = req.url.split('?');
       const asset = assets.get(route);

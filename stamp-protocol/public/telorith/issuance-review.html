@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TELORITH · Issuance review</title>
+  <link rel="stylesheet" href="/telorith/site.css">
+</head>
+<body>
+  <main>
+    <h1>Issuance review</h1>
+    <p>Prepare a short-lived Solana Mainnet transaction. This page signs locally in Phantom and does not broadcast.</p>
+    <section>
+      <p id="status" role="status" aria-live="polite"></p>
+      <button id="prepare" disabled>Prepare Mainnet review</button>
+      <pre id="review"></pre>
+      <button id="sign" disabled>Sign only in Phantom</button>
+      <a id="save" download="telorith-signed-transaction.json" hidden>Save signed transaction privately</a>
+    </section>
+  </main>
+  <script type="module" src="/telorith/issuance-review.mjs"></script>
+</body>
+</html>
