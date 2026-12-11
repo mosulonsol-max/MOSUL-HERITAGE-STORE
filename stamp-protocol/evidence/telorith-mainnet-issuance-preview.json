@@ -1,0 +1,34 @@
+{
+  "observedAt": "2026-12-11T14:24:04.763Z",
+  "network": "solana-mainnet-beta",
+  "scope": "unsigned disposable message for mint and allocations; metadata excluded",
+  "rpcFee": 10000,
+  "rpcFeeSlot": 480234640,
+  "allocationRentLamports": 2049700,
+  "payerCandidateFunded": false,
+  "simulation": {
+    "slot": 480234671,
+    "error": {
+      "InstructionError": [
+        2,
+        {
+          "Custom": 1
+        }
+      ]
+    },
+    "unitsConsumed": 11893,
+    "failureHints": [
+      "insufficient funds"
+    ]
+  },
+  "instructions": 7,
+  "messageSha256": "c909fe3e7fdacfde40d7af203494701133f30dd3163387c63c82b42d8ef886f3",
+  "submitted": false,
+  "signed": false,
+  "tooling": {
+    "kit": "8.6.0",
+    "token": "0.18.0",
+    "system": "0.16.0",
+    "reportedNpmAdvisories": 0
+  }
+}
