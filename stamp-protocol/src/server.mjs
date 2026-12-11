@@ -12,6 +12,7 @@ import { createMintReader } from './mint-link.mjs';
 import { openDevnetInvoices } from './devnet-invoices.mjs';
 import { openBridgeJournal } from './bridge.mjs';
 import { ChainEvidenceError, createTestnetEvidenceVerifier, createZcashEvidenceRpc } from './chain-verification.mjs';
+import { createReviewRpc, validateReviewRequest } from './telorith-review-rpc.mjs';
 import { createRpc, createConsensusRpc } from './rpc.mjs';
 
 const assets = new Map([
@@ -110,7 +111,7 @@ function configuredBridge(raw = defaultBridgeProviders) {
   return verifiers;
 }
 
-export function createQstampServer({ path = ':memory:', principals = [], bridgeVerifiers = {}, mintConfig, invoiceConfig } = {}) {
+export function createQstampServer({ path = ':memory:', principals = [], bridgeVerifiers = {}, mintConfig, invoiceConfig, reviewRpc = createReviewRpc() } = {}) {
   const uniqueIds = new Set();
   const uniqueTokens = new Set();
   const identities = principals.map(({ id, role, token }) => {
@@ -141,9 +142,7 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
     res.setHeader('cache-control', 'no-store');
     res.setHeader('x-content-type-options', 'nosniff');
     res.setHeader('referrer-policy', 'no-referrer');
-    const issuanceReview = req.url === '/telorith/issuance-review';
-    const connectPolicy = issuanceReview ? "; connect-src 'self' https://api.mainnet-beta.solana.com" : '';
-    res.setHeader('content-security-policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" + connectPolicy);
+    res.setHeader('content-security-policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
     try {
       const [route] = req.url.split('?');
       const asset = assets.get(route);
@@ -152,6 +151,18 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
         const content = await readFile(new URL('../public/' + file, import.meta.url));
         res.writeHead(200, { 'content-type': mime });
         return res.end(content);
+      }
+      if (req.method === 'POST' && route === '/api/telorith/issuance-review') {
+        const command = await readCommand(req);
+        const params = validateReviewRequest(command.method, command.params);
+        if (!params || command.jsonrpc !== '2.0' || command.id !== 1) {
+          return respond(res, 400, { error: 'Unsupported review request' });
+        }
+        try {
+          return respond(res, 200, { jsonrpc: '2.0', id: 1, result: await reviewRpc(command.method, params) });
+        } catch {
+          return respond(res, 503, { error: 'Solana review temporarily unavailable' });
+        }
       }
       if (req.method === 'GET' && route === '/api/status') {
         return respond(res, 200, {

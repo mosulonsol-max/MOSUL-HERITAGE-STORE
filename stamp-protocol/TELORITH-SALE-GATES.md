@@ -36,3 +36,13 @@ The Metadata URI and logo refer to pinned commits.
 [Central Bank of Iraq circular](https://cbi.iq/news/print_news/2226) ·
 [Liquidity and cost screen](TELORITH-LIQUIDITY-REVIEW.md) ·
 [Raydium fee documentation](https://docs.raydium.io/reference/fee-comparison)
+
+### Owner-directed live issuance
+
+The current route prepares the approved capped transaction and lets the
+owner explicitly sign and submit it through Phantom. The same-origin review
+RPC accepts only bounded read and unsigned preflight requests. The server
+has no transaction submission endpoint. The browser records an attempt
+before requesting broadcast and requires inspection of an unclear result
+before retrying. Submission is distinct from independently verified
+finalization.

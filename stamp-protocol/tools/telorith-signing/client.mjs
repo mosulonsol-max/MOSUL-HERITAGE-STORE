@@ -1,13 +1,13 @@
 import { address, appendTransactionMessageInstructions, compileTransaction, createNoopSigner,
   createTransactionMessage, generateKeyPairSigner, getAddressEncoder, getProgramDerivedAddress,
-  getTransactionDecoder, getTransactionEncoder, partiallySignTransactionWithSigners,
+  getBase58Decoder, getTransactionEncoder, partiallySignTransactionWithSigners,
   setTransactionMessageFeePayerSigner, setTransactionMessageLifetimeUsingBlockhash } from '@solana/kit';
 import { getCreateAccountInstruction } from '@solana-program/system';
 import { AuthorityType, getCreateAssociatedTokenInstructionAsync, getInitializeMint2Instruction,
   getMintToCheckedInstruction, getSetAuthorityInstruction, TOKEN_PROGRAM_ADDRESS } from '@solana-program/token';
 import { getWallets } from '@wallet-standard/app';
 
-const endpoint = 'https://api.mainnet-beta.solana.com';
+const endpoint = '/api/telorith/issuance-review';
 const metadataProgram = address('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
 const system = address('11111111111111111111111111111111');
 const sysvar = address('Sysvar1nstructions1111111111111111111111111');
@@ -109,7 +109,8 @@ if (typeof document !== 'undefined') {
   const prepareButton = document.getElementById('prepare');
   const signButton = document.getElementById('sign');
   const output = document.getElementById('review');
-  const save = document.getElementById('save');
+  const receipt = document.getElementById('receipt');
+  const attemptKey = 'telorith-mainnet-issuance-v1';
   const params = new URLSearchParams(location.hash.slice(1));
   let pending;
   let chosen;
@@ -117,12 +118,21 @@ if (typeof document !== 'undefined') {
     const founder = address(params.get('founder'));
     const treasury = address(params.get('treasury'));
     if (founder===treasury) throw Error('The founder and treasury must be distinct.');
-    prepareButton.disabled = false;
+    const previous = JSON.parse(localStorage.getItem(attemptKey) ?? 'null');
+    if (previous) {
+      status.textContent = 'An issuance attempt is already recorded. Check the saved mint before trying again.';
+      output.textContent = 'Mint: ' + previous.mint + (previous.signature ? '\nTransaction: ' + previous.signature : '');
+      if (previous.signature) {
+        receipt.href='https://explorer.solana.com/tx/'+previous.signature;
+        receipt.hidden=false;
+      }
+    }
+    prepareButton.disabled = Boolean(previous);
     prepareButton.onclick = async () => {
       prepareButton.disabled = true;
       try {
         const wallet = wallets.get().find(wallet=>wallet.name==='Phantom' &&
-          wallet.features['standard:connect'] && wallet.features['solana:signTransaction']);
+          wallet.features['standard:connect'] && wallet.features['solana:signAndSendTransaction']);
         if (!wallet) throw Error('Open this page inside a Phantom browser with Solana Wallet Standard signing.');
         const connected = await wallet.features['standard:connect'].connect();
         const account = connected.accounts.find(account=>account.address===treasury && account.chains.includes(chain));
@@ -137,7 +147,7 @@ if (typeof document !== 'undefined') {
           'No freeze authority. Mint authority permanently revoked on execution.',
           'Metadata stays editable by the treasury.',
         ].join('\n');
-        status.textContent = 'Review the exact transaction, then sign in Phantom. This page does not broadcast.';
+        status.textContent = 'Review the exact transaction. The Issue button asks Phantom to sign and send it to Mainnet.';
         signButton.disabled = false;
       } catch(error) {
         status.textContent = error.message;
@@ -149,25 +159,26 @@ if (typeof document !== 'undefined') {
       try {
         const height = await rpc('getBlockHeight',[options]);
         if (height+10>=pending.lastValidBlockHeight) throw Error('Blockhash is expiring. Prepare a fresh review.');
-        const [{ signedTransaction }] = await chosen.wallet.features['solana:signTransaction'].signTransaction({
+        if (localStorage.getItem(attemptKey)) throw Error('An issuance attempt is already recorded.');
+        localStorage.setItem(attemptKey,JSON.stringify({mint:pending.mint,lastValidBlockHeight:pending.lastValidBlockHeight}));
+        const [{ signature }] = await chosen.wallet.features['solana:signAndSendTransaction'].signAndSendTransaction({
           account:chosen.account,chain,transaction:pending.wire,
+          options:{skipPreflight:false,preflightCommitment:'confirmed',maxRetries:0},
         });
-        const signed = getTransactionDecoder().decode(signedTransaction);
-        if (base64(signed.messageBytes)!==base64(pending.transaction.messageBytes)) throw Error('Wallet changed the reviewed message.');
-        for(const signer of [treasury,pending.mint]){
-          const key=await crypto.subtle.importKey('raw',encodeAddress.encode(signer),'Ed25519',false,['verify']);
-          if (!signed.signatures[signer] || !await crypto.subtle.verify('Ed25519',key,signed.signatures[signer],signed.messageBytes)){
-            throw Error('Missing or invalid transaction signature.');
-          }
-        }
-        const blob=new Blob([JSON.stringify({mint:pending.mint,lastValidBlockHeight:pending.lastValidBlockHeight,
-          signedTransaction:base64(signedTransaction)},null,2)],{type:'application/json'});
-        save.href=URL.createObjectURL(blob);
-        save.hidden=false;
-        status.textContent = 'Signed locally. Keep the signed transaction private. It has not been broadcast.';
+        if (!(signature instanceof Uint8Array) || signature.length!==64) throw Error('Phantom did not return a transaction signature.');
+        const txid=getBase58Decoder().decode(signature);
+        localStorage.setItem(attemptKey,JSON.stringify({mint:pending.mint,signature:txid}));
+        receipt.href='https://explorer.solana.com/tx/'+txid;
+        receipt.hidden=false;
+        output.textContent += '\nTransaction: '+txid;
+        status.textContent = 'Submitted to Mainnet. Confirm finalization in the explorer.';
       } catch(error) {
         status.textContent = error.message;
-        prepareButton.disabled=false;
+        if (localStorage.getItem(attemptKey)) {
+          status.textContent += ' Check the saved mint before any retry.';
+        } else {
+          prepareButton.disabled=false;
+        }
       }
     };
   } catch {
