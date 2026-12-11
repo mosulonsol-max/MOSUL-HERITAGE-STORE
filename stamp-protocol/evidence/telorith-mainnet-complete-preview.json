@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-12-11T17:32:38.353Z",
+  "network": "solana-mainnet-beta",
+  "scope": "unsigned disposable mint, metadata and allocation preview",
+  "feeLamports": 10000,
+  "feeSlot": 480287315,
+  "accountRentLamports": 2049700,
+  "mintAndAtaAndNetworkFeeLamports": 2059700,
+  "totalSimulatedDebitLamports": 13952325,
+  "treasuryBalanceSlot": 480287260,
+  "passed": true,
+  "simulationSlot": 480287314,
+  "simulationError": null,
+  "unitsConsumed": 74948,
+  "accountChecks": {
+    "name": "TELORITH",
+    "symbol": "TLRTH",
+    "metadataUri": "https://raw.githubusercontent.com/mosulonsol-max/MOSUL-HERITAGE-STORE/b36ea2da1c75412f87b03a843b86a233697e34bd/stamp-protocol/telorith-token-metadata.json",
+    "metadataRentLamports": 11892625,
+    "metadataMutable": true,
+    "metadataUpdateAuthority": "treasury",
+    "supplyRaw": "1000000000000",
+    "decimals": 6,
+    "founderRaw": "100000000000",
+    "treasuryRaw": "900000000000",
+    "mintAuthorityRevoked": true,
+    "freezeAuthorityAbsent": true
+  },
+  "signed": false,
+  "submitted": false,
+  "messageSha256": "9b8ea8d2c3fed437b46f614a28eb58e63cdb943ed9823ada65e8cc8d8c94d7c3",
+  "toolingAudit": {
+    "scope": "isolated simulation SDK dependencies",
+    "critical": 0,
+    "high": 0,
+    "moderate": 9
+  }
+}
