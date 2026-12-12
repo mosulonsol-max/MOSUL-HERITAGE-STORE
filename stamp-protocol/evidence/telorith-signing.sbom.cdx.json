@@ -1,0 +1,2982 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:ae6ec19f-4d07-4228-a54f-dfc7ffae2f33",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-12T10:20:25.722Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "tools": [
+      {
+        "vendor": "npm",
+        "name": "cli",
+        "version": "11.21.3"
+      }
+    ],
+    "component": {
+      "bom-ref": "telorith-signing-build@1.0.0",
+      "type": "library",
+      "name": "telorith-signing",
+      "version": "1.0.0",
+      "scope": "required",
+      "purl": "pkg:npm/telorith-signing-build@1.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ],
+      "externalReferences": []
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "@esbuild/aix-ppc64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/aix-ppc64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/aix-ppc64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/aix-ppc64/-/aix-ppc64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5c4c5c3be76f2cabd5b4d4e26d24c17a3d4d0806da1a15a7f56c3564fc7cd2ab1a8613c57bff238163f421c84d7b41771f0914ee7f1e8e11fc6e3a27aa1b7c99"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/android-arm@0.28.2",
+      "type": "library",
+      "name": "@esbuild/android-arm",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/android-arm@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9175e888f55519072721818e79aa2fc0e511a678830694aae00d37aa443e04c42ab461ba1d86a9df19def42d4ed72a384d1deac65097e48aaa997e9f168d8baa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/android-arm64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/android-arm64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/android-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/android-arm64/-/android-arm64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e587ca79e23ca967c16485febb6c590b76656f73acfe02d2dac6c428cf88e1939cb169874b658bcac09c4190c0151b250d45393a2ab8e207fa3d8375bc6c06e4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/android-x64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/android-x64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/android-x64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3b7f3b8ad7bb4b353209ccb72505f83f86cbb4403b6cb2e4c7e7acbdee491e7c987cd4f1715a57668f6385d07495328de38833b442d3754ee74bc36bd7a16cd5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/darwin-arm64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/darwin-arm64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/darwin-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9f82aa90e42badac4725c82333546fc1b8a07d028828956933bc69f8ab318b2512ad17485e7b7bdd586b3c0c747d5e388607e62152a3c4c37d275b798f249593"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/darwin-x64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/darwin-x64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/darwin-x64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "baaeacb885983f7eeacc675d04a3f0e501103e2e8788b1ac3bb5269297f2698350dc3fab37ac3a59fc07fa7baa7065d6bdac06c31384ae83b86069c587de5acf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/freebsd-arm64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/freebsd-arm64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/freebsd-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9fe234053491228cbe77a44f2a7115c2a979530049a25cadbd8e2600e204268aca96a80f208f22c7ab25555adf6794e78fb825219be5a3295b07f1093cc5845f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/freebsd-x64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/freebsd-x64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/freebsd-x64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/freebsd-x64/-/freebsd-x64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "efc5c94c992f3ecd24cf6c3ad77d353c98d797883bab726a898319fccff2548ef710706b0914e0921bbda2a1bbbcfaaaf9aff269d116f1a0fe6a02a5939c6b9a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/linux-arm@0.28.2",
+      "type": "library",
+      "name": "@esbuild/linux-arm",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/linux-arm@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/linux-arm/-/linux-arm-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5e50e7bb6ab9ca8a9e9acfb16b2eb0480720f430c3ecaf512ca64404e3199b7724369241bce5f6d2d49f6f2f0a7ebae120d0f2bfd57661564a63f4a9a06248f3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/linux-arm64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/linux-arm64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/linux-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a56e000b43f78adf1cedda3d315338a79d45cc7cdd33f4d9adeaeeae045c1c9d964dad55435088ab5f319dc7e9049c38a23922659aca5b6c8805604ff768fa52"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/linux-ia32@0.28.2",
+      "type": "library",
+      "name": "@esbuild/linux-ia32",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/linux-ia32@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/linux-ia32/-/linux-ia32-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0986e78fbf07b08780f8386050a80509fbcdb131c584c32b8a752b319a435c95ca37c4f75d589367ffb0b47795c44598f1ec12cd314dfa74664b03b6b5968b51"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/linux-loong64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/linux-loong64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/linux-loong64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/linux-loong64/-/linux-loong64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6eec2477c9eca61e11f9a8d1bf0d2a3391e36bf4d7428c37a6dcd63b611b1bf72a70890796846b76506d425b21c98193345bdf91f279b693cb5646380edb0f7d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/linux-mips64el@0.28.2",
+      "type": "library",
+      "name": "@esbuild/linux-mips64el",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/linux-mips64el@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/linux-mips64el/-/linux-mips64el-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "655ca46c3ca4ef9d7d57088d6fd2dc8fd9bc5cceafe55f6e28fbeb10c92411e7557b07fed22b6485a869e070e98044578702d1a56172a6c19b1bf27cb3442324"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/linux-ppc64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/linux-ppc64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/linux-ppc64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/linux-ppc64/-/linux-ppc64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0805e5f83b5df5452e25df2928a77087a30b9b7314322a8c3e6859ded4d25cfa9fc90def0e5e91e6165d67f918a232b8a1f5ed75f4afd6d16af17cd6c7785e35"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/linux-riscv64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/linux-riscv64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/linux-riscv64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "19e5c27a3e0842d53507e4250d5f16fd146f6f32373bf4adb2cfbf6c25efe25665b3958646dbb66bedc9900de2e2a21494c5e970779b5a917c024261013a30b8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/linux-s390x@0.28.2",
+      "type": "library",
+      "name": "@esbuild/linux-s390x",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/linux-s390x@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/linux-s390x/-/linux-s390x-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "dc7d707936193f1b7f58e841caccd06726d2f70e652b3527d450ccb2010285b1d64301d841045f071802719bcf8631df2b22632227afbcc98451ac09add63d0e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/linux-x64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/linux-x64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e314d9af5154992a105b85c85a68addedcd0ad44d933e3773f45d5f3144e298179d177c8ef178ef74fb56d9bcdc3122e7d0f610d0551247e588603d517c03f1d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/netbsd-arm64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/netbsd-arm64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/netbsd-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/netbsd-arm64/-/netbsd-arm64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b120134633de0c1837a5d807a107e8601a1bd752a4d4519af65ba2e51207642a029096bd40a96f977fef2b3daeb02998623b3bca6251ff6367b2a7be1e3b799f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/netbsd-x64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/netbsd-x64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/netbsd-x64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/netbsd-x64/-/netbsd-x64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "96a9f3095fa633480800368a8a188283a89f81f5362f7879137deb35004dd58e0c6951a7cebcb39afbdfed41f1a6ba50744f21a6a2e8949f5197e4a42110e9cb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/openbsd-arm64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/openbsd-arm64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/openbsd-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/openbsd-arm64/-/openbsd-arm64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "00bdaa2482c7ee5363ac3982403bddc4c7c0508bfc28c3593afaf0010f22f3ffe7b4bf457e584ec8c27c39948c05bf3f0165dedffe6fe52db4cb7cc2a1958aa1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/openbsd-x64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/openbsd-x64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/openbsd-x64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/openbsd-x64/-/openbsd-x64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "42d8ae3f2b5c851c82e2bc142a17b125d40abc3b99ea15a5a22de282a3d03542424b5feff4488edd44ce5d1e80dc5a0ca387e700a6d625da9a23084ece1f2a13"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/openharmony-arm64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/openharmony-arm64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/openharmony-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/openharmony-arm64/-/openharmony-arm64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5a48580e6a538cbbc6952700d6bc234549a197893ca174777086eda969842e053f7457871e51259710ef75670d255f6b6f309ec41e6fcfc82d35ec162e0093ed"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/sunos-x64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/sunos-x64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/sunos-x64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/sunos-x64/-/sunos-x64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "18f3129133ad327bf653617c8317b8228eaa995b3e60aca9f37d84b6aab1af48459e0997437af3c32b5e966dc6227ed3e15be245495fdec3a004e89376f69fee"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/win32-arm64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/win32-arm64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/win32-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/win32-arm64/-/win32-arm64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3c886112413db8f06579106b404269527ecc06789b6736c6cd858f998df1f98a1583ff79cdb8c1e02c4f3ce43c979b5860ce2631a0ad845f3fd4321f05043259"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/win32-ia32@0.28.2",
+      "type": "library",
+      "name": "@esbuild/win32-ia32",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/win32-ia32@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/win32-ia32/-/win32-ia32-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "62625b7d396f53b49d9fd041fb83d1112e2807aa71812dfb30038d8fe841aff7295d2d5a04f297c4d9c36eef900963e3d28f5d832c5eabbf60e9ce4ff0a7ae60"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@esbuild/win32-x64@0.28.2",
+      "type": "library",
+      "name": "@esbuild/win32-x64",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40esbuild/win32-x64@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e5e6e9c6bde758cceb2ffae7508ef9e4992e79ed1b1cbfc6ab459317d96f729bfbdf0029e5ebbc31f0548162bd6e15af6638fbc97f1eb5fffcb48f0d7b2ebde6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana-program/system@0.16.0",
+      "type": "library",
+      "name": "@solana-program/system",
+      "version": "0.16.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana-program/system@0.16.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana-program/system/-/system-0.16.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "fd11baab6136bc6fd7a5d3adf098ff91b424b4f94be49c89b8d18078df700dcc4a0ca42dac64c9a43ac9810531884cb6ddfb0f35741b2cdf17782b58a0ca1fdd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana-program/token@0.18.0",
+      "type": "library",
+      "name": "@solana-program/token",
+      "version": "0.18.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana-program/token@0.18.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana-program/token/-/token-0.18.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "60d375dc8e01c419c63c69343733ff2cb40c0a625576e9dbb60aa397bfc67e9d5f0d742b29787d75ff31bbed9ac8d76f8c62580b873d0f9bd9a557ad1ddc8969"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/accounts@8.6.0",
+      "type": "library",
+      "name": "@solana/accounts",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/accounts@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/accounts/-/accounts-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c8872b2a36d45f3b352ba2a471125f00714eb27f09a69f4079ccdc1ce1d0a01bf5d40c473392a67424eff2b9efece39babaf7ab1dde0a5b6a6571b6a9cbd2679"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/addresses@8.6.0",
+      "type": "library",
+      "name": "@solana/addresses",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/addresses@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/addresses/-/addresses-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "577d2ca5afb32ac63b8b87a5104399401ff5c6945cd02cdb4b2a48ff24d9c23fc1835a34f53e80fa97e53034c1a08587dec8259a281d2b58c0a4438e03b072a6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/assertions@8.6.0",
+      "type": "library",
+      "name": "@solana/assertions",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/assertions@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/assertions/-/assertions-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cd015b6683c51371aa070ffb272671687e6dfc86e6ede1ce98e7d1239e36ff3cf40475929cc911d0de5a4a774f25df5cade3143fe985b57f2102be9b67aac306"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/codecs@8.6.0",
+      "type": "library",
+      "name": "@solana/codecs",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/codecs@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/codecs/-/codecs-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "eef5152dd6254dacb7aec8a38813cde20f7dd95f115db818d833405ebb04e9e1c59f0697f20cdd0cd012805e19d266e0342d36eaa74b1ba2d3638975eadbc4f2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/codecs-core@8.6.0",
+      "type": "library",
+      "name": "@solana/codecs-core",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/codecs-core@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/codecs-core/-/codecs-core-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d4dd97675c8224699d4c4de0e4587afd4384eb2e3aaa29e0fbb099a717eb801e10fb597e47f774cf81b5e48a5050d977bf3a8c2fc08517bf757ff0355d256624"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/codecs-data-structures@8.6.0",
+      "type": "library",
+      "name": "@solana/codecs-data-structures",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/codecs-data-structures@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/codecs-data-structures/-/codecs-data-structures-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "04bc1c94548b56aba0524b57b9c8c67e950549a5f857ba5aca34a2eb1d030dd2ece8f6857e3887df29103d5e504644de3a57f4c42e9d38c5149ed0e16335721b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/codecs-numbers@8.6.0",
+      "type": "library",
+      "name": "@solana/codecs-numbers",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/codecs-numbers@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/codecs-numbers/-/codecs-numbers-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "191200aef589898c47e70d5130a9fb20e08bcb4b9807f5914f69055bfbb25c7ccbd55345cae776048cc6d03de233e0314ddf3949d4bfc7ddda57b344c3499339"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/codecs-strings@8.6.0",
+      "type": "library",
+      "name": "@solana/codecs-strings",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/codecs-strings@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/codecs-strings/-/codecs-strings-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6cb4bfa3935d0916fdc63db7ccb0023e3c58bc385d8ef4831f85e8040990d423e7ddc0ef56a56f033d13e3506cfcb3329216a6926a6a4dc58ba13395aa34f3df"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/errors@8.6.0",
+      "type": "library",
+      "name": "@solana/errors",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/errors@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/errors/-/errors-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "be21cbe75ca64751d907b653a7411290b3b21c26b86cf7e893d76f4586cc998a24639cacd718a721228752170e1ec83dcdbb8058144950e9d945600f6dbe3ec8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/fast-stable-stringify@8.6.0",
+      "type": "library",
+      "name": "@solana/fast-stable-stringify",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/fast-stable-stringify@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/fast-stable-stringify/-/fast-stable-stringify-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3d5bb32deb2a8efb96d6a7a0d1bae452da519d06022d2d2607b4ac16efa28a8f9dc45cdbaeb1f3912615a1404411b8d7cac0aad4bdf9d05aecd7ebfb084b1719"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/fixed-points@8.6.0",
+      "type": "library",
+      "name": "@solana/fixed-points",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/fixed-points@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/fixed-points/-/fixed-points-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c92d17207c16113b538c08141cf86942972280fbc2ea985b6b7bd6eebbd53d2bd5cf5161c4d922f36a23ca5d692128252bb22451361c1a16970e1b18fe8cfcad"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/functional@8.6.0",
+      "type": "library",
+      "name": "@solana/functional",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/functional@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/functional/-/functional-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "82b78b7f6b62309e6859a49da77ce401c505dec206dc253552cb31a0c60d1f2ff1cb06d989f2a73a5e6cc908ca6355dd60f65998b0162411580a4cd59ece5bc4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/instruction-plans@8.6.0",
+      "type": "library",
+      "name": "@solana/instruction-plans",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/instruction-plans@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/instruction-plans/-/instruction-plans-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "86ad5b2d94ad6ae1ca9b01d685e0a817d531705949b189bd5f8b1a523e25964265e86993ac34e67a213dde6267833e063ba700926eb90ff023611729ebd8d457"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/instructions@8.6.0",
+      "type": "library",
+      "name": "@solana/instructions",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/instructions@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/instructions/-/instructions-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d665e181fe57688262af4d93824530ccd449b3c982091451b16e39670a82a7ae9b9c8c66c44cb76bdd6dc20197bc17c4e9dbf3ce0dd33528dc7ea190fc00c1a2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/keys@8.6.0",
+      "type": "library",
+      "name": "@solana/keys",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/keys@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/keys/-/keys-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bf18f7ce67077d8d04a8348947c9e7ef0fea4007421b7b92c8619c21f2e07ff6615548150d80d4c94aabc522f90f102ceb8733852bbeb9f461ec1e402b032d69"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/kit@8.6.0",
+      "type": "library",
+      "name": "@solana/kit",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/kit@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/kit/-/kit-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "51a8a053e2e24f3914db7ec5c5f889871b9fbc47dbd49d3676324e9c6a52cf51808d9b5b67ca1ce04910d5b4b8b077b0491c91f51524eb28416f96cb1c6d30e3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/nominal-types@8.6.0",
+      "type": "library",
+      "name": "@solana/nominal-types",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/nominal-types@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/nominal-types/-/nominal-types-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bae4517a2b8459f4d3c2d94936f4d24adb87ac3178e48b65da4dc11a0ff89075b1a9476d4b9bb83cae1b320ce83d6a323e8ac38f9cba4c431af8cc9d3390fb4a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/offchain-messages@8.6.0",
+      "type": "library",
+      "name": "@solana/offchain-messages",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/offchain-messages@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/offchain-messages/-/offchain-messages-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "54589cddfa2d98bf5f223b3b026938d3608c58b796c21350bc017d73264efbec78da853614d7937b6eebc5f8052d83da207691a2794823ee699ac1d01c0db8d1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/options@8.6.0",
+      "type": "library",
+      "name": "@solana/options",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/options@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/options/-/options-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "585b13b4842e90d1861d12267269fc49ef28e80e2fbb8c18d1fb8b49e07f2fb0b8e453e8408d9f4c8b9dea17fd8367ee9b4751dd4d2914d21c8b0423955ab62c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/plugin-core@8.6.0",
+      "type": "library",
+      "name": "@solana/plugin-core",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/plugin-core@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/plugin-core/-/plugin-core-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c2f8e947ae85ade0f10d77c5e51ac86b2eda5d6f897dc9928f54e20eefab53259a5755eedfdd04fca28bddd33a39f9083ad3fae87f4cf70d578a107cb323247e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/plugin-interfaces@8.6.0",
+      "type": "library",
+      "name": "@solana/plugin-interfaces",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/plugin-interfaces@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/plugin-interfaces/-/plugin-interfaces-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b5af8962c283ec6314a012db784d6760a0cf37d9cec10375cb4e31478b5bc9f0db36c18b3f3ddf4ca1fc638f1b3ace79dac5b839c501f05de919565e7ea3f25a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/program-client-core@8.6.0",
+      "type": "library",
+      "name": "@solana/program-client-core",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/program-client-core@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/program-client-core/-/program-client-core-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7ba5b1d98d94ad0d1d3c1ea19dd55cc945d0c01b7dfc32ebf24d8feed4605b424d5611cdca5650e9a61002ac59cd2f19f76806cfb9775cbfabf6d08b28190857"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/programs@8.6.0",
+      "type": "library",
+      "name": "@solana/programs",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/programs@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/programs/-/programs-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "24a1ada97b624f8ce89fbc59926cacd86d7f1dc8706cd8f36cff84fb4469fc2928facbc1f70f521363d1384549652f141fdf256e2d5ea63b0760080449a9b0be"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/promises@8.6.0",
+      "type": "library",
+      "name": "@solana/promises",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/promises@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/promises/-/promises-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1cb9403305e7132860f47c552460e55a0165338414b7f42ad272faf5b6c2ec23821e151015170a2eae6e21b6973f2ec534994d0524d308167023420af6ea7449"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/rpc@8.6.0",
+      "type": "library",
+      "name": "@solana/rpc",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/rpc@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/rpc/-/rpc-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bb9760f7a4e10d501e9250bdbed569b982fbc11aa4ca8966fbea9829deb22fbb4f45d2993717461db147411daa21c310d2855f100f6d1a7421a658fee98b7fd2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/rpc-api@8.6.0",
+      "type": "library",
+      "name": "@solana/rpc-api",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/rpc-api@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/rpc-api/-/rpc-api-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3451ed381f73e07c95f1facdf38a3e77d8ca8f996e473af249924b830320706fd0d9f59a8530eb3fe66a44a2e6aa26ef14183f7f085cc65efbf937ca663a6f84"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/rpc-parsed-types@8.6.0",
+      "type": "library",
+      "name": "@solana/rpc-parsed-types",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/rpc-parsed-types@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/rpc-parsed-types/-/rpc-parsed-types-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c192ad40e4b745d1d9a89df27297626eea77d6d7db63a94760650a8e6cde17a376136cbb584a41eea884afd00c041d3498352da2b72a04ca4e962e8fc93e06a2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/rpc-spec@8.6.0",
+      "type": "library",
+      "name": "@solana/rpc-spec",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/rpc-spec@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/rpc-spec/-/rpc-spec-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "57573eafa1d74dbfe708497948728b3f3cdbe9a3046ebd2514e7208c45fc4d0f1f13a6652f3373ded2af7206c194e2427b25574ab70d977b6ff22f31369fa7fe"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/rpc-spec-types@8.6.0",
+      "type": "library",
+      "name": "@solana/rpc-spec-types",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/rpc-spec-types@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/rpc-spec-types/-/rpc-spec-types-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ebed85d81376097a7883b727bcba76991a3f5f074de40b7b7f71db74469b97135ed54bc8e52f1620463797f63e9e1d8d408684573f5f2e3993615f947d937312"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/rpc-subscriptions@8.6.0",
+      "type": "library",
+      "name": "@solana/rpc-subscriptions",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/rpc-subscriptions@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/rpc-subscriptions/-/rpc-subscriptions-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "65aa05b622a0db92aa632901b2507c4c35aa7e6ed2d7ad85c9326f148d072f453de0ad4eebbe481b687dd7799eb37be86ad8a0a6a2e7785c6436b56ce7213bb4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/rpc-subscriptions-api@8.6.0",
+      "type": "library",
+      "name": "@solana/rpc-subscriptions-api",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/rpc-subscriptions-api@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/rpc-subscriptions-api/-/rpc-subscriptions-api-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "09bca2d19a703427314608e3735bca55605dc0d3802864f5563af27d053f143c92528d8b83cbb92d4b096fa779dd00f9761114fb49e8a317c1991514c9e6d9ba"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/rpc-subscriptions-channel-websocket@8.6.0",
+      "type": "library",
+      "name": "@solana/rpc-subscriptions-channel-websocket",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/rpc-subscriptions-channel-websocket@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/rpc-subscriptions-channel-websocket/-/rpc-subscriptions-channel-websocket-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "93552632220915ea3bc005138aa83b362ea076c24077ae43dd6c6a76d7f98815fd4e392f586acbdca5dd26ad99cd2d5cf5ea9ddb6d16d2fedf9054c0f2d7d7e5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/rpc-subscriptions-spec@8.6.0",
+      "type": "library",
+      "name": "@solana/rpc-subscriptions-spec",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/rpc-subscriptions-spec@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/rpc-subscriptions-spec/-/rpc-subscriptions-spec-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9bb941412f6183358dd5923e254cb9ad5f1cb46ee8cb459b187a23e2f7af0787ac2b64985322347900781ab4215701a79324f10134bf47dd596735980ca19796"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/rpc-transformers@8.6.0",
+      "type": "library",
+      "name": "@solana/rpc-transformers",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/rpc-transformers@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/rpc-transformers/-/rpc-transformers-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6927dcb5078b4eccc441d3460eb3d66e2ffbbe8258ad8a3faef2194436e89184110f032ea61c3b90434677069007b03d5d25f4b6c3def9d2a46f18d67f40ebbb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/rpc-transport-http@8.6.0",
+      "type": "library",
+      "name": "@solana/rpc-transport-http",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/rpc-transport-http@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/rpc-transport-http/-/rpc-transport-http-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8ebede7ff50e20eedb46323b0c45e38b727b9c214ede32183c6c372f47f217b544268c7d061f13347b27f46f63bf592a7709149c5acf3d654cbe60164304a6be"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/rpc-types@8.6.0",
+      "type": "library",
+      "name": "@solana/rpc-types",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/rpc-types@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/rpc-types/-/rpc-types-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "820d3966366af2c15c7f424a3bafcc435a1848542e4f9494e757618ab1a37e5f140b15ff43aa1cb148336fd6bfccf36b46c5c991db9a645d5b0116a1eccaeb63"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/signers@8.6.0",
+      "type": "library",
+      "name": "@solana/signers",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/signers@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/signers/-/signers-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "abc14d41f1a732c1dced52c1861f93c2c31fa1d898b588684ea363ea50c83f66f3f77975ef7af3719592447fe183fee4b057611ee5789c49168f42fae4dd12d1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/subscribable@8.6.0",
+      "type": "library",
+      "name": "@solana/subscribable",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/subscribable@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/subscribable/-/subscribable-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cfaa91968513c68238e7d7545762bf1d064ed4762e3f97fa350c57c5ddb94ed3364c3a678cece83b7a490253993f77305c682d1a4e945a63046356b88f44c82f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/sysvars@8.6.0",
+      "type": "library",
+      "name": "@solana/sysvars",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/sysvars@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/sysvars/-/sysvars-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a002154e155c66bdaa0f076f737171f822826c6d5de15c304435dbbbfb432950d42195c35a84cffff057d2ed458a692e8ab3071d6f5297e02c48615b6b428f7b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/transaction-confirmation@8.6.0",
+      "type": "library",
+      "name": "@solana/transaction-confirmation",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/transaction-confirmation@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/transaction-confirmation/-/transaction-confirmation-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "91decbc0dd64e8bfa4f635cc8f39ba2aa183b94b044d9d6958c9d663b653fb56c38d13db922fd1ca541cfb608817b618a614f91889684e6533880026872c3879"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/transaction-introspection@8.6.0",
+      "type": "library",
+      "name": "@solana/transaction-introspection",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/transaction-introspection@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/transaction-introspection/-/transaction-introspection-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ffb31844b9ccec0174f7cde86a272386f59640475e160927062286e4b54577c593ebc9b9bcbd7c77bfdf64792fb00e35cd690822b455ba1d0f33808e78434d95"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/transaction-messages@8.6.0",
+      "type": "library",
+      "name": "@solana/transaction-messages",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/transaction-messages@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/transaction-messages/-/transaction-messages-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "65bee607c5eef805da3624a682086cca58863688bb1cee2129dc900b442d878856f5038131d8d227af3b288530b00cc34955f07486ec9e450fa700a5d5f70c77"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@solana/transactions@8.6.0",
+      "type": "library",
+      "name": "@solana/transactions",
+      "version": "8.6.0",
+      "scope": "required",
+      "purl": "pkg:npm/%40solana/transactions@8.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@solana/transactions/-/transactions-8.6.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9b68b47710ed07d986aa125def5e0e4292b3185a7d7106d4f3493020115f94eac7759d9c27367ad718c67bebde833fd61aca8f79ceb4e2951b1ca5d720590d8e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@wallet-standard/app@1.1.1",
+      "type": "library",
+      "name": "@wallet-standard/app",
+      "version": "1.1.1",
+      "scope": "required",
+      "purl": "pkg:npm/%40wallet-standard/app@1.1.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@wallet-standard/app/-/app-1.1.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5831b0a01ca13f98301c7d35af911a2e041d2d590008f09d38c4219a19fcaec9b5d21fec892813a2b4a1cc1c6b9f413148fa1ff8bbbe0b74df82a06b3dad71a1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@wallet-standard/base@1.1.1",
+      "type": "library",
+      "name": "@wallet-standard/base",
+      "version": "1.1.1",
+      "scope": "required",
+      "purl": "pkg:npm/%40wallet-standard/base@1.1.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@wallet-standard/base/-/base-1.1.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8208081d3b7189c17d5c5310d760e47d2e8d006f76024efde4979203b7f6c21010e98dc090c596b823314995c6d8d20f378da411a6523558ea32c25168947131"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "chalk@5.6.2",
+      "type": "library",
+      "name": "chalk",
+      "version": "5.6.2",
+      "scope": "required",
+      "purl": "pkg:npm/chalk@5.6.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/chalk/-/chalk-5.6.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ecdcc12f4acde9f3145be7fb03a228e21e34a90946fb11a6b4cc5f6e71ff2bb4c0b6df094165502beea0d145ca31e549a3257912490db04ad0f29543ddb2c76c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "commander@15.0.0",
+      "type": "library",
+      "name": "commander",
+      "version": "15.0.0",
+      "scope": "required",
+      "purl": "pkg:npm/commander@15.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/commander/-/commander-15.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cfaeeee1987308bfd3c9dbb5949011b4465859b59a37ba182c76ecbb3a1cafacb837a59901a806dd1438156eb5575ff4fa3226a63dbddd77eb7189ddd6ac6d3e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "esbuild@0.28.2",
+      "type": "library",
+      "name": "esbuild",
+      "version": "0.28.2",
+      "scope": "optional",
+      "purl": "pkg:npm/esbuild@0.28.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1ca54b4bc76f208fb1a0a5bd926ab16d12ab9d61177c926bfc56618499a2a880747b4e7740d605a8e068b9330efe4e6c203e0cbc28940afbfc6fd338877db020"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "undici-types@8.14.1",
+      "type": "library",
+      "name": "undici-types",
+      "version": "8.14.1",
+      "scope": "required",
+      "purl": "pkg:npm/undici-types@8.14.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/undici-types/-/undici-types-8.14.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cb3c91a2743daa3065da7c9e634b79ffb2ba8f9e0b8aa7e2ef33d10a7f861f56beb080141be3cc6ad8e921e2b264a8298662a6bed9799d7ef16b727a44932a81"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "ws@8.23.2",
+      "type": "library",
+      "name": "ws",
+      "version": "8.23.2",
+      "scope": "required",
+      "purl": "pkg:npm/ws@8.23.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/ws/-/ws-8.23.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "93c65cec7b2aa513876caa501ca2ebc219b10a3b508e29d068cd3ef4a4e632fc25fa42af2ca4b70d95af25870155c7356d15f4968f53d33815c2699c950f55ee"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "telorith-signing-build@1.0.0",
+      "dependsOn": [
+        "@solana-program/system@0.16.0",
+        "@solana-program/token@0.18.0",
+        "@solana/kit@8.6.0",
+        "@wallet-standard/app@1.1.1",
+        "esbuild@0.28.2"
+      ]
+    },
+    {
+      "ref": "@esbuild/aix-ppc64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/android-arm@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/android-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/android-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/darwin-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/darwin-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/freebsd-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/freebsd-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/linux-arm@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/linux-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/linux-ia32@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/linux-loong64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/linux-mips64el@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/linux-ppc64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/linux-riscv64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/linux-s390x@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/linux-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/netbsd-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/netbsd-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/openbsd-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/openbsd-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/openharmony-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/sunos-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/win32-arm64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/win32-ia32@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@esbuild/win32-x64@0.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@solana-program/system@0.16.0",
+      "dependsOn": [
+        "@solana/kit@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana-program/token@0.18.0",
+      "dependsOn": [
+        "@solana/kit@8.6.0",
+        "@solana-program/system@0.16.0"
+      ]
+    },
+    {
+      "ref": "@solana/accounts@8.6.0",
+      "dependsOn": [
+        "@solana/addresses@8.6.0",
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-strings@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/rpc-spec@8.6.0",
+        "@solana/rpc-types@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/addresses@8.6.0",
+      "dependsOn": [
+        "@solana/assertions@8.6.0",
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-strings@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/nominal-types@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/assertions@8.6.0",
+      "dependsOn": [
+        "@solana/errors@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/codecs@8.6.0",
+      "dependsOn": [
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-data-structures@8.6.0",
+        "@solana/codecs-numbers@8.6.0",
+        "@solana/codecs-strings@8.6.0",
+        "@solana/fixed-points@8.6.0",
+        "@solana/options@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/codecs-core@8.6.0",
+      "dependsOn": [
+        "@solana/errors@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/codecs-data-structures@8.6.0",
+      "dependsOn": [
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-numbers@8.6.0",
+        "@solana/errors@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/codecs-numbers@8.6.0",
+      "dependsOn": [
+        "@solana/codecs-core@8.6.0",
+        "@solana/errors@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/codecs-strings@8.6.0",
+      "dependsOn": [
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-numbers@8.6.0",
+        "@solana/errors@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/errors@8.6.0",
+      "dependsOn": [
+        "chalk@5.6.2",
+        "commander@15.0.0"
+      ]
+    },
+    {
+      "ref": "@solana/fast-stable-stringify@8.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@solana/fixed-points@8.6.0",
+      "dependsOn": [
+        "@solana/codecs-core@8.6.0",
+        "@solana/errors@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/functional@8.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@solana/instruction-plans@8.6.0",
+      "dependsOn": [
+        "@solana/errors@8.6.0",
+        "@solana/instructions@8.6.0",
+        "@solana/keys@8.6.0",
+        "@solana/promises@8.6.0",
+        "@solana/transaction-messages@8.6.0",
+        "@solana/transactions@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/instructions@8.6.0",
+      "dependsOn": [
+        "@solana/codecs-core@8.6.0",
+        "@solana/errors@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/keys@8.6.0",
+      "dependsOn": [
+        "@solana/assertions@8.6.0",
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-strings@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/nominal-types@8.6.0",
+        "@solana/promises@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/kit@8.6.0",
+      "dependsOn": [
+        "@solana/accounts@8.6.0",
+        "@solana/addresses@8.6.0",
+        "@solana/codecs@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/functional@8.6.0",
+        "@solana/instruction-plans@8.6.0",
+        "@solana/instructions@8.6.0",
+        "@solana/keys@8.6.0",
+        "@solana/offchain-messages@8.6.0",
+        "@solana/plugin-core@8.6.0",
+        "@solana/plugin-interfaces@8.6.0",
+        "@solana/program-client-core@8.6.0",
+        "@solana/programs@8.6.0",
+        "@solana/promises@8.6.0",
+        "@solana/rpc@8.6.0",
+        "@solana/rpc-api@8.6.0",
+        "@solana/rpc-parsed-types@8.6.0",
+        "@solana/rpc-spec-types@8.6.0",
+        "@solana/rpc-subscriptions@8.6.0",
+        "@solana/rpc-types@8.6.0",
+        "@solana/signers@8.6.0",
+        "@solana/subscribable@8.6.0",
+        "@solana/sysvars@8.6.0",
+        "@solana/transaction-confirmation@8.6.0",
+        "@solana/transaction-introspection@8.6.0",
+        "@solana/transaction-messages@8.6.0",
+        "@solana/transactions@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/nominal-types@8.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@solana/offchain-messages@8.6.0",
+      "dependsOn": [
+        "@solana/addresses@8.6.0",
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-data-structures@8.6.0",
+        "@solana/codecs-numbers@8.6.0",
+        "@solana/codecs-strings@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/keys@8.6.0",
+        "@solana/nominal-types@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/options@8.6.0",
+      "dependsOn": [
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-data-structures@8.6.0",
+        "@solana/codecs-numbers@8.6.0",
+        "@solana/codecs-strings@8.6.0",
+        "@solana/errors@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/plugin-core@8.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@solana/plugin-interfaces@8.6.0",
+      "dependsOn": [
+        "@solana/accounts@8.6.0",
+        "@solana/addresses@8.6.0",
+        "@solana/instruction-plans@8.6.0",
+        "@solana/keys@8.6.0",
+        "@solana/rpc-spec@8.6.0",
+        "@solana/rpc-subscriptions-spec@8.6.0",
+        "@solana/rpc-types@8.6.0",
+        "@solana/signers@8.6.0",
+        "@solana/transactions@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/program-client-core@8.6.0",
+      "dependsOn": [
+        "@solana/accounts@8.6.0",
+        "@solana/addresses@8.6.0",
+        "@solana/codecs-core@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/instruction-plans@8.6.0",
+        "@solana/instructions@8.6.0",
+        "@solana/plugin-interfaces@8.6.0",
+        "@solana/rpc-api@8.6.0",
+        "@solana/signers@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/programs@8.6.0",
+      "dependsOn": [
+        "@solana/addresses@8.6.0",
+        "@solana/errors@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/promises@8.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@solana/rpc@8.6.0",
+      "dependsOn": [
+        "@solana/errors@8.6.0",
+        "@solana/fast-stable-stringify@8.6.0",
+        "@solana/functional@8.6.0",
+        "@solana/rpc-api@8.6.0",
+        "@solana/rpc-spec@8.6.0",
+        "@solana/rpc-spec-types@8.6.0",
+        "@solana/rpc-transformers@8.6.0",
+        "@solana/rpc-transport-http@8.6.0",
+        "@solana/rpc-types@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/rpc-api@8.6.0",
+      "dependsOn": [
+        "@solana/addresses@8.6.0",
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-strings@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/keys@8.6.0",
+        "@solana/rpc-parsed-types@8.6.0",
+        "@solana/rpc-spec@8.6.0",
+        "@solana/rpc-transformers@8.6.0",
+        "@solana/rpc-types@8.6.0",
+        "@solana/transaction-messages@8.6.0",
+        "@solana/transactions@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/rpc-parsed-types@8.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@solana/rpc-spec@8.6.0",
+      "dependsOn": [
+        "@solana/errors@8.6.0",
+        "@solana/rpc-spec-types@8.6.0",
+        "@solana/subscribable@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/rpc-spec-types@8.6.0",
+      "dependsOn": [
+        "@solana/errors@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/rpc-subscriptions@8.6.0",
+      "dependsOn": [
+        "@solana/errors@8.6.0",
+        "@solana/fast-stable-stringify@8.6.0",
+        "@solana/functional@8.6.0",
+        "@solana/promises@8.6.0",
+        "@solana/rpc-spec-types@8.6.0",
+        "@solana/rpc-subscriptions-api@8.6.0",
+        "@solana/rpc-subscriptions-channel-websocket@8.6.0",
+        "@solana/rpc-subscriptions-spec@8.6.0",
+        "@solana/rpc-transformers@8.6.0",
+        "@solana/rpc-types@8.6.0",
+        "@solana/subscribable@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/rpc-subscriptions-api@8.6.0",
+      "dependsOn": [
+        "@solana/addresses@8.6.0",
+        "@solana/keys@8.6.0",
+        "@solana/rpc-subscriptions-spec@8.6.0",
+        "@solana/rpc-transformers@8.6.0",
+        "@solana/rpc-types@8.6.0",
+        "@solana/transaction-messages@8.6.0",
+        "@solana/transactions@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/rpc-subscriptions-channel-websocket@8.6.0",
+      "dependsOn": [
+        "@solana/errors@8.6.0",
+        "@solana/functional@8.6.0",
+        "@solana/rpc-subscriptions-spec@8.6.0",
+        "@solana/subscribable@8.6.0",
+        "ws@8.23.2"
+      ]
+    },
+    {
+      "ref": "@solana/rpc-subscriptions-spec@8.6.0",
+      "dependsOn": [
+        "@solana/errors@8.6.0",
+        "@solana/promises@8.6.0",
+        "@solana/rpc-spec-types@8.6.0",
+        "@solana/subscribable@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/rpc-transformers@8.6.0",
+      "dependsOn": [
+        "@solana/errors@8.6.0",
+        "@solana/functional@8.6.0",
+        "@solana/nominal-types@8.6.0",
+        "@solana/rpc-spec-types@8.6.0",
+        "@solana/rpc-types@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/rpc-transport-http@8.6.0",
+      "dependsOn": [
+        "@solana/errors@8.6.0",
+        "@solana/rpc-spec@8.6.0",
+        "@solana/rpc-spec-types@8.6.0",
+        "undici-types@8.14.1"
+      ]
+    },
+    {
+      "ref": "@solana/rpc-types@8.6.0",
+      "dependsOn": [
+        "@solana/addresses@8.6.0",
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-numbers@8.6.0",
+        "@solana/codecs-strings@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/fixed-points@8.6.0",
+        "@solana/nominal-types@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/signers@8.6.0",
+      "dependsOn": [
+        "@solana/addresses@8.6.0",
+        "@solana/codecs-core@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/instruction-plans@8.6.0",
+        "@solana/instructions@8.6.0",
+        "@solana/keys@8.6.0",
+        "@solana/nominal-types@8.6.0",
+        "@solana/offchain-messages@8.6.0",
+        "@solana/transaction-messages@8.6.0",
+        "@solana/transactions@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/subscribable@8.6.0",
+      "dependsOn": [
+        "@solana/errors@8.6.0",
+        "@solana/promises@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/sysvars@8.6.0",
+      "dependsOn": [
+        "@solana/accounts@8.6.0",
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-data-structures@8.6.0",
+        "@solana/codecs-numbers@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/rpc-types@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/transaction-confirmation@8.6.0",
+      "dependsOn": [
+        "@solana/addresses@8.6.0",
+        "@solana/codecs-strings@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/keys@8.6.0",
+        "@solana/promises@8.6.0",
+        "@solana/rpc@8.6.0",
+        "@solana/rpc-subscriptions@8.6.0",
+        "@solana/rpc-types@8.6.0",
+        "@solana/transaction-messages@8.6.0",
+        "@solana/transactions@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/transaction-introspection@8.6.0",
+      "dependsOn": [
+        "@solana/addresses@8.6.0",
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-strings@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/instructions@8.6.0",
+        "@solana/rpc-types@8.6.0",
+        "@solana/transaction-messages@8.6.0",
+        "@solana/transactions@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/transaction-messages@8.6.0",
+      "dependsOn": [
+        "@solana/addresses@8.6.0",
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-data-structures@8.6.0",
+        "@solana/codecs-numbers@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/functional@8.6.0",
+        "@solana/instructions@8.6.0",
+        "@solana/nominal-types@8.6.0",
+        "@solana/rpc-types@8.6.0"
+      ]
+    },
+    {
+      "ref": "@solana/transactions@8.6.0",
+      "dependsOn": [
+        "@solana/addresses@8.6.0",
+        "@solana/codecs-core@8.6.0",
+        "@solana/codecs-data-structures@8.6.0",
+        "@solana/codecs-numbers@8.6.0",
+        "@solana/codecs-strings@8.6.0",
+        "@solana/errors@8.6.0",
+        "@solana/functional@8.6.0",
+        "@solana/instructions@8.6.0",
+        "@solana/keys@8.6.0",
+        "@solana/nominal-types@8.6.0",
+        "@solana/rpc-types@8.6.0",
+        "@solana/transaction-messages@8.6.0"
+      ]
+    },
+    {
+      "ref": "@wallet-standard/app@1.1.1",
+      "dependsOn": [
+        "@wallet-standard/base@1.1.1"
+      ]
+    },
+    {
+      "ref": "@wallet-standard/base@1.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "chalk@5.6.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "commander@15.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "esbuild@0.28.2",
+      "dependsOn": [
+        "@esbuild/aix-ppc64@0.28.2",
+        "@esbuild/android-arm@0.28.2",
+        "@esbuild/android-arm64@0.28.2",
+        "@esbuild/android-x64@0.28.2",
+        "@esbuild/darwin-arm64@0.28.2",
+        "@esbuild/darwin-x64@0.28.2",
+        "@esbuild/freebsd-arm64@0.28.2",
+        "@esbuild/freebsd-x64@0.28.2",
+        "@esbuild/linux-arm@0.28.2",
+        "@esbuild/linux-arm64@0.28.2",
+        "@esbuild/linux-ia32@0.28.2",
+        "@esbuild/linux-loong64@0.28.2",
+        "@esbuild/linux-mips64el@0.28.2",
+        "@esbuild/linux-ppc64@0.28.2",
+        "@esbuild/linux-riscv64@0.28.2",
+        "@esbuild/linux-s390x@0.28.2",
+        "@esbuild/linux-x64@0.28.2",
+        "@esbuild/netbsd-arm64@0.28.2",
+        "@esbuild/netbsd-x64@0.28.2",
+        "@esbuild/openbsd-arm64@0.28.2",
+        "@esbuild/openbsd-x64@0.28.2",
+        "@esbuild/openharmony-arm64@0.28.2",
+        "@esbuild/sunos-x64@0.28.2",
+        "@esbuild/win32-arm64@0.28.2",
+        "@esbuild/win32-ia32@0.28.2",
+        "@esbuild/win32-x64@0.28.2"
+      ]
+    },
+    {
+      "ref": "undici-types@8.14.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "ws@8.23.2",
+      "dependsOn": []
+    }
+  ]
+}

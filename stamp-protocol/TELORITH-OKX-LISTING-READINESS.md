@@ -23,7 +23,7 @@ no conclusion about listing, trade size or liquidity availability on OKX.
 | Project overview | Draft | Update whitepaper from proposed identity to issued token, with explicit evidence scope |
 | Public metadata | Partial | Render deploy 026267114a32b90cb538fe85d4f08cf676f0d2ba live; local HTTP PNG/JSON test passed. Verify external HTTPS and finalized metadata URI update from treasury wallet |
 | Tokenomics | Partial | Current holders, circulating supply methodology, treasury distribution and vesting policy |
-| Security | Partial | [Devnet SDK audit and regression evidence](evidence/devnet-sdk-remediation.json) cover the isolated lockfile. Finish other dependency scopes and independent review of production scope. |
+| Security | Partial | [Devnet SDK audit](evidence/devnet-sdk-remediation.json) and [root and signing build audits](evidence/telorith-signing-build.json) returned zero npm findings. Complete independent review of production scope and the open security acceptance cases. |
 | Product utility | Open | Distinguish sandbox and Devnet tests from live customer usage; actual token utility not established |
 | Ecosystem metrics | Open | Timestamped liquidity, volume, organic users, market share/TVL if applicable; do not invent figures |
 | Competitors | Open | Evidence-based comparison without claims of unverified leadership |

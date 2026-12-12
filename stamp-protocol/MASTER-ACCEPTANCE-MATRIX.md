@@ -10,7 +10,7 @@
 | AI | Synthetic advisory evaluation and rollback | Real-data measurement and autonomous operation open |
 | Vault, Factory, Market, Identity, Shield, API, Governance | Existing sandbox regression suite | Production interoperability and independent assurance open |
 | Privacy and Bridge | Privacy pending; bridge supports evidence only | ZK/privacy and actual cross-network settlement open |
-| Supply chain | Root and separate tooling inventories; [isolated Devnet SDK audit](evidence/devnet-sdk-remediation.json) | Known Devnet lockfile advisories remediated; other dependency scopes and independent review remain open |
+| Supply chain | [Devnet SDK remediation](evidence/devnet-sdk-remediation.json) and [signing build and audits](evidence/telorith-signing-build.json) | Root, Devnet SDK and signing lockfile audits returned zero findings. Browser signing asset rebuilt byte-for-byte. Independent review remains open. |
 | Existing security cases | Versioned registry and test links | Complete historical 100-case mapping unavailable in checked-out register |
 | Commercial, IP and regulatory | Pilot and Mainnet review documents | Demand, trademark clearance, legal review and independent audit open |
 | Mainnet | No production keys or funds | Owner gate and prerequisite evidence open |

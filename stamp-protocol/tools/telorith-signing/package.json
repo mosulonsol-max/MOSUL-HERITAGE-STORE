@@ -1,0 +1,21 @@
+{
+  "name": "telorith-signing-build",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild client.mjs --bundle --minify --format=esm --target=es2022 --outfile=../../public/telorith/issuance-review.mjs"
+  },
+  "dependencies": {
+    "@solana-program/system": "0.16.0",
+    "@solana-program/token": "0.18.0",
+    "@solana/kit": "8.6.0",
+    "@wallet-standard/app": "1.1.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=24.15.0 <25"
+  }
+}

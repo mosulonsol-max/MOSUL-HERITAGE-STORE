@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-12T10:21:02.812Z",
+  "node": "v24.24.0",
+  "npm": "11.21.3",
+  "auditScope": {
+    "projectNpmLockfile": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "signingBuildNpmLockfile": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "signingLockfileSha256": "e227c28747e364fc405966c4ae9f3e88580f7504f925c387f2ae9026383ff5b5",
+  "rebuiltBundleSha256": "941f817b04ffd8db08f68120a01b314e8b6e629a741bc463a1a2875ffa872afb",
+  "committedBundleSha256": "941f817b04ffd8db08f68120a01b314e8b6e629a741bc463a1a2875ffa872afb",
+  "observedHostedBundleSha256": "941f817b04ffd8db08f68120a01b314e8b6e629a741bc463a1a2875ffa872afb",
+  "publicAsset": "https://qstamp-sandbox.onrender.com/telorith/issuance-review.mjs",
+  "manualLicenseEvidence": [
+    {
+      "package": "text-encoding-utf-8@1.0.2",
+      "license": "Unlicense",
+      "source": "LICENSE.md in the npm tarball",
+      "attribution": "License file identifies derivations from the WHATWG Encoding Standard."
+    }
+  ],
+  "limitations": [
+    "Read-only HTTP verification and rebuild. No wallet interaction or signing.",
+    "The results describe reported npm advisories at check time. Independent security and legal reviews are separate."
+  ]
+}

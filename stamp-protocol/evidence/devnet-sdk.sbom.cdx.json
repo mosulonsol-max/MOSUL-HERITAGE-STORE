@@ -3388,6 +3388,13 @@
           "alg": "SHA-512",
           "content": "f1bc38318f568ddb03d9a32d3b43b3382637a57198371d9dd857c745550a92208f0d68cab8e9612d50124bea43ed590b4d58d6dbaf0b6091f0b273c5941a5b02"
         }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Unlicense"
+          }
+        }
       ]
     },
     {
