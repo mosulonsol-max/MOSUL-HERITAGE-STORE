@@ -1,0 +1,16 @@
+{
+  "name": "TELORITH",
+  "symbol": "TLRTH",
+  "description": "TELORITH (TLRTH) is an issued Solana SPL token for a financial infrastructure project focused on artificial intelligence, payment verification and advanced computing. The infrastructure remains under development. No guaranteed returns, redemption or price.",
+  "image": "https://qstamp-sandbox.onrender.com/telorith/mark.png",
+  "external_url": "https://qstamp-sandbox.onrender.com/telorith",
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "https://qstamp-sandbox.onrender.com/telorith/mark.png",
+        "type": "image/png"
+      }
+    ]
+  }
+}
