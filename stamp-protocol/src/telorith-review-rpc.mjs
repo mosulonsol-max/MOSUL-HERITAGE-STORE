@@ -51,30 +51,60 @@ export function validateReviewRequest(method, params) {
   }
 }
 
-export function createReviewRpc(providers = endpoints.map(endpoint=>createRpc(endpoint,{timeoutMs:4500}))) {
-  let active=0;
-  const verified=new WeakMap();
-  return async (method,params)=>{
+export function createReviewRpc(providers = endpoints.map(endpoint=>createRpc(endpoint,{timeoutMs:4500})), now=()=>performance.now()) {
+  let active=0, failures=0, redirects=0, recovered=0;
+  const pool=[...new Set(providers)].map(call=>({
+    call, until:0, strikes:0, probe:false, chain:null, history:new Map(), slow:new Map(), epoch:0,
+  }));
+  async function invoke(method,input) {
+    const params=validateReviewRequest(method,input);
+    if (!params) throw Error('Invalid review request');
     if(active>=12) throw Error('Review service is busy');
     active++;
     try {
-      for(const provider of providers){
+      const slow=p=>(p.slow.get(method)??0)>now();
+      const ordered=pool.slice().sort((a,b)=>Number(slow(a))-Number(slow(b)));
+      if(ordered[0]!==pool[0]) redirects++;
+      for(const p of ordered){
+        if(p.until>now() || p.probe) continue;
+        const epoch=p.epoch;
+        const probe=!!p.strikes;
+        let chainVerified=false;
+        p.probe=probe;
         try {
-          const cached=verified.get(provider);
-          if(!cached || cached.expires<=Date.now()){
-            const pending=provider('getGenesisHash').then(value=>{
-              if(value!==genesis) throw Error('Unexpected Mainnet genesis');
-              return value;
-            });
-            const entry={pending,expires:Date.now()+60_000};
-            verified.set(provider,entry);
-            pending.catch(()=>{if(verified.get(provider)===entry) verified.delete(provider);});
+          if(!p.chain || p.chain.expires<=now()){
+            p.chain={expires:now()+60000,pending:p.call('getGenesisHash')};
           }
-          await verified.get(provider).pending;
-          return method==='getGenesisHash' ? genesis : await provider(method,params);
-        } catch { /* Try the next pinned read-only RPC. */ }
+          if(await p.chain.pending!==genesis) throw Error('Unexpected Mainnet genesis');
+          if(epoch!==p.epoch) continue;
+          chainVerified=true;
+          const start=now();
+          const value=method==='getGenesisHash'?genesis:await p.call(method,params);
+          if(epoch!==p.epoch) continue;
+          if(method==='getBlockHeight' && (!Number.isSafeInteger(value)||value<0)) throw Error('Invalid height');
+          if(probe) recovered++;
+          p.strikes=0;
+          const samples=[...(p.history.get(method)??[]),now()-start].slice(-3);
+          p.history.set(method,samples);
+          const [a,b,c]=samples;
+          if(a<b && b<c && c+(c-a)/2>=4500) p.slow.set(method,now()+30000);
+          else p.slow.delete(method);
+          return value;
+        } catch {
+          if(epoch!==p.epoch) continue;
+          failures++;
+          // Parameter-dependent failures must never quarantine a shared provider.
+          if(chainVerified && params.length && !["getBlockHeight","getEpochInfo","getLatestBlockhash"].includes(method)) continue;
+          p.epoch++;
+          p.chain=null;
+          p.history.clear();
+          p.slow.clear();
+          p.until=now()+1000*2**Math.min(p.strikes++,5);
+        } finally { if(probe) p.probe=false; }
       }
       throw Error('Solana Mainnet RPC temporarily unavailable');
     } finally { active--; }
-  };
+  }
+  invoke.health=()=>({failures,redirects,recovered,quarantined:pool.filter(p=>p.until>now()).length});
+  return invoke;
 }

@@ -8,6 +8,8 @@ test('AQIC repairs two optimizer defects in disposable copies and rolls back uns
   const report = JSON.parse(execFileSync(process.execPath, [script], { timeout: 15_000, encoding: 'utf8' }));
   assert.equal(report.publishedPatch, false);
   assert.equal(report.oraclePassedOnOriginal, true);
+  assert.equal(report.paymentEvidence.results.length,2);
+  for(const r of report.paymentEvidence.results) assert.equal(r.status,"accepted-in-sandbox");
   assert.equal(report.evidence.length, 3);
   for (const result of report.evidence.slice(0, 2)) {
     assert.equal(result.baselinePassed, false);

@@ -1,0 +1,436 @@
+{
+  "observedAt": "2026-12-12T15:34:47.589Z",
+  "module": "src/quantum-optimization.mjs",
+  "scope": "injected arithmetic defects in a disposable copy of a real project module",
+  "originalModuleSha256": "25a0d5be5e371b71f93a30bfb1062058cf430b7ec8c49213e7bf452f152ce63d",
+  "oracleSha256": "2e89403064466dac6983e59483edbb66092b4d6227eefc3a53a5aa8501e4e0ea",
+  "oraclePassedOnOriginal": true,
+  "evidence": [
+    {
+      "scenario": "pairwise utility calculation",
+      "finalSha256": "25a0d5be5e371b71f93a30bfb1062058cf430b7ec8c49213e7bf452f152ce63d",
+      "status": "accepted-in-sandbox",
+      "baselinePassed": false,
+      "originalSha256": "3800dbadf4a78b714bb22d812dacfa4c35fc2c5f9ee6a9955a2e57cd3d2be715",
+      "attempts": [
+        {
+          "line": 5,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "b183964e470e1539198312507e17313c5d8c8fbe7a9e204324cb16da7899ffa4",
+          "accepted": false
+        },
+        {
+          "line": 5,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "d7bfa7a0d40f51cd022ae33ef9851f5b8a4212d6a3e2f2053e780f190beba078",
+          "accepted": false
+        },
+        {
+          "line": 5,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "b131255523423d9c9a2a3073ec8b90f97359ae33fdcb15486e1cf09c90939b95",
+          "accepted": false
+        },
+        {
+          "line": 5,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "aa8ed46747db7263c41e03dca56c4b892073521c5471891a9e99bc2bd6bf2fb6",
+          "accepted": false
+        },
+        {
+          "line": 8,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "216ce181abb791e6a5ae3da5de6dadf5414e3a04905749091a2657abb71b8a91",
+          "accepted": false
+        },
+        {
+          "line": 9,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "12e899577f9bb5c71916ecd5c175838fa329b04c7d69e0fc1ff62a4e1dcbfdea",
+          "accepted": false
+        },
+        {
+          "line": 11,
+          "from": "+=",
+          "to": "-=",
+          "candidateSha256": "25a0d5be5e371b71f93a30bfb1062058cf430b7ec8c49213e7bf452f152ce63d",
+          "accepted": true
+        }
+      ],
+      "edit": {
+        "line": 11,
+        "from": "+=",
+        "to": "-=",
+        "candidateSha256": "25a0d5be5e371b71f93a30bfb1062058cf430b7ec8c49213e7bf452f152ce63d",
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "budget feasibility calculation",
+      "finalSha256": "25a0d5be5e371b71f93a30bfb1062058cf430b7ec8c49213e7bf452f152ce63d",
+      "status": "accepted-in-sandbox",
+      "baselinePassed": false,
+      "originalSha256": "d817809129669f5e4f89a2d39639d488448e25824b24b32cabffa67d4a2455a2",
+      "attempts": [
+        {
+          "line": 5,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "9829ad7f1eb0b663cae11081d30ae4ccfe75f4e4688a9da64a12e7afd0ae00bb",
+          "accepted": false
+        },
+        {
+          "line": 5,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "bcfd7a02157d80ff0d4918cf8d4731fc3843709c2744d8e1a90428d4b3401892",
+          "accepted": false
+        },
+        {
+          "line": 5,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "66f327ade8baef33e756fae4c6115590f5b490ac623f02bb7be0a10b29c75090",
+          "accepted": false
+        },
+        {
+          "line": 5,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "a69d5c241b63f006d5f44207b30cf5673a789a4f2d31a83d56ee011c2a7f032b",
+          "accepted": false
+        },
+        {
+          "line": 8,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "0e573efdcf36b90e83386e4db320b359a3187fea87afb9b1303d5050ff72e9cd",
+          "accepted": false
+        },
+        {
+          "line": 9,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "d76db9eb4bee4fb8a7fc0a352cdcbb6cf9c5fa0d3e9c5b8bc00b2d43a6b3011f",
+          "accepted": false
+        },
+        {
+          "line": 11,
+          "from": "-=",
+          "to": "+=",
+          "candidateSha256": "4e4645e59d098daa347028c86962df22c435e30361a78d4fe52b19f0fffa1c67",
+          "accepted": false
+        },
+        {
+          "line": 13,
+          "from": "-",
+          "to": "+",
+          "candidateSha256": "d0c0a3f96dd2c88fff914ef22b01bd780e6a461b676585e54fe0a73b1807c061",
+          "accepted": false
+        },
+        {
+          "line": 14,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "25a0d5be5e371b71f93a30bfb1062058cf430b7ec8c49213e7bf452f152ce63d",
+          "accepted": true
+        }
+      ],
+      "edit": {
+        "line": 14,
+        "from": "+",
+        "to": "-",
+        "candidateSha256": "25a0d5be5e371b71f93a30bfb1062058cf430b7ec8c49213e7bf452f152ce63d",
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "unsupported feasibility mutation",
+      "finalSha256": "6537711d178a67f008d8f35f39deca568955da890ae194b5dc4016c82e420bf5",
+      "status": "rejected",
+      "baselinePassed": false,
+      "originalSha256": "6537711d178a67f008d8f35f39deca568955da890ae194b5dc4016c82e420bf5",
+      "attempts": [
+        {
+          "line": 5,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "032641572dd191771d7631e24bb62deaa494988aa00f2ccc42384fdcf5624aab",
+          "accepted": false
+        },
+        {
+          "line": 5,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "6dbc32b39b9a16b05b50b9860f0243d6fa2e072c22acb52db3de34d4fac41dde",
+          "accepted": false
+        },
+        {
+          "line": 5,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "06e8af7d1fb95b0f9af64d8b75755ade4a791e2b4bf86373f80372eeca65d2f5",
+          "accepted": false
+        },
+        {
+          "line": 5,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "f297496e339f924a2262de990222531edcc449837fbf47878e389dd4ffbea4b3",
+          "accepted": false
+        },
+        {
+          "line": 8,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "fdc43c279b2f1f4babf6e86d92256497992938872f21c5f80427054789209524",
+          "accepted": false
+        },
+        {
+          "line": 9,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "1b0b5e45b2931c9024ae90b17cf59b64bbfe8111ab06938742034404fb0bd368",
+          "accepted": false
+        },
+        {
+          "line": 11,
+          "from": "-=",
+          "to": "+=",
+          "candidateSha256": "f5e7077420fa210aa187a15caea035cb34e857c06bcc088655c46f785177beb2",
+          "accepted": false
+        },
+        {
+          "line": 13,
+          "from": "-",
+          "to": "+",
+          "candidateSha256": "2a3824fccabd4ffc4548bf3074c37441513a374ebc0ae736934b14d4168dae50",
+          "accepted": false
+        },
+        {
+          "line": 14,
+          "from": "-",
+          "to": "+",
+          "candidateSha256": "2df053ea3821f0396b4ec9fadc9bc92964f74054b925d94629695aafab3133d4",
+          "accepted": false
+        },
+        {
+          "line": 19,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "77d7db316ead83d1e0b5972684cd73af682189300ea272437fac842cfb066b10",
+          "accepted": false
+        },
+        {
+          "line": 19,
+          "from": "-",
+          "to": "+",
+          "candidateSha256": "5e568830ac0aca294936cf9a540b6bff27cf5242ac8a867fed6cd25de843a56f",
+          "accepted": false
+        },
+        {
+          "line": 28,
+          "from": "+=",
+          "to": "-=",
+          "candidateSha256": "c9d6c7802ce0fb294ee3b3fc6cced3e70e11e456c1ab8704fe532f646c59c98f",
+          "accepted": false
+        },
+        {
+          "line": 29,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "963253b4d849130d3cb00b5b8e922b63472ab3342c0b61f063ecc3246271f42a",
+          "accepted": false
+        },
+        {
+          "line": 30,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "170d425ad0a79c7274c6d0cd525445d8001055466112b7670122cec6481b4dad",
+          "accepted": false
+        },
+        {
+          "line": 35,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "3b07bd8375c92a6b883832c7429a731ed5ae04cdfd56433ede872d11dd26a4e7",
+          "accepted": false
+        },
+        {
+          "line": 36,
+          "from": "-",
+          "to": "+",
+          "candidateSha256": "8179b2d179aecae7c92e5c45ad4935cb585e9ee3d359bcdcde97ed88feb88693",
+          "accepted": false
+        },
+        {
+          "line": 37,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "b9cd09b24b9b6eea87c331d39a548daf49281f8c97dd5f735a48f9f32046f80a",
+          "accepted": false
+        },
+        {
+          "line": 38,
+          "from": "-",
+          "to": "+",
+          "candidateSha256": "e627bda77cd6dbeea8b3db2160ea64238e865c34ec115f5287e5acdcef2dab4f",
+          "accepted": false
+        },
+        {
+          "line": 48,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "01a163beea21ad19d1f9a7f3cab0ae21951e2e28c02a5cc6d420f40214d53a54",
+          "accepted": false
+        },
+        {
+          "line": 49,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "eebd67418eef4a098cc5306df8458f1e82b84fcf850fa7328fc120c2386eeb1f",
+          "accepted": false
+        },
+        {
+          "line": 49,
+          "from": "-",
+          "to": "+",
+          "candidateSha256": "7e5d4a3567e0ae0d8877a7440c6241137c2a53d89c97be4523b6980dc20efd74",
+          "accepted": false
+        },
+        {
+          "line": 62,
+          "from": "+",
+          "to": "-",
+          "candidateSha256": "7b3a3f747bd351877f47caf43e4905d3f60a57528908f3af6e039dc67339f8e9",
+          "accepted": false
+        },
+        {
+          "line": 63,
+          "from": "-",
+          "to": "+",
+          "candidateSha256": "8ef660820087e17a378f90090b9216295a89770f33797bed96ad41e408ecce09",
+          "accepted": false
+        }
+      ]
+    }
+  ],
+  "paymentEvidence": {
+    "module": "payment-route-policy",
+    "cases": 12,
+    "results": [
+      {
+        "status": "accepted-in-sandbox",
+        "baselinePassed": false,
+        "originalSha256": "4574270ff98376e5a902031b720253c8833559609797f76cb4ffcd0f3237710e",
+        "attempts": [
+          {
+            "line": 3,
+            "from": "<=",
+            "to": "<",
+            "candidateSha256": "eaf8f49f866905bd230e95c977af903d1f7f380b5ea9c2aad57203ae6453c160",
+            "accepted": false
+          },
+          {
+            "line": 6,
+            "from": "<",
+            "to": "<=",
+            "candidateSha256": "3727c69d24bd240eb0e35c735eefc59e856edde37b80950df3eae394fc00b22a",
+            "accepted": false
+          },
+          {
+            "line": 6,
+            "from": ">",
+            "to": ">=",
+            "candidateSha256": "cfb728ca9311ecedb468d9d761ae7db45364981edd196f0652c377c600182b6c",
+            "accepted": false
+          },
+          {
+            "line": 11,
+            "from": ">",
+            "to": ">=",
+            "candidateSha256": "a51931d7269e43e2a1c72afdd83e6c455c1e70774a8505297a842439e3abefee",
+            "accepted": false
+          },
+          {
+            "line": 11,
+            "from": "<",
+            "to": "<=",
+            "candidateSha256": "1fa375545101896cd53929101ecc21dd5835322a116f01dec346f2cf001460cf",
+            "accepted": true
+          }
+        ],
+        "edit": {
+          "line": 11,
+          "from": "<",
+          "to": "<=",
+          "candidateSha256": "1fa375545101896cd53929101ecc21dd5835322a116f01dec346f2cf001460cf",
+          "accepted": true
+        }
+      },
+      {
+        "status": "accepted-in-sandbox",
+        "baselinePassed": false,
+        "originalSha256": "8fb279c5271c59e350ac4542412e03171e17f1f9a2f952e80394d96082645c2d",
+        "attempts": [
+          {
+            "line": 3,
+            "from": "<=",
+            "to": "<",
+            "candidateSha256": "9c010356f98f16c076cb9c84a68e6551232ef8da231311c61bf033eb9353f918",
+            "accepted": false
+          },
+          {
+            "line": 6,
+            "from": "<",
+            "to": "<=",
+            "candidateSha256": "a3385ef6f22635deb7e550b50ed514b79ade8cee829c52bc07b682ec5877b3b0",
+            "accepted": false
+          },
+          {
+            "line": 6,
+            "from": ">",
+            "to": ">=",
+            "candidateSha256": "6bb962b709ba69fbb66e1901ce24ab307b2dbf2fdd949e061e47741bfb8e19a8",
+            "accepted": false
+          },
+          {
+            "line": 11,
+            "from": ">",
+            "to": ">=",
+            "candidateSha256": "a0768707c818d6448da87fcfe86fc0aa7f39effefce8719f70a25f19b8d5648a",
+            "accepted": false
+          },
+          {
+            "line": 11,
+            "from": "<=",
+            "to": "<",
+            "candidateSha256": "94e78ace2560f5de45e3e9a4e4661bfcf14f6c90caca8591d08074455d5df4cd",
+            "accepted": false
+          },
+          {
+            "line": 12,
+            "from": ">",
+            "to": ">=",
+            "candidateSha256": "1fa375545101896cd53929101ecc21dd5835322a116f01dec346f2cf001460cf",
+            "accepted": true
+          }
+        ],
+        "edit": {
+          "line": 12,
+          "from": ">",
+          "to": ">=",
+          "candidateSha256": "1fa375545101896cd53929101ecc21dd5835322a116f01dec346f2cf001460cf",
+          "accepted": true
+        }
+      }
+    ]
+  },
+  "publishedPatch": false
+}

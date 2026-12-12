@@ -169,6 +169,7 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
       if (req.method === 'GET' && route === '/api/status') {
         return respond(res, 200, {
           environment: principals.length ? 'Sandbox' : 'Read-only sandbox',
+          reviewRpcHealth: reviewRpc.health?.(),
           systems, ...sandboxSupply, targetInitialPriceUsd: 1, targetInitialFdvUsd: 1000000, risk: risk.status(), bridgeNetworks: Object.keys(bridgeVerifiers),
         });
       }

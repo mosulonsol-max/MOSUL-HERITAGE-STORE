@@ -1,3 +1,4 @@
+import { routeCheck } from './aqic-route-check.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -48,7 +49,7 @@ try {
   console.log(JSON.stringify({ observedAt: new Date().toISOString(), module: 'src/quantum-optimization.mjs',
     scope: 'injected arithmetic defects in a disposable copy of a real project module',
     originalModuleSha256: sha(canonical), oracleSha256: sha(verifier), oraclePassedOnOriginal: true,
-    evidence, publishedPatch: false }, null, 2));
+    evidence, paymentEvidence: await routeCheck(), publishedPatch: false }, null, 2));
 } finally {
   await rm(directory, { recursive: true, force: true });
 }
