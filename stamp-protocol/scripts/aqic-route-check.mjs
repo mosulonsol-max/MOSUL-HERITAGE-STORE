@@ -39,6 +39,14 @@ export async function routeCheck() {
       assert.ok(gate());
       results.push(result);
     }
-    return {module:'payment-route-policy',cases:cases.length,results};
+    const compound = source.replace(' <= BigInt(invoice.maxInput)',' < BigInt(invoice.maxInput)')
+      .replace(' >= BigInt(invoice.net)',' > BigInt(invoice.net)');
+    await writeFile(file,compound);
+    const joint = await repairRouteBounds(file,gate);
+    assert.equal(joint.status,'accepted-in-sandbox');
+    assert.equal(joint.edit.changes.length,2);
+    assert.equal(await readFile(file,'utf8'),source);
+    assert.ok(gate());
+    return {module:'payment-route-policy',cases:cases.length,results,joint};
   } finally { await rm(dir,{recursive:true,force:true}); }
 }

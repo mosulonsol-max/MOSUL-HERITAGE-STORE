@@ -13,10 +13,10 @@ export async function repairArithmeticOperators(file, verify) {
 
 export function repairRouteBounds(file, verify) {
   return search(file, verify, /(?<=\s)([<>]=?)(?=\s)/g,
-    new Map([['>', '>='], ['>=', '>'], ['<', '<='], ['<=', '<']]));
+    new Map([['>', '>='], ['>=', '>'], ['<', '<='], ['<=', '<']]), true);
 }
 
-async function search(file, verify, pattern, replacements) {
+async function search(file, verify, pattern, replacements, pairs=false) {
   const handle = await open(file, constants.O_RDWR | constants.O_NOFOLLOW | constants.O_NONBLOCK);
   try {
     const stat = await handle.stat();
@@ -48,17 +48,28 @@ async function search(file, verify, pattern, replacements) {
     const original = await read();
     if (await gate(original)) return { status:'no-defect', baselinePassed:true, attempts:[] };
     const candidates = [...original.matchAll(pattern)];
-    return await propose(candidates, replacements, original, write, gate);
+    return await propose(candidates, replacements, original, write, gate, pairs);
   } finally { await handle.close(); }
 }
 
-async function propose(candidates, replacements, original, write, gate) {
+async function propose(candidates, replacements, original, write, gate, pairs) {
   if (candidates.length > limit) throw Error('AQIC repair exceeds its candidate budget');
   const attempts = [];
-  for (const token of candidates) {
-    const offset = token.index;
-    const replacement = replacements.get(token[0]);
-    const proposal = original.slice(0, offset) + replacement + original.slice(offset + token[0].length);
+  const plans = candidates.map(token => [token]);
+  // Prefer nearby interactions and keep the total verification budget fixed.
+  if (pairs) {
+    for (let gap=1; gap<candidates.length && plans.length<limit; gap++)
+      for (let i=gap; i<candidates.length && plans.length<limit; i++)
+        plans.push([candidates[i], candidates[i-gap]]);
+  }
+  for (const plan of plans) {
+    let proposal = original;
+    const changes = plan.map(token => {
+      const offset = token.index;
+      const replacement = replacements.get(token[0]);
+      proposal = proposal.slice(0, offset) + replacement + proposal.slice(offset + token[0].length);
+      return { line: original.slice(0,offset).split('\n').length, from:token[0], to:replacement };
+    });
     let accepted = false;
     try {
       await write(proposal);
@@ -66,8 +77,7 @@ async function propose(candidates, replacements, original, write, gate) {
     } finally {
       if (!accepted) await write(original);
     }
-    const line = original.slice(0, offset).split('\n').length;
-    const edit = { line, from: token[0], to: replacement, candidateSha256: digest(proposal), accepted };
+    const edit = { ...(changes.length===1 ? changes[0] : {changes}), candidateSha256:digest(proposal), accepted };
     attempts.push(edit);
     if (accepted) {
       return { status: 'accepted-in-sandbox', baselinePassed: false, originalSha256: digest(original),

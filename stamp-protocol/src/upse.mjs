@@ -26,7 +26,16 @@ async function quoteWithDeadline(adapter, terms, id) {
   }
 }
 
-export function openUpse({ path = ':memory:', assets, adapters, providers, clock = Date.now, suggest }) {
+export function openUpse({ path = ':memory:', assets, adapters, providers, clock: readTime = Date.now, suggest }) {
+  const pending = new Map();
+  let lastTime = 0;
+  function clock(floor = 0) {
+    const time = readTime();
+    if (!Number.isSafeInteger(time) || time < lastTime ||
+        !Number.isSafeInteger(floor) || time < floor) reject('Invalid or reversed clock');
+    lastTime = time;
+    return time;
+  }
   const registry = new Map();
   const networks = new Map();
   for (const adapter of adapters) {
@@ -130,17 +139,18 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
       }));
       const quotes = quoted.filter(result => result.status === 'fulfilled').map(result => result.value);
       const decision = await choosePaymentRoute({ invoice: { ...terms, fee: '0', outputMint: terms.outputAsset }, quotes, clock, suggest });
-      if (!decision.quote || decision.quote.expires <= clock()) reject('No executable route');
-      db.prepare("UPDATE upse_invoice SET state='quoted',route=? WHERE id=? AND state='created'").run(JSON.stringify(decision.quote), id);
+      const quotedAt = clock();
+      if (!decision.quote || decision.quote.expires <= quotedAt) reject('No executable route');
+      db.prepare("UPDATE upse_invoice SET state='quoted',route=? WHERE id=? AND state='created'").run(JSON.stringify({ ...decision.quote, quotedAt }), id);
       return view(find(merchant, id));
     },
     async confirmDeposit(merchant, id, proof) {
       const row = view(find(merchant, id));
-      if (row.state !== 'quoted' || row.route.expires <= clock()) reject('Quote unavailable or expired');
+      if (row.state !== 'quoted' || row.route.expires <= clock(row.route.quotedAt)) reject('Quote unavailable or expired');
       const evidence = await verify(registry.get(row.terms.inputAsset), proof, {
         reference: id, destination: row.route.depositDestination, amount: row.route.input,
       });
-      if (row.route.expires <= clock()) reject('Quote expired during verification');
+      if (row.route.expires <= clock(row.route.quotedAt)) reject('Quote expired during verification');
       transition(merchant, id, 'quoted', 'paid', 'deposit', evidence);
       return view(find(merchant, id));
     },
@@ -148,13 +158,22 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
       const row = view(find(merchant, id));
       if (row.state === 'settled') return row;
       if (row.state !== 'paid') reject('Invoice not paid');
-      // A simulator provider must implement this idempotency key across retries.
-      const proof = await rails.get(row.route.id).settle({ idempotencyKey: id, route: row.route, deposit: row.deposit });
-      const evidence = await verify(registry.get(row.terms.outputAsset), proof, {
-        reference: id, destination: row.terms.destination, amount: row.terms.net,
-      });
-      if (find(merchant, id).state === 'settled') return view(find(merchant, id));
-      transition(merchant, id, 'paid', 'settled', 'settlement', evidence);
+      // Merchant access and invoice state are checked before joining another caller.
+      // Register before dispatch, including when the adapter re-enters synchronously.
+      if (!pending.has(id)) {
+        const job = Promise.resolve().then(async () => {
+          if (find(merchant, id).state === 'settled') return;
+          // A simulator provider must implement this idempotency key across retries.
+          const proof = await rails.get(row.route.id).settle({ idempotencyKey: id, route: row.route, deposit: row.deposit });
+          const evidence = await verify(registry.get(row.terms.outputAsset), proof, {
+            reference: id, destination: row.terms.destination, amount: row.terms.net,
+          });
+          if (find(merchant, id).state !== 'settled')
+            transition(merchant, id, 'paid', 'settled', 'settlement', evidence);
+        }).finally(() => pending.delete(id));
+        pending.set(id, job);
+      }
+      await pending.get(id);
       return view(find(merchant, id));
     },
     close() { db.close(); },

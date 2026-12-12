@@ -112,3 +112,62 @@ test('UPSE blocks expired quotes and proof reuse across invoices', async () => {
     assert.equal(engine.inspect('shop', second.id).state, 'quoted');
   } finally { engine.close(); }
 });
+
+test('AQIC: 64 combined provider, advisor, verification, acknowledgement and concurrency scenarios', async () => {
+  for (let mask=0; mask<64; mask++) {
+    const f=fixture();
+    const [expensive,cheap]=f.options.providers;
+    if(mask&1) cheap.quote=()=>{throw Error('offline')};
+    if(mask&2) f.options.suggest=()=>{throw Error('AI unavailable')};
+    const selected=mask&1?expensive:cheap;
+    const original=selected.settle;
+    let calls=0;
+    selected.settle=async args=>{ calls++; return original(args); };
+    const engine=openUpse(f.options);
+    try {
+      const {id}=engine.create('shop','order',terms);
+      const {route}=await engine.quote('shop',id);
+      assert.equal(route.id,selected.id);
+      const deposit={id:'input',network:'utxo',asset:A,finalized:true,
+        amount:route.input,destination:'intake',reference:id};
+      f.ledger.set('payment',{...deposit,finalized:!(mask&4),amount:mask&8?'1':route.input});
+      if(mask&12) {
+        await assert.rejects(engine.confirmDeposit('shop',id,'payment'),/mismatch/);
+        await assert.rejects(engine.settle('shop',id),/not paid/);
+        assert.equal(calls,0);
+        f.ledger.set('payment',deposit);
+      }
+      await engine.confirmDeposit('shop',id,'payment');
+      const batch=()=>Promise.allSettled(Array.from({length:mask&32?16:1},()=>engine.settle('shop',id)));
+      if(mask&16) {
+        f.loseReply(true);
+        const lost=await batch();
+        assert.ok(lost.every(r=>r.status==='rejected' && /lost payout/.test(r.reason.message)));
+        assert.equal(engine.inspect('shop',id).state,'paid');
+        assert.equal(calls,1);
+        f.loseReply(false);
+      }
+      const results=await batch();
+      assert.ok(results.every(r=>r.status==='fulfilled' && r.value.state==='settled' &&
+        r.value.settlement.amount===terms.net && r.value.settlement.destination===terms.destination));
+      assert.equal(calls,mask&16?2:1,'provider calls for mask '+mask);
+      assert.equal(f.paid.size,1);
+    } finally {engine.close();}
+  }
+});
+
+test('AQIC: clock failure or rollback cannot revive a quote',async()=>{
+  for(const time of [NaN,undefined,-1,99,100.5]) {
+    const f=fixture();
+    const engine=openUpse(f.options);
+    try {
+      const {id}=engine.create('shop','time',terms);
+      const {route}=await engine.quote('shop',id);
+      f.ledger.set('proof',{id:'proof',network:'utxo',asset:A,finalized:true,
+        amount:route.input,destination:'intake',reference:id});
+      f.advance(time);
+      await assert.rejects(engine.confirmDeposit('shop',id,'proof'),/clock/);
+      assert.equal(engine.inspect('shop',id).state,'quoted');
+    } finally {engine.close();}
+  }
+});
