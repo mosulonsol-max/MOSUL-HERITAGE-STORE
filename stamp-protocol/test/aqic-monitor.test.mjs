@@ -28,3 +28,20 @@ test('scheduled shadow learner scores before learning, skips overlap and resumes
     assert.equal(m.status().stale,true);
   } finally {m.close();}
 });
+
+test('a stalled block height counts as degraded, clock reversal and long gaps are stale',async()=>{
+  let at=1000;
+  const monitor=openMonitor(':memory:',async()=>100,()=>at);
+  try {
+    await monitor.sample();
+    at+=60000;
+    await monitor.sample();
+    assert.equal(monitor.status().lastFailed,true);
+    at--;
+    assert.equal(monitor.status().stale,true);
+    at+=200000;
+    assert.equal(monitor.status().stale,true);
+    await monitor.sample();
+    assert.equal(monitor.status().lastFailed,false);
+  } finally {monitor.close();}
+});

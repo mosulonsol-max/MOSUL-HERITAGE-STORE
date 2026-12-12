@@ -52,6 +52,7 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
       providers.some(provider => !isKey(provider.id) || provider.environment !== 'simulation' ||
         typeof provider.quote !== 'function' || typeof provider.settle !== 'function')) reject('Invalid simulation provider registry');
   const rails = new Map(providers.map(provider => [provider.id, {
+    lookup: provider.lookup?.bind(provider),
     quote: provider.quote.bind(provider), settle: provider.settle.bind(provider),
   }]));
   const db = new DatabaseSync(path);
@@ -70,6 +71,7 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
   const claim = db.prepare(`INSERT INTO upse_dispatch(invoice,owner)
     SELECT id,? FROM upse_invoice WHERE id=? AND merchant=? AND state='paid'
     ON CONFLICT(invoice) DO NOTHING`);
+  const outstanding=db.prepare('SELECT owner FROM upse_dispatch WHERE invoice=?');
   const release = db.prepare('DELETE FROM upse_dispatch WHERE invoice=? AND owner=?');
   const lookup = db.prepare('SELECT * FROM upse_invoice WHERE id=? AND merchant=?');
   const mark = db.prepare('INSERT INTO upse_evidence VALUES(?,?,?)');
@@ -90,7 +92,7 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
         evidence.amount !== expected.amount || !isKey(evidence.id)) reject('Settlement evidence mismatch');
     return { id: evidence.id, network: asset.network, asset: asset.id, amount: evidence.amount, destination: evidence.destination };
   }
-  function transition(merchant, id, from, to, field, evidence) {
+  function transition(merchant, id, from, to, field, evidence, owner) {
     db.exec('BEGIN IMMEDIATE');
     try {
       const row = find(merchant, id);
@@ -100,7 +102,7 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
         ? "UPDATE upse_invoice SET state=?,deposit=? WHERE id=?"
         : "UPDATE upse_invoice SET state=?,settlement=? WHERE id=?";
       db.prepare(update).run(to, JSON.stringify(evidence), id);
-      if (field === 'settlement') db.prepare('DELETE FROM upse_dispatch WHERE invoice=?').run(id);
+      if (field === 'settlement' && !release.run(id,owner).changes) reject('Dispatch changed');
       db.exec('COMMIT');
     } catch (error) {
       db.exec('ROLLBACK');
@@ -165,12 +167,13 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
     async reconcile(merchant,id,proof) {
       const row=view(find(merchant,id));
       if(row.state==='settled') return row;
-      if(row.state!=='paid' || !db.prepare('SELECT 1 FROM upse_dispatch WHERE invoice=?').get(id))
+      const owner=outstanding.get(id)?.owner;
+      if(row.state!=='paid' || !owner)
         reject('No outstanding dispatch');
       const evidence=await verify(registry.get(row.terms.outputAsset),proof,{
         reference:id,destination:row.terms.destination,amount:row.terms.net,
       });
-      transition(merchant,id,'paid','settled','settlement',evidence);
+      transition(merchant,id,'paid','settled','settlement',evidence,owner);
       return view(find(merchant,id));
     },
     async settle(merchant, id) {
@@ -181,25 +184,35 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
       // Register before dispatch, including when the adapter re-enters synchronously.
       if (!pending.has(id)) {
         const job = Promise.resolve().then(async () => {
+          const provider=rails.get(row.route.id);
+          if(!provider) reject('Original provider unavailable');
           const owner=randomUUID();
           if (!claim.run(owner,id,merchant).changes) {
             if (find(merchant,id).state==='settled') return;
-            reject('Settlement in progress or awaiting reconciliation');
+            const previous=outstanding.get(id)?.owner;
+            if(!previous || !provider.lookup) reject('Settlement in progress or awaiting reconciliation');
+            const result=await provider.lookup({idempotencyKey:id,attempt:previous});
+            if(result?.status!=='paid' || result.attempt!==previous) reject('Awaiting final settlement evidence');
+            const verified=await verify(registry.get(row.terms.outputAsset),result.proof,{
+              reference:id,destination:row.terms.destination,amount:row.terms.net,
+            });
+            transition(merchant,id,'paid','settled','settlement',verified,previous);
+            return;
           }
           // A process crash leaves the claim in place. Never retry by elapsed time.
           // Explicit simulator retries still require provider-side idempotency.
           let proof;
           try {
-            proof=await rails.get(row.route.id).settle({idempotencyKey:id,route:row.route,deposit:row.deposit});
+            proof=await provider.settle({idempotencyKey:id,attempt:owner,route:row.route,deposit:row.deposit});
           } catch(error) {
-            release.run(id,owner);
+            if (!provider.lookup) release.run(id,owner);
             throw error;
           }
           const evidence = await verify(registry.get(row.terms.outputAsset), proof, {
             reference: id, destination: row.terms.destination, amount: row.terms.net,
           });
           if (find(merchant,id).state!=='settled')
-            transition(merchant,id,'paid','settled','settlement',evidence);
+            transition(merchant,id,'paid','settled','settlement',evidence,owner);
         }).finally(() => pending.delete(id));
         pending.set(id, job);
       }

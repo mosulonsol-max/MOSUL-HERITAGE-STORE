@@ -218,3 +218,26 @@ test('separate UPSE processes share a durable dispatch guard, including worker d
     }finally{engine.close();}
   }
 });
+
+test('lost acknowledgement uses lookup, rejects wrong attempt and verifies before finalizing',async()=>{
+  const f=fixture();
+  const provider=f.options.providers[1];
+  let calls=0,correct=false;
+  const send=provider.settle;
+  provider.settle=args=>{calls++;return send(args)};
+  provider.lookup=({attempt,idempotencyKey})=>({status:'paid',attempt:correct?attempt:'other',proof:'payout-'+idempotencyKey});
+  const engine=openUpse(f.options);
+  try{
+    const {id}=engine.create('shop','recover',terms);
+    const {route}=await engine.quote('shop',id);
+    f.ledger.set('in',{id:'in',network:'utxo',asset:A,finalized:true,reference:id,
+      amount:route.input,destination:'intake'});
+    await engine.confirmDeposit('shop',id,'in');
+    f.loseReply(true);
+    await assert.rejects(engine.settle('shop',id),/lost payout/);
+    await assert.rejects(engine.settle('shop',id),/Awaiting/);
+    correct=true;
+    assert.equal((await engine.settle('shop',id)).state,'settled');
+    assert.equal(calls,1);
+  }finally{engine.close();}
+});

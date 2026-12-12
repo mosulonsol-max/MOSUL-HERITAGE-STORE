@@ -54,3 +54,12 @@ AQIC's [real-module optimizer repair probe](AUTONOMOUS-REPAIR-EVIDENCE.md)
 is partially verified: two injected arithmetic regressions are repaired
 in isolation and an unsupported defect is rejected. Broader blind defects,
 learning across modules and autonomous promotion remain open.
+
+## TELORITH operational checks — 2026-12-12
+
+| Requirement | State | Reproduction and limits |
+|---|---|---|
+| UPSE dispatch exclusion | PARTIALLY_VERIFIED | Run node --test test/upse.test.mjs. Two child processes share one SQLite file. Crash leaves a durable claim. Reconciliation requires final proof, and a lookup-enabled simulator must return the same attempt. Legacy simulation retries rely on provider idempotency. No multiple-host or live payout certification. |
+| AQIC ordering | PARTIALLY_VERIFIED | Run node scripts/aqic-unit-repair-check.mjs. See evidence/aqic-ordering.json at 97623db. The search knows the operator grammar. Reference comparison occurs outside the search. No unrestricted code promotion. |
+| AQIC telemetry | IN_PROGRESS | Run node --test test/aqic-monitor.test.mjs. Read /api/status aqicMonitor. Scores predict the next scheduled RPC read outcome, including stalled height. Only while the service is running. Prior v1 scores exclude stalls and remain separate. File-backed persistence requires durable storage. Synthetic alternating outcomes cannot establish live advantage. |
+| Independent security assurance | BLOCKED | Second code review covered UPSE and monitoring only. Require independent scope, findings, remediation and retest before commercial reliance. |
