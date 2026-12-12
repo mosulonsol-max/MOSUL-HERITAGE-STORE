@@ -171,3 +171,50 @@ test('AQIC: clock failure or rollback cannot revive a quote',async()=>{
     } finally {engine.close();}
   }
 });
+
+import {fork} from 'node:child_process';
+import {readFile} from 'node:fs/promises';
+import {once} from 'node:events';
+
+test('separate UPSE processes share a durable dispatch guard, including worker death',async t=>{
+  const root=await mkdtemp(join(tmpdir(),'upse-worker-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  for(const mode of ['normal','crash']){
+    const path=join(root,mode);
+    const f=fixture();
+    const engine=openUpse({...f.options,path});
+    try {
+      const {id}=engine.create('shop','order',terms);
+      const {route}=await engine.quote('shop',id);
+      f.ledger.set('p',{id:'in',network:'utxo',asset:A,finalized:true,
+        amount:route.input,destination:'intake',reference:id});
+      await engine.confirmDeposit('shop',id,'p');
+      function launch(action){
+        const child=fork(new URL('./fixtures/settlement-worker.mjs',import.meta.url),
+          [path,id,action],{env:{TZ:'UTC'},timeout:5000});
+        const messages=[];
+        child.on('message',m=>messages.push(m));
+        return {child,messages,done:once(child,'exit')};
+      }
+      const one=launch(mode);
+      assert.equal((await once(one.child,'message'))[0],'dispatch');
+      if(mode==='crash') assert.equal((await one.done)[0],17);
+      const two=launch('normal');
+      await two.done;
+      if(mode!=="crash") one.child.send("resume");
+      await one.done;
+      assert.equal((await two.done)[0],0);
+      assert.equal(await readFile(path+'.calls','utf8'),'dispatch\n');
+      assert.deepEqual(two.messages,['Settlement in progress or awaiting reconciliation']);
+      assert.equal(engine.inspect('shop',id).state,mode==='crash'?'paid':'settled');
+      if(mode==='crash'){
+        await assert.rejects(engine.reconcile('shop',id,'unknown'),/mismatch/);
+        f.ledger.set('out',{id:'proof-out',network:'account',asset:B,finalized:true,
+          amount:terms.net,destination:terms.destination,reference:id});
+        assert.equal((await engine.reconcile('shop',id,'out')).state,'settled');
+        assert.equal((await engine.settle('shop',id)).settlement.id,'proof-out');
+        assert.equal(f.paid.size,0);
+      }
+    }finally{engine.close();}
+  }
+});

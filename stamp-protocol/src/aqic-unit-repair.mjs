@@ -86,3 +86,9 @@ async function propose(candidates, replacements, original, write, gate, pairs) {
   }
   return { status: 'rejected', baselinePassed: false, originalSha256: digest(original), attempts };
 }
+
+// Search ordering decisions inside comparators without touching invoice bounds.
+export function repairOrdering(file,verify) {
+  return search(file,verify,/(?<=\))[<>](?=BigInt\()/g,
+    new Map([['<','>'],['>','<']]),true);
+}

@@ -33,10 +33,14 @@ export async function choosePaymentRoute({ invoice, quotes, suggest, clock = Dat
   }
   const now = clock();
   const valid=candidates.filter(quote=>quote.expires>now);
-  valid.sort((left,right)=>BigInt(left.input)<BigInt(right.input)?-1:BigInt(left.input)>BigInt(right.input)?1:0);
+  valid.sort(compareInput);
   const best = valid[0];
   if (!best) return { mode:'unavailable' };
   const matches = typeof selectedId === 'string' ? valid.filter(quote=>quote.id===selectedId) : [];
   if (matches.length === 1 && matches[0].input === best.input) return { mode:'advisory', quote:matches[0] };
   return { mode:'classical',quote:best };
+}
+
+export function compareInput(left,right) {
+  return BigInt(left.input)<BigInt(right.input)?-1:BigInt(left.input)>BigInt(right.input)?1:0;
 }

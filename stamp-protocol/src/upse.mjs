@@ -60,10 +60,17 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
       id TEXT PRIMARY KEY, merchant TEXT NOT NULL, request TEXT NOT NULL, terms TEXT NOT NULL,
       state TEXT NOT NULL, route TEXT, deposit TEXT, settlement TEXT, UNIQUE(merchant,request)
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS upse_dispatch (
+      invoice TEXT PRIMARY KEY, owner TEXT NOT NULL
+    ) STRICT;
     CREATE TABLE IF NOT EXISTS upse_evidence (
       network TEXT NOT NULL, proof TEXT NOT NULL, invoice TEXT NOT NULL,
       PRIMARY KEY(network,proof)
     ) STRICT;`);
+  const claim = db.prepare(`INSERT INTO upse_dispatch(invoice,owner)
+    SELECT id,? FROM upse_invoice WHERE id=? AND merchant=? AND state='paid'
+    ON CONFLICT(invoice) DO NOTHING`);
+  const release = db.prepare('DELETE FROM upse_dispatch WHERE invoice=? AND owner=?');
   const lookup = db.prepare('SELECT * FROM upse_invoice WHERE id=? AND merchant=?');
   const mark = db.prepare('INSERT INTO upse_evidence VALUES(?,?,?)');
   function find(merchant, id) {
@@ -93,6 +100,7 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
         ? "UPDATE upse_invoice SET state=?,deposit=? WHERE id=?"
         : "UPDATE upse_invoice SET state=?,settlement=? WHERE id=?";
       db.prepare(update).run(to, JSON.stringify(evidence), id);
+      if (field === 'settlement') db.prepare('DELETE FROM upse_dispatch WHERE invoice=?').run(id);
       db.exec('COMMIT');
     } catch (error) {
       db.exec('ROLLBACK');
@@ -154,6 +162,17 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
       transition(merchant, id, 'quoted', 'paid', 'deposit', evidence);
       return view(find(merchant, id));
     },
+    async reconcile(merchant,id,proof) {
+      const row=view(find(merchant,id));
+      if(row.state==='settled') return row;
+      if(row.state!=='paid' || !db.prepare('SELECT 1 FROM upse_dispatch WHERE invoice=?').get(id))
+        reject('No outstanding dispatch');
+      const evidence=await verify(registry.get(row.terms.outputAsset),proof,{
+        reference:id,destination:row.terms.destination,amount:row.terms.net,
+      });
+      transition(merchant,id,'paid','settled','settlement',evidence);
+      return view(find(merchant,id));
+    },
     async settle(merchant, id) {
       const row = view(find(merchant, id));
       if (row.state === 'settled') return row;
@@ -162,14 +181,25 @@ export function openUpse({ path = ':memory:', assets, adapters, providers, clock
       // Register before dispatch, including when the adapter re-enters synchronously.
       if (!pending.has(id)) {
         const job = Promise.resolve().then(async () => {
-          if (find(merchant, id).state === 'settled') return;
-          // A simulator provider must implement this idempotency key across retries.
-          const proof = await rails.get(row.route.id).settle({ idempotencyKey: id, route: row.route, deposit: row.deposit });
+          const owner=randomUUID();
+          if (!claim.run(owner,id,merchant).changes) {
+            if (find(merchant,id).state==='settled') return;
+            reject('Settlement in progress or awaiting reconciliation');
+          }
+          // A process crash leaves the claim in place. Never retry by elapsed time.
+          // Explicit simulator retries still require provider-side idempotency.
+          let proof;
+          try {
+            proof=await rails.get(row.route.id).settle({idempotencyKey:id,route:row.route,deposit:row.deposit});
+          } catch(error) {
+            release.run(id,owner);
+            throw error;
+          }
           const evidence = await verify(registry.get(row.terms.outputAsset), proof, {
             reference: id, destination: row.terms.destination, amount: row.terms.net,
           });
-          if (find(merchant, id).state !== 'settled')
-            transition(merchant, id, 'paid', 'settled', 'settlement', evidence);
+          if (find(merchant,id).state!=='settled')
+            transition(merchant,id,'paid','settled','settlement',evidence);
         }).finally(() => pending.delete(id));
         pending.set(id, job);
       }

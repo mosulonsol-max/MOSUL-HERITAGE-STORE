@@ -1,4 +1,4 @@
-import { repairRouteBounds } from '../src/aqic-unit-repair.mjs';
+import { repairRouteBounds, repairOrdering } from '../src/aqic-unit-repair.mjs';
 import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -17,15 +17,26 @@ export async function routeCheck() {
       cases.push({invoice,quotes:[{...invoice,input,minOutput,id:'a',expires:10}]});
       expected.push(input !== '0' && input !== '121' && minOutput !== '99' ? 'classical' : 'unavailable');
     }
+    const orderingCases=[];
+    const winners=[], signs=[];
+    for (const left of ['1','9','10','100','120','121']) for(const right of ['1','9','10','100','120','121']){
+      const quotes=[left,right].map((input,i)=>({...invoice,input,minOutput:'100',id:String(i),expires:10}));
+      orderingCases.push({invoice,quotes});
+      signs.push(Math.sign(Number(left)-Number(right)));
+      const best=Math.min(Number(left),Number(right));
+      winners.push(best<=120?String(best):null);
+    }
     function gate() {
       const result = spawnSync(process.execPath,['--permission','--allow-fs-read='+file,'--input-type=module','-e',`
-        import {choosePaymentRoute} from './candidate.mjs';
+        import {choosePaymentRoute,compareInput} from './candidate.mjs';
         const modes=[];
         for(const c of ${JSON.stringify(cases)}) modes.push((await choosePaymentRoute({...c,clock:()=>1})).mode);
-        console.log(JSON.stringify(modes));
+        const chosen=[],comparisons=[];
+        for(const c of ${JSON.stringify(orderingCases)}) { comparisons.push(compareInput(...c.quotes)); chosen.push((await choosePaymentRoute({...c,clock:()=>1})).quote?.input??null); }
+        console.log(JSON.stringify({modes,chosen,comparisons}));
       `],{cwd:dir,env:{},timeout:2000,maxBuffer:4096,encoding:'utf8'});
       if (result.error || result.status !== 0) throw Error('Candidate runner failed');
-      return result.stdout.trim() === JSON.stringify(expected);
+      return result.stdout.trim() === JSON.stringify({modes:expected,chosen:winners,comparisons:signs});
     }
     await writeFile(file,source);
     assert.ok(gate());
@@ -47,6 +58,13 @@ export async function routeCheck() {
     assert.equal(joint.edit.changes.length,2);
     assert.equal(await readFile(file,'utf8'),source);
     assert.ok(gate());
-    return {module:'payment-route-policy',cases:cases.length,results,joint};
+    const reversed=source.replace(/([<>])BigInt\(right.input\)/g,(_,op)=>
+      (op==='<'?'>':'<')+'BigInt(right.input)');
+    await writeFile(file,reversed);
+    const ordering=await repairOrdering(file,gate);
+    assert.equal(ordering.status,'accepted-in-sandbox');
+    assert.equal(await readFile(file,'utf8'),source);
+    assert.ok(gate());
+    return {module:'payment-route-policy',cases:cases.length,orderingCases:orderingCases.length,results,joint,ordering};
   } finally { await rm(dir,{recursive:true,force:true}); }
 }

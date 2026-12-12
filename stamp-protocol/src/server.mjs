@@ -1,3 +1,4 @@
+import {openMonitor} from './aqic-monitor.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -125,6 +126,9 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
     return { id, role, digest: hash(token) };
   });
   const finance = openFinance(path, principals);
+  const monitor=openMonitor(path,createReviewRpc());
+  const poll=()=>monitor.sample().catch(()=>console.error('AQIC sampling failed'));
+  let polling;
   const risk = createRiskEngine({ databasePath: path });
   const shield = openShield(path);
   const readMint = createMintReader(mintConfig);
@@ -169,6 +173,7 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
       if (req.method === 'GET' && route === '/api/status') {
         return respond(res, 200, {
           environment: principals.length ? 'Sandbox' : 'Read-only sandbox',
+          aqicMonitor: monitor.status(),
           reviewRpcHealth: reviewRpc.health?.(),
           systems, ...sandboxSupply, targetInitialPriceUsd: 1, targetInitialFdvUsd: 1000000, risk: risk.status(), bridgeNetworks: Object.keys(bridgeVerifiers),
         });
@@ -283,7 +288,16 @@ export function createQstampServer({ path = ':memory:', principals = [], bridgeV
     }
   });
   server.setTimeout(25000, socket => socket.destroy());
+  server.once('listening',()=>{
+    if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
+      poll();
+      polling=setInterval(poll,60000);
+      polling.unref();
+    }
+  });
   server.on('close', () => {
+    clearInterval(polling);
+    monitor.close();
     finance.close();
     devnetInvoices?.close();
     shield.close();

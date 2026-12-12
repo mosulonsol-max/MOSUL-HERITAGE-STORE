@@ -1,0 +1,57 @@
+{
+  "observedAt": "2026-12-12T15:59:54.304Z",
+  "orderingCases": 36,
+  "ordering": {
+    "status": "accepted-in-sandbox",
+    "baselinePassed": false,
+    "originalSha256": "3e3998e90150412085a2b2dfb9eb2a47fffa12c3afaef92bce222aabb762aaff",
+    "attempts": [
+      {
+        "line": 45,
+        "from": ">",
+        "to": "<",
+        "candidateSha256": "1d89c77971f8ec592ee85178d1e7073f7ce284c125d1f6986096cfa3c9f151d8",
+        "accepted": false
+      },
+      {
+        "line": 45,
+        "from": "<",
+        "to": ">",
+        "candidateSha256": "bef907c592a90ddc5d953c42ef963f09a7b94a32d8ad8d5722f9335ed2577c33",
+        "accepted": false
+      },
+      {
+        "changes": [
+          {
+            "line": 45,
+            "from": "<",
+            "to": ">"
+          },
+          {
+            "line": 45,
+            "from": ">",
+            "to": "<"
+          }
+        ],
+        "candidateSha256": "0c5a0b24f57fe46506adac81f13d36e9d45087a6655b3ccb21d351fba75971b7",
+        "accepted": true
+      }
+    ],
+    "edit": {
+      "changes": [
+        {
+          "line": 45,
+          "from": "<",
+          "to": ">"
+        },
+        {
+          "line": 45,
+          "from": ">",
+          "to": "<"
+        }
+      ],
+      "candidateSha256": "0c5a0b24f57fe46506adac81f13d36e9d45087a6655b3ccb21d351fba75971b7",
+      "accepted": true
+    }
+  }
+}
