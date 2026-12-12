@@ -19,6 +19,9 @@ mint authority. It checks the finalized account data after submission.
 This rehearsal uses the original SPL Token Program and does not attach
 wallet-display metadata.
 
-The legacy SDK dependency audit reports advisories. This isolated tool
-is for disposable Devnet keys only and stays outside the hosted
-dashboard and production release path.
+The generated classic SPL Token client supplies instruction builders and
+account codecs. The retained web3.js transport pins Jayson 5.1.0 for this
+tool. Run `npm audit --package-lock-only --ignore-scripts` for the isolated
+lockfile; a nonzero exit or unusable registry result leaves the audit open.
+See the [remediation evidence](../../evidence/devnet-sdk-remediation.json).
+This tool remains isolated from the hosted dashboard and production release.

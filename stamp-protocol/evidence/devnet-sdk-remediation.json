@@ -1,0 +1,48 @@
+{
+  "recordedAt": "2026-12-12T10:18:04.194Z",
+  "scope": "tools/devnet-issuance npm lockfile and local SPL program tests",
+  "baselineCommit": "c92a81df4ccf2b9a4ad9361949cd3bf784f1e6b2",
+  "node": "v24.24.0",
+  "npm": "11.21.3",
+  "lockfileSha256": "ed89d1ae8708eb7a980cae1e6453e237f4b841c6651c8d56ac4e38a22f6d257c",
+  "auditCommand": "npm audit --package-lock-only --ignore-scripts --json",
+  "baseline": {
+    "info": 0,
+    "low": 0,
+    "moderate": 7,
+    "high": 3,
+    "critical": 0,
+    "total": 10
+  },
+  "current": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "baselinePackages": [
+    "@solana/buffer-layout-utils",
+    "@solana/spl-token",
+    "@solana/spl-token-group",
+    "@solana/spl-token-metadata",
+    "@solana/web3.js",
+    "bigint-buffer",
+    "jayson",
+    "solana-bankrun",
+    "stream-json",
+    "uuid"
+  ],
+  "currentPackages": [],
+  "testResults": {
+    "projectPassed": 162,
+    "devnetToolPassed": 3,
+    "failed": 0
+  },
+  "devnetGenesisRead": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "limitations": [
+    "Local Bankrun tests and a live read-only RPC request. No new public Devnet transaction.",
+    "The npm lockfile result does not include other dependency trees or replace an independent review."
+  ]
+}

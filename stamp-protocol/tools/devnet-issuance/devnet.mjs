@@ -1,7 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { Connection, PublicKey, sendAndConfirmTransaction } from '@solana/web3.js';
-import { MINT_SIZE } from '@solana/spl-token';
-import { buildIssuance, verifyAllocation, readKeypair } from './issuance.mjs';
+import { buildIssuance, verifyAllocation, readKeypair, MINT_SIZE } from './issuance.mjs';
 
 const [command, payerFile, mintFile, founderAddress, treasuryAddress] = process.argv.slice(2);
 if (!['simulate', 'issue'].includes(command) || !payerFile || !mintFile || !founderAddress || !treasuryAddress) {

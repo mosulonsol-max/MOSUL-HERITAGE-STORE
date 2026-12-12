@@ -5,9 +5,17 @@ Official guidance: https://www.okx.com/en-gb/help/how-can-i-get-my-project-liste
 Application: https://www.okx.com/token-listing-apply
 
 ## Identity and evidence
-TELORITH (TLRTH), Solana SPL. Mint reported by owner: 2uSB2pWU3PUPbtRdSwKT3x2udAD1WFcqZNJAXsoxArwp.
-Owner screenshots indicate 1,000,000 current supply, 6 decimals, no mint or freeze authority, and Raydium TLRTH/USDC trading. Independent finalized chain verification of identity, supply, authorities, distribution and pool remains required. Do not issue a second mint.
-Approved initial allocation: founder 100,000; treasury 900,000. Actual current holdings, circulating supply, pool reserves and LP custody must be reconciled separately.
+TELORITH (TLRTH), Solana SPL. Mainnet mint: `2uSB2pWU3PUPbtRdSwKT3x2udAD1WFcqZNJAXsoxArwp`.
+On December 12, 2026, Solana Mainnet finalized RPC returned 1,000,000 units
+at 6 decimals and null mint and freeze authorities. The
+[successful issuance transaction](https://solscan.io/tx/2GLSts6MbofXZmWSPCH88N2Gh1uneGb42TtF7LRqS4ihdrxboCSFsYmJxyFDGaJz)
+at slot 480296024 recorded initial balances of 100,000 and 900,000 units.
+Current balances, circulating supply methodology, pool reserves and LP custody
+require separate reconciliation.
+
+The [TLRTH/USDC Raydium pair](https://dexscreener.com/solana/2tq772sbzszl2k3zcdgwbxtbxaetgseuvf19yfgzeyqm)
+was identified by the exact mint. This confirms a DEX venue exists and carries
+no conclusion about listing, trade size or liquidity availability on OKX.
 
 ## Listing gates
 | Gate | Status | Required evidence |
@@ -15,7 +23,7 @@ Approved initial allocation: founder 100,000; treasury 900,000. Actual current h
 | Project overview | Draft | Update whitepaper from proposed identity to issued token, with explicit evidence scope |
 | Public metadata | Partial | Render deploy 026267114a32b90cb538fe85d4f08cf676f0d2ba live; local HTTP PNG/JSON test passed. Verify external HTTPS and finalized metadata URI update from treasury wallet |
 | Tokenomics | Partial | Current holders, circulating supply methodology, treasury distribution and vesting policy |
-| Security | Open | Full dependency audit of legacy tooling, remediation and regression tests; independent review of production scope |
+| Security | Partial | [Devnet SDK audit and regression evidence](evidence/devnet-sdk-remediation.json) cover the isolated lockfile. Finish other dependency scopes and independent review of production scope. |
 | Product utility | Open | Distinguish sandbox and Devnet tests from live customer usage; actual token utility not established |
 | Ecosystem metrics | Open | Timestamped liquidity, volume, organic users, market share/TVL if applicable; do not invent figures |
 | Competitors | Open | Evidence-based comparison without claims of unverified leadership |
