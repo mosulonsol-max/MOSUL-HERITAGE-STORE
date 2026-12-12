@@ -1,0 +1,16 @@
+{
+  "result": "passed",
+  "mode": "historical Devnet replay through local HTTP services",
+  "qstampOwnerLedger": "isolated SQLite",
+  "transactionSlot": 531135183,
+  "sourceCount": 2,
+  "blockedBeforePayment": true,
+  "blockedInvalidPayment": true,
+  "repeatSettlesOnce": true,
+  "blockedDifferentBuyer": true,
+  "preservedAfterRestart": true,
+  "downloadHash": "85e3e521eb9e726d8c7ab756ecd7e16e1ef6ddcc77dd7a97191668dd13f6de7b",
+  "download": "test fixture only",
+  "broadcasts": 0,
+  "publicLaunch": false
+}
