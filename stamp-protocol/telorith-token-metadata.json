@@ -1,7 +1,16 @@
 {
   "name": "TELORITH",
   "symbol": "TLRTH",
-  "description": "TELORITH is the proposed token of a financial infrastructure project under development. Token ownership is not required to use the payment engine. No guaranteed returns, redemption or price.",
+  "description": "TELORITH (TLRTH) is an issued Solana SPL token for a financial infrastructure project focused on artificial intelligence, payment verification and advanced computing. The infrastructure remains under development. No guaranteed returns, redemption or price.",
   "image": "https://raw.githubusercontent.com/mosulonsol-max/MOSUL-HERITAGE-STORE/d2e9c66e9fea518820ce74d92c2c5aaeb19f11ed/stamp-protocol/public/telorith/mark.png",
-  "external_url": "https://qstamp-sandbox.onrender.com/telorith"
+  "external_url": "https://qstamp-sandbox.onrender.com/telorith",
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "https://raw.githubusercontent.com/mosulonsol-max/MOSUL-HERITAGE-STORE/d2e9c66e9fea518820ce74d92c2c5aaeb19f11ed/stamp-protocol/public/telorith/mark.png",
+        "type": "image/png"
+      }
+    ]
+  }
 }
