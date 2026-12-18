@@ -1,6 +1,40 @@
 {
   "items": [
     {
+      "id": "MH-20261218T063755Z-e4615936",
+      "title": "Brick and Shadow Study — 2026-12-18 06:00 UTC",
+      "collection_id": "mosul",
+      "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. A sculptural arrangement of sunlit brick arches and long shadows, inspired by northern Iraqi craft, modern museum-quality art. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2026-12-18T06 UTC; create a distinct composition.",
+      "model": "segmind/small-sd",
+      "model_revision": "728f8b598d7d305bd30c20cbdfbaa6ffa7eec9cc",
+      "model_license": "CreativeML Open RAIL-M",
+      "generation_compute": "github-hosted-cpu",
+      "generation_seed": 379882928,
+      "automated_quality_gate": {
+        "status": "passed",
+        "contrast": 72.88,
+        "sampled_colors": 10754
+      },
+      "category": "digital-art-one-of-one",
+      "created_at": "2026-12-18T06:37:55Z",
+      "image": "generated/MH-20261218T063755Z-e4615936.png",
+      "sha256": "ec1c2da0520de60788b5c59695940035b755c34902302559738f79c0dcbb68c7",
+      "classification": "AI-generated, heritage-inspired contemporary artwork; not historical evidence.",
+      "status": "PUBLIC PREVIEW — NOT FOR SALE",
+      "price_benchmark": {
+        "status": "unavailable",
+        "reason": "Comparable-sales source is not configured."
+      },
+      "watermark_status": "Watermarked public preview with a signed provenance record.",
+      "mint_status": "Not minted",
+      "provenance_signature": {
+        "algorithm": "Ed25519",
+        "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
+        "signature_b64": "h/V2ZGrFaYfJb+ykDdpVG2EaV2fyX0RN5PCcqsQUHIJ6Q8MC6pbyTsCOMJMzQrnfiFUsTr5zSTJtNeV1mJlrCQ==",
+        "scope": "Canonical JSON record excluding provenance_signature"
+      }
+    },
+    {
       "id": "MH-20261218T004305Z-f26e061b",
       "title": "Courtyard Light Study — 2026-12-18 00:00 UTC",
       "collection_id": "mosul",
