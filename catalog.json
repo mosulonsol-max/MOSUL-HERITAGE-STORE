@@ -1,6 +1,40 @@
 {
   "items": [
     {
+      "id": "MH-20261218T185722Z-61dbf9f4",
+      "title": "Brick and Shadow Study — 2026-12-18 18:00 UTC",
+      "collection_id": "mosul",
+      "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. A sculptural arrangement of sunlit brick arches and long shadows, inspired by northern Iraqi craft, modern museum-quality art. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2026-12-18T18 UTC; create a distinct composition.",
+      "model": "segmind/small-sd",
+      "model_revision": "728f8b598d7d305bd30c20cbdfbaa6ffa7eec9cc",
+      "model_license": "CreativeML Open RAIL-M",
+      "generation_compute": "github-hosted-cpu",
+      "generation_seed": 2636707410,
+      "automated_quality_gate": {
+        "status": "passed",
+        "contrast": 56.61,
+        "sampled_colors": 11287
+      },
+      "category": "digital-art-one-of-one",
+      "created_at": "2026-12-18T18:57:22Z",
+      "image": "generated/MH-20261218T185722Z-61dbf9f4.png",
+      "sha256": "b9f6edbc7f200729944015b58aeab600bb6eb53c91bcf669f3f69f5bef655c2b",
+      "classification": "AI-generated, heritage-inspired contemporary artwork; not historical evidence.",
+      "status": "PUBLIC PREVIEW — NOT FOR SALE",
+      "price_benchmark": {
+        "status": "unavailable",
+        "reason": "Comparable-sales source is not configured."
+      },
+      "watermark_status": "Watermarked public preview with a signed provenance record.",
+      "mint_status": "Not minted",
+      "provenance_signature": {
+        "algorithm": "Ed25519",
+        "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
+        "signature_b64": "w1D6Y82ab3qURfwCXadmpdZjGt6PYfM2apgf79jg4kWdV7nBgH27SsprCFccUyIFmz0UsO8R7Rov/LvXcSl6Bw==",
+        "scope": "Canonical JSON record excluding provenance_signature"
+      }
+    },
+    {
       "id": "MH-20261218T135618Z-7928fa0a",
       "title": "Stone and Pigment — 2026-12-18 13:00 UTC",
       "collection_id": "ancient-egypt",
