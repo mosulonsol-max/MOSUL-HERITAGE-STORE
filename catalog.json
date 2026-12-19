@@ -1,6 +1,40 @@
 {
   "items": [
     {
+      "id": "MH-20261219T221159Z-36031c47",
+      "title": "Stone and Pigment — 2026-12-19 22:00 UTC",
+      "collection_id": "ancient-egypt",
+      "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. A nonfigurative study of Egyptian limestone and muted mineral pigments, with texture and geometric shadows. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2026-12-19T22 UTC; create a distinct composition.",
+      "model": "segmind/small-sd",
+      "model_revision": "728f8b598d7d305bd30c20cbdfbaa6ffa7eec9cc",
+      "model_license": "CreativeML Open RAIL-M",
+      "generation_compute": "github-hosted-cpu",
+      "generation_seed": 3753509132,
+      "automated_quality_gate": {
+        "status": "passed",
+        "contrast": 34.75,
+        "sampled_colors": 9795
+      },
+      "category": "digital-art-one-of-one",
+      "created_at": "2026-12-19T22:11:59Z",
+      "image": "generated/MH-20261219T221159Z-36031c47.png",
+      "sha256": "44d7f4a0039eba2c48ede279d079a337116c4c7d39c14f01dbedee64868a6bdd",
+      "classification": "AI-generated, heritage-inspired contemporary artwork; not historical evidence.",
+      "status": "PUBLIC PREVIEW — NOT FOR SALE",
+      "price_benchmark": {
+        "status": "unavailable",
+        "reason": "Comparable-sales source is not configured."
+      },
+      "watermark_status": "Watermarked public preview with a signed provenance record.",
+      "mint_status": "Not minted",
+      "provenance_signature": {
+        "algorithm": "Ed25519",
+        "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
+        "signature_b64": "I9tYYb8QUTylM5QXPRrUQ5olp1rD0eO0Ya3+o82UGF+LZ5SvcGbpLwzSH8dwo/HzlfYAYm6sWO+ttegHN6ctBg==",
+        "scope": "Canonical JSON record excluding provenance_signature"
+      }
+    },
+    {
       "id": "MH-20261219T182822Z-102afcb9",
       "title": "Garden After Rain — 2026-12-19 18:00 UTC",
       "collection_id": "mosul",
