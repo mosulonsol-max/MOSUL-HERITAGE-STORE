@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2026-12-21T06:04:47.068239+00:00",
+  "timestamp_utc": "2026-12-21T15:57:51.688821+00:00",
   "mint": "6Asbjq8icEZi4XdKKsoT7vA23NaLECyGfWQYuF57pump",
   "creator_wallet": "EpFkymuvH8XGq1CWfRtGE1XJUFAjAwUZy5oby5v8Qhxu",
   "sources": {
     "token_supply": {
       "context": {
         "apiVersion": "4.5.1",
-        "slot": 484094448
+        "slot": 484258870
       },
       "value": {
         "amount": "1000000000000000",
@@ -58,7 +58,7 @@
     },
     "creator_wallet_token_accounts": {
       "context": {
-        "slot": 484094480,
+        "slot": 484258896,
         "apiVersion": "4.5.0+cloudbreak0.3.0-dev.gitb16e70f.grpc18.0.2"
       },
       "value": [
@@ -99,6 +99,24 @@
       ]
     },
     "dex_pairs": [],
+    "gecko_pools": [
+      {
+        "pool_id": "solana_FZQEzikp7rkjaggBkeM4uW8RPT2seRBWKWboQLGW1VZq",
+        "address": "FZQEzikp7rkjaggBkeM4uW8RPT2seRBWKWboQLGW1VZq",
+        "name": "MOSUL / SOL",
+        "reserve_usd": "1573.8904",
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "0.0"
+        },
+        "base_token_price_usd": "0.000002028496611",
+        "pool_created_at": "2026-10-10T21:32:52Z"
+      }
+    ],
     "pumpfun_coin": {
       "provider": "GeckoTerminal public API",
       "source_url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6Asbjq8icEZi4XdKKsoT7vA23NaLECyGfWQYuF57pump",
@@ -118,6 +136,68 @@
           "h24": "0.0"
         },
         "market_cap_usd": null,
+        "launchpad_details": {
+          "graduation_percentage": 0.0,
+          "completed": false,
+          "completed_at": null,
+          "migrated_destination_pool_address": null
+        }
+      }
+    },
+    "gecko_token_info": {
+      "provider": "GeckoTerminal public API",
+      "source_url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6Asbjq8icEZi4XdKKsoT7vA23NaLECyGfWQYuF57pump/info",
+      "fields": {
+        "address": "6Asbjq8icEZi4XdKKsoT7vA23NaLECyGfWQYuF57pump",
+        "name": "Mosul",
+        "symbol": "MOSUL",
+        "decimals": 6,
+        "image_url": "https://assets.geckoterminal.com/h2rq34xai9c4bpyvclhilfg0sjjj",
+        "image": {
+          "thumb": "https://assets.geckoterminal.com/ti58h6yv4cjmjvqksyqwy0qk0olh",
+          "small": "https://assets.geckoterminal.com/myzmpxnq8aneslw26o2h04sl7qov",
+          "large": "https://assets.geckoterminal.com/h2rq34xai9c4bpyvclhilfg0sjjj"
+        },
+        "banner_image_url": null,
+        "coingecko_coin_id": null,
+        "websites": [],
+        "discord_url": null,
+        "farcaster_url": null,
+        "zora_url": null,
+        "telegram_handle": null,
+        "twitter_handle": "MosulOnSol",
+        "description": "MOSUL is a community-driven meme token inspired by the history, culture, and resilience of Mosul, Iraq.\nBuilt on Solana, MOSUL celebrates the city's heritage and connects a global community through digital culture.\nMOSUL is an independent community token with no government affiliation, guaranteed returns, or promised financial utility.",
+        "gt_score": 44.15584415584416,
+        "gt_score_details": {
+          "pool": 42.857,
+          "transaction": 0.0,
+          "creation": 100.0,
+          "info": 40.0,
+          "holders": 62.5
+        },
+        "gt_verified": false,
+        "categories": [
+          "Pump Fun"
+        ],
+        "gt_category_ids": [
+          "pump-fun"
+        ],
+        "holders": {
+          "count": 1,
+          "distribution_percentage": {
+            "top_10": "100.0",
+            "11_20": null,
+            "21_40": null,
+            "rest": "0.0"
+          },
+          "last_updated": "2026-12-20T21:52:41Z"
+        },
+        "mint_authority": "no",
+        "freeze_authority": "no",
+        "is_honeypot": "unknown",
+        "is_nsfw": false,
+        "developer_address": "EpFkymuvH8XGq1CWfRtGE1XJUFAjAwUZy5oby5v8Qhxu",
+        "developer_holding_percentage": "0.79",
         "launchpad_details": {
           "graduation_percentage": 0.0,
           "completed": false,
@@ -174,13 +254,13 @@
           "token_reserve_raw": 793100000000000,
           "quote_reserve_raw": 22,
           "quote_reserve_mint": "So11111111111111111111111111111111111111112",
-          "quote_reserve_usd": 1.3027384963811878e-06,
+          "quote_reserve_usd": 1.2681507299901295e-06,
           "reported_lp_locked_pct": 100,
           "lp_mint": "11111111111111111111111111111111"
         }
       ],
-      "reported_total_market_liquidity_usd": 3208.237923849956,
-      "reported_total_stable_liquidity_usd": 1.3027384963811878e-06,
+      "reported_total_market_liquidity_usd": 3208.2379238153685,
+      "reported_total_stable_liquidity_usd": 1.2681507299901295e-06,
       "reported_price_usd": 4.045187142286241e-06,
       "rugcheck_detected_at": "2026-10-10T21:32:52.865472382Z",
       "limitation": "Indexer output; token accounts are not beneficial owners. Cross-check balances against finalized Solana RPC; pool reserve value is not executable sell depth."
@@ -205,19 +285,12 @@
     {
       "source": "largest_token_accounts",
       "error": "All RPC providers failed; initial: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "source": "gecko_pools",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "source": "gecko_token_info",
-      "error": "HTTP Error 429: Too Many Requests"
     }
   ],
   "limitations": [
     "SOLANA_RPC_URL secret is not configured; using the shared public Solana RPC, which may return HTTP 403/429.",
     "DEX Screener liquidity and 24h volume are per-pool estimates and may not cover all venues. Do not sum duplicate pools or confuse FDV with market cap.",
+    "GeckoTerminal pools may differ from DexScreener; pool reserve is not necessarily executable liquidity.",
     "Explorer creator labels are not cryptographic evidence of legal project ownership.",
     "A wallet-control signature has been independently verified and published at docs/MOSUL-WALLET-PROOF-VERIFIED-2026-10-17.json; this job does not verify legal identity.",
     "Founder/team allocation, related-wallet clusters, locks, vesting and beneficial ownership cannot be inferred from the top-account list alone.",
@@ -231,9 +304,7 @@
   "completeness": {
     "status": "partial",
     "missing_fields": [
-      "finalized Solana RPC reconciliation of indexed holder distribution",
-      "independently identified DEX pool",
-      "current pool price"
+      "finalized Solana RPC reconciliation of indexed holder distribution"
     ],
     "holder_distribution_reconciliation": {
       "status": "unavailable",
