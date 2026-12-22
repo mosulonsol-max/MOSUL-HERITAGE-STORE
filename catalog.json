@@ -1,6 +1,40 @@
 {
   "items": [
     {
+      "id": "MH-20261222T164904Z-58160c5e",
+      "title": "Nile Light Study — 2026-12-22 16:00 UTC",
+      "collection_id": "ancient-egypt",
+      "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. An abstract river landscape inspired by the Nile in Egypt, layered silt, reeds, reflected sunlight and blue pigment. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2026-12-22T16 UTC; create a distinct composition.",
+      "model": "segmind/small-sd",
+      "model_revision": "728f8b598d7d305bd30c20cbdfbaa6ffa7eec9cc",
+      "model_license": "CreativeML Open RAIL-M",
+      "generation_compute": "github-hosted-cpu",
+      "generation_seed": 2108680249,
+      "automated_quality_gate": {
+        "status": "passed",
+        "contrast": 32.64,
+        "sampled_colors": 12970
+      },
+      "category": "digital-art-one-of-one",
+      "created_at": "2026-12-22T16:49:04Z",
+      "image": "generated/MH-20261222T164904Z-58160c5e.png",
+      "sha256": "9785e34f9d74983fefec6f316992a203783677451461168e6dc4313a4f01270b",
+      "classification": "AI-generated, heritage-inspired contemporary artwork; not historical evidence.",
+      "status": "PUBLIC PREVIEW — NOT FOR SALE",
+      "price_benchmark": {
+        "status": "unavailable",
+        "reason": "Comparable-sales source is not configured."
+      },
+      "watermark_status": "Watermarked public preview with a signed provenance record.",
+      "mint_status": "Not minted",
+      "provenance_signature": {
+        "algorithm": "Ed25519",
+        "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
+        "signature_b64": "G5fhdMaZ3/xFU7S6QYLkzNhTUoWBw0Q8J2Cd2fPMAXTkY5gxZR8BxUWZCdtghz6sXwUxQuLnSfeOQjSmGcMmCQ==",
+        "scope": "Canonical JSON record excluding provenance_signature"
+      }
+    },
+    {
       "id": "MH-20261222T085655Z-4529642e",
       "title": "Crossroads at Dusk — 2026-12-22 08:00 UTC",
       "collection_id": "silk-roads",
