@@ -1,6 +1,40 @@
 {
   "items": [
     {
+      "id": "MH-20261223T100357Z-56f49fc3",
+      "title": "Stone and Pigment — 2026-12-23 10:00 UTC",
+      "collection_id": "ancient-egypt",
+      "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. A nonfigurative study of Egyptian limestone and muted mineral pigments, with texture and geometric shadows. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2026-12-23T10 UTC; create a distinct composition.",
+      "model": "segmind/small-sd",
+      "model_revision": "728f8b598d7d305bd30c20cbdfbaa6ffa7eec9cc",
+      "model_license": "CreativeML Open RAIL-M",
+      "generation_compute": "github-hosted-cpu",
+      "generation_seed": 1401926661,
+      "automated_quality_gate": {
+        "status": "passed",
+        "contrast": 44.21,
+        "sampled_colors": 10640
+      },
+      "category": "digital-art-one-of-one",
+      "created_at": "2026-12-23T10:03:57Z",
+      "image": "generated/MH-20261223T100357Z-56f49fc3.png",
+      "sha256": "64f0998970c2685e7634c581f83e661d735d86a78876720c628c9ad44c0835d4",
+      "classification": "AI-generated, heritage-inspired contemporary artwork; not historical evidence.",
+      "status": "PUBLIC PREVIEW — NOT FOR SALE",
+      "price_benchmark": {
+        "status": "unavailable",
+        "reason": "Comparable-sales source is not configured."
+      },
+      "watermark_status": "Watermarked public preview with a signed provenance record.",
+      "mint_status": "Not minted",
+      "provenance_signature": {
+        "algorithm": "Ed25519",
+        "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
+        "signature_b64": "UJaiNRZgRN7Pg6Tr1Dir/1Ve1f77Q8sMpaX7B8e45S2E57gorbtZ8mCkPpvldKlWze9DB+u7Na3bcvmDNHHsDg==",
+        "scope": "Canonical JSON record excluding provenance_signature"
+      }
+    },
+    {
       "id": "MH-20261223T022329Z-3b4089ec",
       "title": "Threads Across Mountains — 2026-12-23 02:00 UTC",
       "collection_id": "silk-roads",
