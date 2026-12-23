@@ -1,6 +1,40 @@
 {
   "items": [
     {
+      "id": "MH-20261223T022329Z-3b4089ec",
+      "title": "Threads Across Mountains — 2026-12-23 02:00 UTC",
+      "collection_id": "silk-roads",
+      "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. An abstract weave of geometric patterns and mountain silhouettes, inspired by the circulation of textiles on the historic Silk Roads. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2026-12-23T02 UTC; create a distinct composition.",
+      "model": "segmind/small-sd",
+      "model_revision": "728f8b598d7d305bd30c20cbdfbaa6ffa7eec9cc",
+      "model_license": "CreativeML Open RAIL-M",
+      "generation_compute": "github-hosted-cpu",
+      "generation_seed": 2468413960,
+      "automated_quality_gate": {
+        "status": "passed",
+        "contrast": 57.23,
+        "sampled_colors": 9589
+      },
+      "category": "digital-art-one-of-one",
+      "created_at": "2026-12-23T02:23:29Z",
+      "image": "generated/MH-20261223T022329Z-3b4089ec.png",
+      "sha256": "50375620bbb63a5e2a208107e18af9aab4cd310cb3c32c039531632727d8018f",
+      "classification": "AI-generated, heritage-inspired contemporary artwork; not historical evidence.",
+      "status": "PUBLIC PREVIEW — NOT FOR SALE",
+      "price_benchmark": {
+        "status": "unavailable",
+        "reason": "Comparable-sales source is not configured."
+      },
+      "watermark_status": "Watermarked public preview with a signed provenance record.",
+      "mint_status": "Not minted",
+      "provenance_signature": {
+        "algorithm": "Ed25519",
+        "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
+        "signature_b64": "8Ac2EfFnfDxPRmg3eSNhjXHOT09nwGyNxaya2aKuquTIwwQQGXboD2nAoUz9J2IuUSfdLPrmPbHRiBLAOz1nCA==",
+        "scope": "Canonical JSON record excluding provenance_signature"
+      }
+    },
+    {
       "id": "MH-20261222T215952Z-774de3c8",
       "title": "River Memory Study — 2026-12-22 21:00 UTC",
       "collection_id": "mosul",
