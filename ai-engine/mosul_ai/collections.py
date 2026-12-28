@@ -11,7 +11,7 @@ def registry():
     data = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
     entries = data["collections"]
     ids = [row["id"] for row in entries]
-    if (data.get("version") != 1 or not ids or len(ids) != len(set(ids))
+    if (type(data.get("version")) is not int or data.get("version") != 1 or not ids or len(ids) != len(set(ids))
             or any(not KEY.fullmatch(key) for key in ids)
             or data.get("legacy_collection") not in ids):
         raise ValueError("Invalid collection registry")
