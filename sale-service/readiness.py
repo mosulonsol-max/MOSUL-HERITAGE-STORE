@@ -181,6 +181,19 @@ def evaluate_readiness(*, product_path: str | Path, asset_manifest_path: str | P
     }
 
 
+def runtime_readiness(report: dict, *, sales_enabled: bool, auction_configured: bool) -> dict:
+    """Report the running payment adapter separately from static asset checks."""
+    result = dict(report)
+    result["payment_enabled"] = bool(sales_enabled and auction_configured
+                                     and report.get("auction_ready") is True
+                                     and report.get("blockers") == [])
+    result["runtime_sales_enabled"] = bool(sales_enabled)
+    result["safety"] = ("Runtime enabled; individual orders and payments still require validation."
+                        if result["payment_enabled"] else
+                        "Payment remains disabled or blocked; no sale is inferred.")
+    return result
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Evaluate the auction readiness gates")
     parser.add_argument("--product", required=True)
