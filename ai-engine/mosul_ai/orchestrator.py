@@ -26,6 +26,13 @@ class Orchestrator:
         with self.audit_path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(event, ensure_ascii=False, sort_keys=True) + "\n")
 
+    def ask_portfolio(self, question: str) -> dict:
+        """Request advice from the AQIC coordinator; does not execute a plan."""
+        from .aqic_bridge import ask_aqic
+        result = ask_aqic(question, "ALL")
+        self._audit({"action": "aqic_advice", "allowed": True, "executed": False})
+        return result
+
     def plan(self, objective: str, executable: list[str] | None = None) -> dict:
         if not self.planner:
             return {"actions": [{"name": "generate_preview", "context": {}}]}
