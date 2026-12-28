@@ -20,7 +20,7 @@ from core import (MainnetRpc, authorize_download, comparable_sales, confirm_orde
 from auction import (AuctionConfig, auction_snapshot, consume_winner_order_challenge,
                     create_bid_challenge, create_winner_order_challenge,
                     init_auction, payable_winner, submit_bid, usd_raw, usd_text)
-from readiness import evaluate_readiness
+from readiness import evaluate_readiness, runtime_readiness
 from pricing import mosul_usd_quote
 from delivery import load_private_package
 from direct_delivery_candidate import probe as direct_delivery_probe
@@ -179,8 +179,8 @@ class Handler(BaseHTTPRequestHandler):
             return direct_route(self,"GET",parsed.path,DIRECT_RUNTIME,
                 DIRECT_READINESS or {"orders_enabled":False,"payment_enabled":False,"delivery_probe":"not_configured"})
         if parsed.path == "/readiness":
-            return self._json(200, PARKED_READINESS if not SALES_ENABLED and PARKED_READINESS is not None
-                              else readiness_snapshot())
+            report = PARKED_READINESS if not SALES_ENABLED and PARKED_READINESS is not None else readiness_snapshot()
+            return self._json(200, runtime_readiness(report, sales_enabled=SALES_ENABLED, auction_configured=AUCTION is not None))
         if not SALES_ENABLED:
             return self._json(503, {"error": "sales are not enabled"})
         if parsed.path == "/auction" and AUCTION:
