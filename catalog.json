@@ -1,6 +1,40 @@
 {
   "items": [
     {
+      "id": "MH-20261229T180409Z-d04cf847",
+      "title": "River Memory Study — 2026-12-29 18:00 UTC",
+      "collection_id": "mosul",
+      "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. An abstract view of the Tigris as a ribbon of blue and gold through layered Mosul-inspired forms, contemporary fine-art print. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2026-12-29T18 UTC; create a distinct composition.",
+      "model": "segmind/small-sd",
+      "model_revision": "728f8b598d7d305bd30c20cbdfbaa6ffa7eec9cc",
+      "model_license": "CreativeML Open RAIL-M",
+      "generation_compute": "github-hosted-cpu",
+      "generation_seed": 1489568441,
+      "automated_quality_gate": {
+        "status": "passed",
+        "contrast": 53.19,
+        "sampled_colors": 15743
+      },
+      "category": "digital-art-one-of-one",
+      "created_at": "2026-12-29T18:04:09Z",
+      "image": "generated/MH-20261229T180409Z-d04cf847.png",
+      "sha256": "99e219935b00ee1e606fa772c5af91f8c3f9173a4a9852aef3c3e84c8baa27de",
+      "classification": "AI-generated, heritage-inspired contemporary artwork; not historical evidence.",
+      "status": "PUBLIC PREVIEW — NOT FOR SALE",
+      "price_benchmark": {
+        "status": "unavailable",
+        "reason": "Comparable-sales source is not configured."
+      },
+      "watermark_status": "Watermarked public preview with a signed provenance record.",
+      "mint_status": "Not minted",
+      "provenance_signature": {
+        "algorithm": "Ed25519",
+        "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
+        "signature_b64": "MY5AOc7djDWNmAJglKZW5lsqNgyfb3Hirh/kuYuqdGzpdCRDNs03PkzA9elUkyLa1WPp3pkJ/aWtMspub1EtCA==",
+        "scope": "Canonical JSON record excluding provenance_signature"
+      }
+    },
+    {
       "id": "MH-20261229T093958Z-c849b0c4",
       "title": "Courtyard Light Study — 2026-12-29 09:00 UTC",
       "collection_id": "mosul",
