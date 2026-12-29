@@ -1,6 +1,40 @@
 {
   "items": [
     {
+      "id": "MH-20261229T093958Z-c849b0c4",
+      "title": "Courtyard Light Study — 2026-12-29 09:00 UTC",
+      "collection_id": "mosul",
+      "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. A quiet courtyard inspired by Mosul, geometric brickwork, warm limestone, late afternoon light, contemporary editorial composition. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2026-12-29T09 UTC; create a distinct composition.",
+      "model": "segmind/small-sd",
+      "model_revision": "728f8b598d7d305bd30c20cbdfbaa6ffa7eec9cc",
+      "model_license": "CreativeML Open RAIL-M",
+      "generation_compute": "github-hosted-cpu",
+      "generation_seed": 1352447178,
+      "automated_quality_gate": {
+        "status": "passed",
+        "contrast": 64.75,
+        "sampled_colors": 11907
+      },
+      "category": "digital-art-one-of-one",
+      "created_at": "2026-12-29T09:39:58Z",
+      "image": "generated/MH-20261229T093958Z-c849b0c4.png",
+      "sha256": "bc482834d101b79d3407999780e1b350808c4a661e1587b1792a2340db389a7f",
+      "classification": "AI-generated, heritage-inspired contemporary artwork; not historical evidence.",
+      "status": "PUBLIC PREVIEW — NOT FOR SALE",
+      "price_benchmark": {
+        "status": "unavailable",
+        "reason": "Comparable-sales source is not configured."
+      },
+      "watermark_status": "Watermarked public preview with a signed provenance record.",
+      "mint_status": "Not minted",
+      "provenance_signature": {
+        "algorithm": "Ed25519",
+        "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
+        "signature_b64": "l5dF/cVwm6jbdcjZU5ubU0UUqSFfP0xPqNc7iwDnCTqQXtT86jLbGLkPnL5fUspqalwSO84EEP6dzOdjP89TAQ==",
+        "scope": "Canonical JSON record excluding provenance_signature"
+      }
+    },
+    {
       "id": "MH-20261229T015702Z-764c7598",
       "title": "Nile Light Study — 2026-12-29 01:00 UTC",
       "collection_id": "ancient-egypt",
