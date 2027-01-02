@@ -1,6 +1,40 @@
 {
   "items": [
     {
+      "id": "MH-20270102T200150Z-4650ace6",
+      "title": "Threads Across Mountains — 2027-01-02 20:00 UTC",
+      "collection_id": "silk-roads",
+      "prompt": "Create one original, high-quality digital artwork for a cultural collectibles preview. An abstract weave of geometric patterns and mountain silhouettes, inspired by the circulation of textiles on the historic Silk Roads. The scene is interpretive contemporary art, not a documentary photograph, verified reconstruction, or claim about an exact historical site. No words, letters, logos, watermarks, signatures, or invented historical details. Square image, refined color and texture. Variation key 2027-01-02T20 UTC; create a distinct composition.",
+      "model": "segmind/small-sd",
+      "model_revision": "728f8b598d7d305bd30c20cbdfbaa6ffa7eec9cc",
+      "model_license": "CreativeML Open RAIL-M",
+      "generation_compute": "github-hosted-cpu",
+      "generation_seed": 2505442283,
+      "automated_quality_gate": {
+        "status": "passed",
+        "contrast": 55.2,
+        "sampled_colors": 13810
+      },
+      "category": "digital-art-one-of-one",
+      "created_at": "2027-01-02T20:01:50Z",
+      "image": "generated/MH-20270102T200150Z-4650ace6.png",
+      "sha256": "49a057385c5263c2b2ad5c1b4aac563c50522059665065ae2341e9423d717c97",
+      "classification": "AI-generated, heritage-inspired contemporary artwork; not historical evidence.",
+      "status": "PUBLIC PREVIEW — NOT FOR SALE",
+      "price_benchmark": {
+        "status": "unavailable",
+        "reason": "Comparable-sales source is not configured."
+      },
+      "watermark_status": "Watermarked public preview with a signed provenance record.",
+      "mint_status": "Not minted",
+      "provenance_signature": {
+        "algorithm": "Ed25519",
+        "public_key_b64": "HJvRYpI9wDUVqqPSTpoPx8WvdYq30Ceye2IFNyjfCTU=",
+        "signature_b64": "XUP4xypvQld83MGJkTdVqixJzSGwt4P+YyuAMVIa7nqr2UfHXgXf4/YUpU/I/OxeN7qbY5GBrEj8v4TVa0tFBw==",
+        "scope": "Canonical JSON record excluding provenance_signature"
+      }
+    },
+    {
       "id": "MH-20270102T143040Z-821fc1cb",
       "title": "Threads Across Mountains — 2027-01-02 14:00 UTC",
       "collection_id": "silk-roads",
