@@ -177,7 +177,7 @@ class Handler(BaseHTTPRequestHandler):
                                                if SALES_ENABLED else None)})
         if parsed.path.startswith("/direct/"):
             return direct_route(self,"GET",parsed.path,DIRECT_RUNTIME,
-                DIRECT_READINESS or {"orders_enabled":False,"payment_enabled":False,"delivery_probe":"not_configured"})
+                DIRECT_READINESS or {"orders_enabled":False,"payment_enabled":False,"delivery_probe":"not_evaluated","blockers":["direct_readiness_not_initialized"]})
         if parsed.path == "/readiness":
             report = PARKED_READINESS if not SALES_ENABLED and PARKED_READINESS is not None else readiness_snapshot()
             return self._json(200, runtime_readiness(report, sales_enabled=SALES_ENABLED, auction_configured=AUCTION is not None))
@@ -338,6 +338,29 @@ def parked_readiness() -> dict:
     ) else "failed"}
 
 
+def direct_mode_readiness(*, auction_enabled: bool) -> tuple[dict, object | None]:
+    """Report direct-sale readiness without exposing the same 1/1 asset twice.
+
+    Auction and direct orders currently have separate databases. Never open
+    direct checkout while the auction mode is active. A future concurrent
+    mode requires a shared, transactional inventory and reconciliation.
+    """
+    if auction_enabled:
+        return {"product_id": "MOSUL-GENESIS-000001", "price_usd": "100.00",
+                "delivery_probe": "not_evaluated", "orders_enabled": False,
+                "payment_enabled": False, "blockers": ["auction_mode_active"]}, None
+    report = direct_delivery_probe(
+        products=ROOT / "products", key=ARTWORK_SIGNING_KEY_B64,
+        url=os.environ.get("DIRECT_GENESIS_ARTIFACT_URL"))
+    runtime, blockers = load_direct_runtime(
+        os.environ, ROOT / "products", DB_PATH.parent / "genesis-direct.sqlite3", report)
+    report.update(orders_enabled=runtime is not None,
+                  payment_enabled=runtime is not None, blockers=blockers)
+    if runtime is not None:
+        report["terms_sha256"] = runtime.terms_hash
+    return report, runtime
+
+
 def validate_startup() -> None:
     global DELIVERY_PACKAGE_BYTES, PARKED_READINESS, DIRECT_READINESS, DIRECT_RUNTIME
     PARKED_READINESS = None
@@ -354,14 +377,7 @@ def validate_startup() -> None:
             init_auction(db)
         DELIVERY_PACKAGE_BYTES = b""
         PARKED_READINESS = parked_readiness()
-        DIRECT_READINESS = direct_delivery_probe(products=ROOT/"products",key=ARTWORK_SIGNING_KEY_B64,
-            url=os.environ.get("DIRECT_GENESIS_ARTIFACT_URL"))
-        DIRECT_RUNTIME, direct_blockers = load_direct_runtime(os.environ,ROOT/"products",
-            DB_PATH.parent/"genesis-direct.sqlite3",DIRECT_READINESS)
-        DIRECT_READINESS.update(orders_enabled=DIRECT_RUNTIME is not None,
-            payment_enabled=DIRECT_RUNTIME is not None,blockers=direct_blockers)
-        if DIRECT_RUNTIME:
-            DIRECT_READINESS["terms_sha256"] = DIRECT_RUNTIME.terms_hash
+        DIRECT_READINESS, DIRECT_RUNTIME = direct_mode_readiness(auction_enabled=False)
         return
     if not MERCHANT_WALLET or len(DELIVERY_SECRET) < 32:
         raise SystemExit("SALES_MERCHANT_WALLET and a strong DELIVERY_TOKEN_SECRET are required")
@@ -400,6 +416,7 @@ def validate_startup() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with connect(DB_PATH) as db:
         init_auction(db)
+    DIRECT_READINESS, DIRECT_RUNTIME = direct_mode_readiness(auction_enabled=True)
 
 
 def main() -> int:
